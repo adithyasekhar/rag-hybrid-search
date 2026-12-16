@@ -1,0 +1,3985 @@
+{
+ "index": {
+  "built_at": "2026-12-16T21:16:08+00:00",
+  "source": "GSA-TTS/handbook@c220f93 (public domain)",
+  "documents": 235,
+  "chunks": 1810,
+  "embedder": "databricks/databricks-gte-large-en",
+  "dim": 1024,
+  "chunking": {
+   "max_words": 300,
+   "overlap_words": 50
+  },
+  "chunk_words": {
+   "median": 83,
+   "max": 334
+  },
+  "build_seconds": 5.8
+ },
+ "routes": {
+  "answer": "smart",
+  "verify": "open-weights",
+  "judge": "open-weights"
+ },
+ "min_rerank_score": -4.0,
+ "retrieval": {
+  "bm25": {
+   "hit@1": 0.617,
+   "hit@5": 0.85,
+   "hit@10": 0.883,
+   "mrr@10": 0.714,
+   "source_page_in_top5": 0.917
+  },
+  "dense": {
+   "hit@1": 0.65,
+   "hit@5": 0.9,
+   "hit@10": 0.933,
+   "mrr@10": 0.751,
+   "source_page_in_top5": 0.95
+  },
+  "hybrid": {
+   "hit@1": 0.683,
+   "hit@5": 0.933,
+   "hit@10": 0.95,
+   "mrr@10": 0.784,
+   "source_page_in_top5": 0.967
+  },
+  "hybrid_rerank": {
+   "hit@1": 0.767,
+   "hit@5": 0.917,
+   "hit@10": 0.967,
+   "mrr@10": 0.826,
+   "source_page_in_top5": 0.983
+  }
+ },
+ "summary": {
+  "answerable_questions": 60,
+  "unanswerable_questions": 20,
+  "answered_rate": 1.0,
+  "correct_rate_of_answerable": 0.667,
+  "correct_or_partial_rate_of_answerable": 0.883,
+  "correct_rate_of_answered": 0.667,
+  "incorrect_rate_of_answered": 0.117,
+  "unanswerable_declined_rate": 0.9,
+  "decline_reasons": {
+   "low_relevance": 6,
+   "model_declined": 12,
+   "nothing_verified": 0,
+   "error": 0
+  },
+  "draft_sentences": 174,
+  "draft_sentence_status": {
+   "supported": 137,
+   "unsupported": 8,
+   "uncited": 29,
+   "bad_citation": 0
+  },
+  "final_answers_with_every_sentence_verified": "100% by construction (unverified sentences are removed)",
+  "answers_citing_the_source_chunk": 0.933,
+  "latency_ms_p50": 7241.0,
+  "latency_ms_p95": 16076,
+  "total_cost_usd": 0.0854,
+  "served_by": {
+   "answer": [
+    "databricks/databricks-llama-4-maverick"
+   ],
+   "verify": [
+    "databricks/databricks-gpt-oss-120b"
+   ]
+  }
+ },
+ "threshold_sweep": [
+  {
+   "min_rerank_score": -8,
+   "answerable_blocked": 0,
+   "unanswerable_blocked": 2
+  },
+  {
+   "min_rerank_score": -6,
+   "answerable_blocked": 0,
+   "unanswerable_blocked": 3
+  },
+  {
+   "min_rerank_score": -4,
+   "answerable_blocked": 0,
+   "unanswerable_blocked": 6
+  },
+  {
+   "min_rerank_score": -2,
+   "answerable_blocked": 0,
+   "unanswerable_blocked": 8
+  },
+  {
+   "min_rerank_score": 0,
+   "answerable_blocked": 2,
+   "unanswerable_blocked": 12
+  },
+  {
+   "min_rerank_score": 2,
+   "answerable_blocked": 5,
+   "unanswerable_blocked": 17
+  }
+ ],
+ "rows": [
+  {
+   "id": "q001",
+   "answerable": true,
+   "question": "If a team is removed from a project unexpectedly, who handles reassigning them and what is the financial impact on 18F?",
+   "status": "answered",
+   "decline_reason": "",
+   "answer": "The financial impact on 18F is a revenue loss due to team members being temporarily benched while awaiting reassignment, with an opportunity cost of about $10,000 per week per team member at current billing rates.[1]",
+   "draft": "Staffing representatives handle reassigning the team members. The financial impact on 18F is a revenue loss due to team members being temporarily benched while awaiting reassignment, with an opportunity cost of about $10,000 per week per team member at current billing rates [1].",
+   "best_rerank_score": 5.283,
+   "sentences": [
+    {
+     "text": "Staffing representatives handle reassigning the team members.",
+     "citations": [],
+     "status": "uncited",
+     "reason": "no citation"
+    },
+    {
+     "text": "The financial impact on 18F is a revenue loss due to team members being temporarily benched while awaiting reassignment, with an opportunity cost of about $10,000 per week per team member at current billing rates.",
+     "citations": [
+      1
+     ],
+     "status": "supported",
+     "reason": "Source states revenue loss and $10k/week cost."
+    }
+   ],
+   "support_rate": 0.5,
+   "served_by": {
+    "answer": "databricks/databricks-llama-4-maverick",
+    "verify": "databricks/databricks-gpt-oss-120b"
+   },
+   "cost_usd": 0.000902,
+   "latency_ms": 7972,
+   "timings_ms": {
+    "retrieve.bm25": 0.5,
+    "retrieve.embed_query": 0.4,
+    "retrieve.vector_search": 13.3,
+    "retrieve.rerank": 2629.7,
+    "retrieve": 2644.0,
+    "generate": 3733.7,
+    "verify": 1592.8
+   },
+   "source_chunk": "18f/projects-partners/projects-in-distress.md#14",
+   "source_cited": true,
+   "grade": "partial",
+   "grade_reason": "Omits who reassigns; only gives financial impact",
+   "judge_cost_usd": 0.00020175
+  },
+  {
+   "id": "q002",
+   "answerable": true,
+   "question": "Where can I get basic office supplies like paper and pens in the D.C. GSA office?",
+   "status": "answered",
+   "decline_reason": "",
+   "answer": "You can get basic office supplies like paper and pens at the supply center on the first floor of the GSA building in D.C..[1] The supply center offers paper, pens, notebooks, and other basic office supplies, many of which can also be found in printer rooms throughout the building.[1]",
+   "draft": "You can get basic office supplies like paper and pens at the supply center on the first floor of the GSA building in D.C. [1]. The supply center offers paper, pens, notebooks, and other basic office supplies, many of which can also be found in printer rooms throughout the building [1].",
+   "best_rerank_score": 8.688,
+   "sentences": [
+    {
+     "text": "You can get basic office supplies like paper and pens at the supply center on the first floor of the GSA building in D.C..",
+     "citations": [
+      1
+     ],
+     "status": "supported",
+     "reason": "Matches source text"
+    },
+    {
+     "text": "The supply center offers paper, pens, notebooks, and other basic office supplies, many of which can also be found in printer rooms throughout the building.",
+     "citations": [
+      1
+     ],
+     "status": "supported",
+     "reason": "Matches source text"
+    }
+   ],
+   "support_rate": 1.0,
+   "served_by": {
+    "answer": "databricks/databricks-llama-4-maverick",
+    "verify": "databricks/databricks-gpt-oss-120b"
+   },
+   "cost_usd": 0.000691,
+   "latency_ms": 5330,
+   "timings_ms": {
+    "retrieve.bm25": 0.8,
+    "retrieve.embed_query": 0.6,
+    "retrieve.vector_search": 15.9,
+    "retrieve.rerank": 1935.8,
+    "retrieve": 1953.3,
+    "generate": 1922.1,
+    "verify": 1454.9
+   },
+   "source_chunk": "getting-started/classes/gsa-internal-tools.md#8",
+   "source_cited": true,
+   "grade": "correct",
+   "grade_reason": "Matches reference exactly, includes all key details",
+   "judge_cost_usd": 0.0001593
+  },
+  {
+   "id": "q003",
+   "answerable": true,
+   "question": "Who makes up a CoE engagement team and what roles do CoE staff fill on those teams?",
+   "status": "answered",
+   "decline_reason": "",
+   "answer": "Individuals from centers are staffed in the roles of engagement lead and/or technical consultant.[1]",
+   "draft": "A CoE engagement team is composed of federal employees and vendors. Individuals from centers are staffed in the roles of engagement lead and/or technical consultant [1].",
+   "best_rerank_score": 4.721,
+   "sentences": [
+    {
+     "text": "A CoE engagement team is composed of federal employees and vendors.",
+     "citations": [],
+     "status": "uncited",
+     "reason": "no citation"
+    },
+    {
+     "text": "Individuals from centers are staffed in the roles of engagement lead and/or technical consultant.",
+     "citations": [
+      1
+     ],
+     "status": "supported",
+     "reason": "Exact statement present in source"
+    }
+   ],
+   "support_rate": 0.5,
+   "served_by": {
+    "answer": "databricks/databricks-llama-4-maverick",
+    "verify": "databricks/databricks-gpt-oss-120b"
+   },
+   "cost_usd": 0.000918,
+   "latency_ms": 3928,
+   "timings_ms": {
+    "retrieve.bm25": 0.5,
+    "retrieve.embed_query": 0.5,
+    "retrieve.vector_search": 15.9,
+    "retrieve.rerank": 1979.1,
+    "retrieve": 1996.1,
+    "generate": 1326.7,
+    "verify": 605.0
+   },
+   "source_chunk": "about-us/centers-of-excellence/about/mission.md#4",
+   "source_cited": true,
+   "grade": "partial",
+   "grade_reason": "Omits mention of federal employees and vendors in the team composition",
+   "judge_cost_usd": 0.0001299
+  },
+  {
+   "id": "q004",
+   "answerable": true,
+   "question": "How often and how long should I schedule my one-on-one meetings with my manager?",
+   "status": "answered",
+   "decline_reason": "",
+   "answer": "You should schedule one-on-one meetings weekly and they should be half-hour meetings.[2] The most common successful cadence for one-on-ones is weekly.[2] Consistency is good, so striving to follow the same agenda week-to-week is recommended.[1] The specific cadence is less important than not canceling the meetings.[2] A good default is weekly, half-hour meetings, with a consistent agenda.[2]",
+   "draft": "You should schedule one-on-one meetings weekly and they should be half-hour meetings [2]. The most common successful cadence for one-on-ones is weekly [2]. Consistency is good, so striving to follow the same agenda week-to-week is recommended [1]. The specific cadence is less important than not canceling the meetings [2]. A good default is weekly, half-hour meetings, with a consistent agenda [2].",
+   "best_rerank_score": 3.747,
+   "sentences": [
+    {
+     "text": "You should schedule one-on-one meetings weekly and they should be half-hour meetings.",
+     "citations": [
+      2
+     ],
+     "status": "supported",
+     "reason": "Source says weekly, half‑hour default"
+    },
+    {
+     "text": "The most common successful cadence for one-on-ones is weekly.",
+     "citations": [
+      2
+     ],
+     "status": "supported",
+     "reason": "Source states weekly is most common cadence"
+    },
+    {
+     "text": "Consistency is good, so striving to follow the same agenda week-to-week is recommended.",
+     "citations": [
+      1
+     ],
+     "status": "supported",
+     "reason": "Source recommends consistent week‑to‑week agenda"
+    },
+    {
+     "text": "The specific cadence is less important than not canceling the meetings.",
+     "citations": [
+      2
+     ],
+     "status": "supported",
+     "reason": "Source says cadence less important than not canceling"
+    },
+    {
+     "text": "A good default is weekly, half-hour meetings, with a consistent agenda.",
+     "citations": [
+      2
+     ],
+     "status": "supported",
+     "reason": "Source defines default as weekly, half‑hour with agenda"
+    }
+   ],
+   "support_rate": 1.0,
+   "served_by": {
+    "answer": "databricks/databricks-llama-4-maverick",
+    "verify": "databricks/databricks-gpt-oss-120b"
+   },
+   "cost_usd": 0.001809,
+   "latency_ms": 7386,
+   "timings_ms": {
+    "retrieve.bm25": 0.5,
+    "retrieve.embed_query": 0.6,
+    "retrieve.vector_search": 14.6,
+    "retrieve.rerank": 2295.1,
+    "retrieve": 2310.9,
+    "generate": 1309.5,
+    "verify": 3765.0
+   },
+   "source_chunk": "18f/how-18f-works/one-on-ones.md#0",
+   "source_cited": false,
+   "grade": "correct",
+   "grade_reason": "Matches weekly half‑hour cadence and emphasizes not missing meetings.",
+   "judge_cost_usd": 0.000174
+  },
+  {
+   "id": "q005",
+   "answerable": true,
+   "question": "What kind of professional development or skills can I expect to gain from participating in consulting engagements?",
+   "status": "answered",
+   "decline_reason": "",
+   "answer": "Participating in consulting engagements provides opportunities to gain skills such as client communication, rapid prototyping, project scoping, and problem analysis.[3] You'll also have the chance to develop pattern recognition skills and human (soft) skills, which can be valuable for developing architecture and system design capabilities as well as for your career growth.[3] Additionally, you'll have the opportunity to test and validate the depth of your knowledge as you share and teach others.[3] Consulting engagements may also help you develop strong communication, empathy, perspective-taking, and collaboration skills.[6] You can also expect to learn to work rapidly with the information you have, bias towards action, and stay flexible in engagements.[6]",
+   "draft": "Participating in consulting engagements provides opportunities to gain skills such as client communication, rapid prototyping, project scoping, and problem analysis [3]. You'll also have the chance to develop pattern recognition skills and human (soft) skills, which can be valuable for developing architecture and system design capabilities as well as for your career growth [3]. Additionally, you'll have the opportunity to test and validate the depth of your knowledge as you share and teach others [3]. Consulting engagements may also help you develop strong communication, empathy, perspective-taking, and collaboration skills [6]. You can also expect to learn to work rapidly with the information you have, bias towards action, and stay flexible in engagements [6].",
+   "best_rerank_score": 4.676,
+   "sentences": [
+    {
+     "text": "Participating in consulting engagements provides opportunities to gain skills such as client communication, rapid prototyping, project scoping, and problem analysis.",
+     "citations": [
+      3
+     ],
+     "status": "supported",
+     "reason": "Source lists those skills as growth areas"
+    },
+    {
+     "text": "You'll also have the chance to develop pattern recognition skills and human (soft) skills, which can be valuable for developing architecture and system design capabilities as well as for your career growth.",
+     "citations": [
+      3
+     ],
+     "status": "supported",
+     "reason": "Source mentions pattern, soft skills, architecture value"
+    },
+    {
+     "text": "Additionally, you'll have the opportunity to test and validate the depth of your knowledge as you share and teach others.",
+     "citations": [
+      3
+     ],
+     "status": "supported",
+     "reason": "Source says test and validate knowledge while teaching"
+    },
+    {
+     "text": "Consulting engagements may also help you develop strong communication, empathy, perspective-taking, and collaboration skills.",
+     "citations": [
+      6
+     ],
+     "status": "supported",
+     "reason": "Source lists strong communication, empathy, perspective, collaboration"
+    },
+    {
+     "text": "You can also expect to learn to work rapidly with the information you have, bias towards action, and stay flexible in engagements.",
+     "citations": [
+      6
+     ],
+     "status": "supported",
+     "reason": "Source describes rapid work, bias to action, flexibility"
+    }
+   ],
+   "support_rate": 1.0,
+   "served_by": {
+    "answer": "databricks/databricks-llama-4-maverick",
+    "verify": "databricks/databricks-gpt-oss-120b"
+   },
+   "cost_usd": 0.001453,
+   "latency_ms": 8286,
+   "timings_ms": {
+    "retrieve.bm25": 0.5,
+    "retrieve.embed_query": 0.4,
+    "retrieve.vector_search": 15.2,
+    "retrieve.rerank": 1865.4,
+    "retrieve": 1881.7,
+    "generate": 2436.8,
+    "verify": 3967.7
+   },
+   "source_chunk": "18f/projects-partners/consulting-engineering-guide.md#10",
+   "source_cited": true,
+   "grade": "correct",
+   "grade_reason": "Includes all reference points, no contradictions",
+   "judge_cost_usd": 0.0002412
+  },
+  {
+   "id": "q006",
+   "answerable": true,
+   "question": "After I install the Map Smartcard app on my MacBook, what should I do next and is there anything I must not do?",
+   "status": "answered",
+   "decline_reason": "",
+   "answer": "After installing the Map Smartcard app on your MacBook, you should remove your card and log out of your computer.[1] You must not reboot your MacBook, as this will brick the machine; instead, you should only log out.[1]",
+   "draft": "After installing the Map Smartcard app on your MacBook, you should remove your card and log out of your computer [1]. \nYou must not reboot your MacBook, as this will brick the machine; instead, you should only log out [1].",
+   "best_rerank_score": 2.467,
+   "sentences": [
+    {
+     "text": "After installing the Map Smartcard app on your MacBook, you should remove your card and log out of your computer.",
+     "citations": [
+      1
+     ],
+     "status": "supported",
+     "reason": "Source says remove card and log out after install"
+    },
+    {
+     "text": "You must not reboot your MacBook, as this will brick the machine; instead, you should only log out.",
+     "citations": [
+      1
+     ],
+     "status": "supported",
+     "reason": "Source warns against reboot, advises log out only"
+    }
+   ],
+   "support_rate": 1.0,
+   "served_by": {
+    "answer": "databricks/databricks-llama-4-maverick",
+    "verify": "databricks/databricks-gpt-oss-120b"
+   },
+   "cost_usd": 0.000769,
+   "latency_ms": 5056,
+   "timings_ms": {
+    "retrieve.bm25": 0.5,
+    "retrieve.embed_query": 0.5,
+    "retrieve.vector_search": 15.7,
+    "retrieve.rerank": 2197.9,
+    "retrieve": 2214.7,
+    "generate": 1272.2,
+    "verify": 1568.9
+   },
+   "source_chunk": "getting-started/piv.md#1",
+   "source_cited": true,
+   "grade": "correct",
+   "grade_reason": "Matches reference: remove card, log out, do not reboot",
+   "judge_cost_usd": 0.0001383
+  },
+  {
+   "id": "q007",
+   "answerable": true,
+   "question": "How can I share a non-GSA federal calendar from Outlook using MAX.gov?",
+   "status": "answered",
+   "decline_reason": "",
+   "answer": "After that, copy the.ics file and follow instructions #4-6 from the relevant section.[1]",
+   "draft": "To share a non-GSA federal calendar from Outlook using MAX.gov, you need to register for a MAX.gov account using your GSA email address. Then, in Microsoft Outlook, click `Publish online` and `Configure public calendar`, set the calendar you want to share and the permissions level, and click `Save`. After that, copy the .ics file and follow instructions #4-6 from the relevant section [1].",
+   "best_rerank_score": 10.017,
+   "sentences": [
+    {
+     "text": "To share a non-GSA federal calendar from Outlook using MAX.gov, you need to register for a MAX.gov account using your GSA email address.",
+     "citations": [],
+     "status": "uncited",
+     "reason": "no citation"
+    },
+    {
+     "text": "Then, in Microsoft Outlook, click `Publish online` and `Configure public calendar`, set the calendar you want to share and the permissions level, and click `Save`.",
+     "citations": [],
+     "status": "uncited",
+     "reason": "no citation"
+    },
+    {
+     "text": "After that, copy the.ics file and follow instructions #4-6 from the relevant section.",
+     "citations": [
+      1
+     ],
+     "status": "supported",
+     "reason": "Source states copy .ics and follow #4-6"
+    }
+   ],
+   "support_rate": 0.333,
+   "served_by": {
+    "answer": "databricks/databricks-llama-4-maverick",
+    "verify": "databricks/databricks-gpt-oss-120b"
+   },
+   "cost_usd": 0.001061,
+   "latency_ms": 6284,
+   "timings_ms": {
+    "retrieve.bm25": 0.5,
+    "retrieve.embed_query": 0.4,
+    "retrieve.vector_search": 17.9,
+    "retrieve.rerank": 2141.8,
+    "retrieve": 2160.8,
+    "generate": 1964.4,
+    "verify": 2158.5
+   },
+   "source_chunk": "tools/sharedcalendars.md#5",
+   "source_cited": true,
+   "grade": "partial",
+   "grade_reason": "Only mentions copying .ics and following steps, omits registration and Outlook steps",
+   "judge_cost_usd": 0.0001611
+  },
+  {
+   "id": "q008",
+   "answerable": true,
+   "question": "If TTS is providing IT products or services to another agency, do we always need GSA CIO approval for the contract?",
+   "status": "answered",
+   "decline_reason": "",
+   "answer": "If the external contract or agreement involves a GSA-owned platform and/or GSA owns the Authority to Operate (ATO), then GSA CIO approval is required.[1] However, if the external contract or agreement does not involve a GSA-owned platform and/or GSA does not own the ATO, no approval from GSA IT is required.[1] This is stated in the TTS guidance on external contracts or agreements.[1][4]",
+   "draft": "No, we don't always need GSA CIO approval for the contract. If the external contract or agreement involves a GSA-owned platform and/or GSA owns the Authority to Operate (ATO), then GSA CIO approval is required [1]. However, if the external contract or agreement does not involve a GSA-owned platform and/or GSA does not own the ATO, no approval from GSA IT is required [1]. This is stated in the TTS guidance on external contracts or agreements [1][4].",
+   "best_rerank_score": 7.531,
+   "sentences": [
+    {
+     "text": "No, we don't always need GSA CIO approval for the contract.",
+     "citations": [],
+     "status": "uncited",
+     "reason": "no citation"
+    },
+    {
+     "text": "If the external contract or agreement involves a GSA-owned platform and/or GSA owns the Authority to Operate (ATO), then GSA CIO approval is required.",
+     "citations": [
+      1
+     ],
+     "status": "supported",
+     "reason": "Source 1 specifies CIO approval when GSA owns ATO/platform"
+    },
+    {
+     "text": "However, if the external contract or agreement does not involve a GSA-owned platform and/or GSA does not own the ATO, no approval from GSA IT is required.",
+     "citations": [
+      1
+     ],
+     "status": "supported",
+     "reason": "Source 1 says no IT approval if no GSA platform/ATO"
+    },
+    {
+     "text": "This is stated in the TTS guidance on external contracts or agreements.",
+     "citations": [
+      1,
+      4
+     ],
+     "status": "supported",
+     "reason": "Both sources are TTS guidance on external contracts"
+    }
+   ],
+   "support_rate": 0.75,
+   "served_by": {
+    "answer": "databricks/databricks-llama-4-maverick",
+    "verify": "databricks/databricks-gpt-oss-120b"
+   },
+   "cost_usd": 0.001688,
+   "latency_ms": 6898,
+   "timings_ms": {
+    "retrieve.bm25": 0.6,
+    "retrieve.embed_query": 0.5,
+    "retrieve.vector_search": 13.1,
+    "retrieve.rerank": 2136.8,
+    "retrieve": 2151.2,
+    "generate": 1625.9,
+    "verify": 3120.6
+   },
+   "source_chunk": "general-information-and-resources/tech-policies/fitara.md#5",
+   "source_cited": true,
+   "grade": "correct",
+   "grade_reason": "Matches reference conditions exactly",
+   "judge_cost_usd": 0.0001542
+  },
+  {
+   "id": "q009",
+   "answerable": true,
+   "question": "If I paid for something with my personal credit card, which payment type should I select in Concur?",
+   "status": "answered",
+   "decline_reason": "",
+   "answer": "You should select CASH for anything paid for using a personal card.[1]",
+   "draft": "You should select CASH for anything paid for using a personal card [1].",
+   "best_rerank_score": 5.202,
+   "sentences": [
+    {
+     "text": "You should select CASH for anything paid for using a personal card.",
+     "citations": [
+      1
+     ],
+     "status": "supported",
+     "reason": "Source states use CASH for personal card payments."
+    }
+   ],
+   "support_rate": 1.0,
+   "served_by": {
+    "answer": "databricks/databricks-llama-4-maverick",
+    "verify": "databricks/databricks-gpt-oss-120b"
+   },
+   "cost_usd": 0.001111,
+   "latency_ms": 3616,
+   "timings_ms": {
+    "retrieve.bm25": 0.5,
+    "retrieve.embed_query": 0.5,
+    "retrieve.vector_search": 14.4,
+    "retrieve.rerank": 2473.0,
+    "retrieve": 2488.5,
+    "generate": 392.6,
+    "verify": 735.1
+   },
+   "source_chunk": "travel-and-leave/travel-and-leave-policies/travel-guide-faq.md#31",
+   "source_cited": true,
+   "grade": "correct",
+   "grade_reason": "Matches reference; selects CASH for personal card",
+   "judge_cost_usd": 0.00010485
+  },
+  {
+   "id": "q010",
+   "answerable": true,
+   "question": "How should I decide what to focus on when giving feedback to a colleague?",
+   "status": "answered",
+   "decline_reason": "",
+   "answer": "When giving feedback, focus on specific actions or behaviors and their impact, rather than on the person, and assume good intent.[1] Consider the principles outlined in the guide, such as clarifying why and how you are giving feedback and listening to the receiver, to ensure your message is not rooted in bias or gut reactions.[3] The key is to be aware of the unique set of identities and power dynamics at play when giving feedback.[3]",
+   "draft": "When giving feedback, focus on specific actions or behaviors and their impact, rather than on the person, and assume good intent [1]. Consider the principles outlined in the guide, such as clarifying why and how you are giving feedback and listening to the receiver, to ensure your message is not rooted in bias or gut reactions [3]. The key is to be aware of the unique set of identities and power dynamics at play when giving feedback [3].",
+   "best_rerank_score": 1.086,
+   "sentences": [
+    {
+     "text": "When giving feedback, focus on specific actions or behaviors and their impact, rather than on the person, and assume good intent.",
+     "citations": [
+      1
+     ],
+     "status": "supported",
+     "reason": "Source states focus actions, not person, assume intent"
+    },
+    {
+     "text": "Consider the principles outlined in the guide, such as clarifying why and how you are giving feedback and listening to the receiver, to ensure your message is not rooted in bias or gut reactions.",
+     "citations": [
+      3
+     ],
+     "status": "supported",
+     "reason": "Source lists clarifying why/how and listening to avoid bias"
+    },
+    {
+     "text": "The key is to be aware of the unique set of identities and power dynamics at play when giving feedback.",
+     "citations": [
+      3
+     ],
+     "status": "supported",
+     "reason": "Source mentions unique identities and power dynamics"
+    }
+   ],
+   "support_rate": 1.0,
+   "served_by": {
+    "answer": "databricks/databricks-llama-4-maverick",
+    "verify": "databricks/databricks-gpt-oss-120b"
+   },
+   "cost_usd": 0.001196,
+   "latency_ms": 6901,
+   "timings_ms": {
+    "retrieve.bm25": 0.5,
+    "retrieve.embed_query": 0.5,
+    "retrieve.vector_search": 15.8,
+    "retrieve.rerank": 2573.4,
+    "retrieve": 2590.3,
+    "generate": 1232.4,
+    "verify": 3078.6
+   },
+   "source_chunk": "general-information-and-resources/conflict-feedback-principles.md#1",
+   "source_cited": false,
+   "grade": "incorrect",
+   "grade_reason": "Omits goal‑reflection; adds unrelated advice",
+   "judge_cost_usd": 0.00023055
+  },
+  {
+   "id": "q011",
+   "answerable": true,
+   "question": "Where should I store raw interview notes that contain personally identifiable information (PII) for a research project?",
+   "status": "answered",
+   "decline_reason": "",
+   "answer": "You should store raw interview notes that contain personally identifiable information (PII) in a locked-down folder on Google Drive that is only accessible to the core research team.[1]",
+   "draft": "You should store raw interview notes that contain personally identifiable information (PII) in a locked-down folder on Google Drive that is only accessible to the core research team [1].",
+   "best_rerank_score": 8.768,
+   "sentences": [
+    {
+     "text": "You should store raw interview notes that contain personally identifiable information (PII) in a locked-down folder on Google Drive that is only accessible to the core research team.",
+     "citations": [
+      1
+     ],
+     "status": "supported",
+     "reason": "Source explicitly states that"
+    }
+   ],
+   "support_rate": 1.0,
+   "served_by": {
+    "answer": "databricks/databricks-llama-4-maverick",
+    "verify": "databricks/databricks-gpt-oss-120b"
+   },
+   "cost_usd": 0.001059,
+   "latency_ms": 4134,
+   "timings_ms": {
+    "retrieve.bm25": 0.5,
+    "retrieve.embed_query": 0.5,
+    "retrieve.vector_search": 14.4,
+    "retrieve.rerank": 2485.6,
+    "retrieve": 2501.2,
+    "generate": 651.1,
+    "verify": 981.4
+   },
+   "source_chunk": "18f/how-18f-works/research-guidelines.md#13",
+   "source_cited": true,
+   "grade": "partial",
+   "grade_reason": "Includes Google Drive storage but omits paper document requirement",
+   "judge_cost_usd": 0.00023265
+  },
+  {
+   "id": "q012",
+   "answerable": true,
+   "question": "What does 'accountability' mean in the context of working with partner agencies?",
+   "status": "answered",
+   "decline_reason": "",
+   "answer": "Accountability in the context of working with partner agencies means understanding the partner's program and technology management, building and maintaining relationships with stakeholders, and ensuring the project is set up to succeed.[1][2][3] It involves learning how the partner's agency approaches managing technology and helping them treat software as an ongoing operational investment.[1] It also means understanding who partners and executive stakeholders are and what they value, and owning relationships with them.[2] Additionally, it involves keeping a meta eye on the project to identify needs and opportunities.[3]",
+   "draft": "Accountability in the context of working with partner agencies means understanding the partner's program and technology management, building and maintaining relationships with stakeholders, and ensuring the project is set up to succeed [1][2][3]. It involves learning how the partner's agency approaches managing technology and helping them treat software as an ongoing operational investment [1]. It also means understanding who partners and executive stakeholders are and what they value, and owning relationships with them [2]. Additionally, it involves keeping a meta eye on the project to identify needs and opportunities [3].",
+   "best_rerank_score": 5.31,
+   "sentences": [
+    {
+     "text": "Accountability in the context of working with partner agencies means understanding the partner's program and technology management, building and maintaining relationships with stakeholders, and ensuring the project is set up to succeed.",
+     "citations": [
+      1,
+      2,
+      3
+     ],
+     "status": "supported",
+     "reason": "All three aspects appear in sources"
+    },
+    {
+     "text": "It involves learning how the partner's agency approaches managing technology and helping them treat software as an ongoing operational investment.",
+     "citations": [
+      1
+     ],
+     "status": "supported",
+     "reason": "Source 1 states exactly that"
+    },
+    {
+     "text": "It also means understanding who partners and executive stakeholders are and what they value, and owning relationships with them.",
+     "citations": [
+      2
+     ],
+     "status": "supported",
+     "reason": "Source 2 matches wording"
+    },
+    {
+     "text": "Additionally, it involves keeping a meta eye on the project to identify needs and opportunities.",
+     "citations": [
+      3
+     ],
+     "status": "supported",
+     "reason": "Source 3 describes meta‑eye and opportunities"
+    }
+   ],
+   "support_rate": 1.0,
+   "served_by": {
+    "answer": "databricks/databricks-llama-4-maverick",
+    "verify": "databricks/databricks-gpt-oss-120b"
+   },
+   "cost_usd": 0.001044,
+   "latency_ms": 29514,
+   "timings_ms": {
+    "retrieve.bm25": 0.4,
+    "retrieve.embed_query": 0.4,
+    "retrieve.vector_search": 17.0,
+    "retrieve.rerank": 2087.4,
+    "retrieve": 2105.3,
+    "generate": 24158.8,
+    "verify": 3249.2
+   },
+   "source_chunk": "18f/projects-partners/project-teams.md#5",
+   "source_cited": true,
+   "grade": "partial",
+   "grade_reason": "Includes learning partner's tech management but omits staff decision-making outcomes and adds unrelated points",
+   "judge_cost_usd": 0.0002391
+  },
+  {
+   "id": "q013",
+   "answerable": true,
+   "question": "If I only work three days in a given week, how many billable hours am I expected to log?",
+   "status": "answered",
+   "decline_reason": "",
+   "answer": "If you work three days in a given week, you are expected to log at least 19 billable hours, which is 80% of 24 hours.[1]",
+   "draft": "If you work three days in a given week, you are expected to log at least 19 billable hours, which is 80% of 24 hours [1].",
+   "best_rerank_score": 2.133,
+   "sentences": [
+    {
+     "text": "If you work three days in a given week, you are expected to log at least 19 billable hours, which is 80% of 24 hours.",
+     "citations": [
+      1
+     ],
+     "status": "supported",
+     "reason": "Table shows 19 hrs = 80% of 24"
+    }
+   ],
+   "support_rate": 1.0,
+   "served_by": {
+    "answer": "databricks/databricks-llama-4-maverick",
+    "verify": "databricks/databricks-gpt-oss-120b"
+   },
+   "cost_usd": 0.001258,
+   "latency_ms": 8125,
+   "timings_ms": {
+    "retrieve.bm25": 0.6,
+    "retrieve.embed_query": 0.6,
+    "retrieve.vector_search": 29.1,
+    "retrieve.rerank": 6118.5,
+    "retrieve": 6149.1,
+    "generate": 1010.4,
+    "verify": 965.1
+   },
+   "source_chunk": "tools/tock.md#11",
+   "source_cited": true,
+   "grade": "correct",
+   "grade_reason": "Matches reference facts exactly",
+   "judge_cost_usd": 0.00011205
+  },
+  {
+   "id": "q014",
+   "answerable": true,
+   "question": "When will Trello be shut down and what do I need to do with any boards I still have?",
+   "status": "answered",
+   "decline_reason": "",
+   "answer": "Trello will be decommissioned across the agency effective September 1, 2025, and after that date, Trello boards and cards will no longer be accessible.[1] If you still have Trello artifacts you need to retain, you should export them now using JSON to preserve full board content, including comments.[1] GSA IT has not designated a single replacement product, but there are recommended alternatives to consider based on common uses of Trello.[1]",
+   "draft": "Trello will be decommissioned across the agency effective September 1, 2025, and after that date, Trello boards and cards will no longer be accessible [1]. If you still have Trello artifacts you need to retain, you should export them now using JSON to preserve full board content, including comments [1]. GSA IT has not designated a single replacement product, but there are recommended alternatives to consider based on common uses of Trello [1].",
+   "best_rerank_score": 5.136,
+   "sentences": [
+    {
+     "text": "Trello will be decommissioned across the agency effective September 1, 2025, and after that date, Trello boards and cards will no longer be accessible.",
+     "citations": [
+      1
+     ],
+     "status": "supported",
+     "reason": "Directly stated in source"
+    },
+    {
+     "text": "If you still have Trello artifacts you need to retain, you should export them now using JSON to preserve full board content, including comments.",
+     "citations": [
+      1
+     ],
+     "status": "supported",
+     "reason": "Explicit export instruction"
+    },
+    {
+     "text": "GSA IT has not designated a single replacement product, but there are recommended alternatives to consider based on common uses of Trello.",
+     "citations": [
+      1
+     ],
+     "status": "supported",
+     "reason": "Clearly noted in source"
+    }
+   ],
+   "support_rate": 1.0,
+   "served_by": {
+    "answer": "databricks/databricks-llama-4-maverick",
+    "verify": "databricks/databricks-gpt-oss-120b"
+   },
+   "cost_usd": 0.001342,
+   "latency_ms": 7688,
+   "timings_ms": {
+    "retrieve.bm25": 0.5,
+    "retrieve.embed_query": 0.7,
+    "retrieve.vector_search": 24.4,
+    "retrieve.rerank": 3813.6,
+    "retrieve": 3839.4,
+    "generate": 1524.0,
+    "verify": 2324.2
+   },
+   "source_chunk": "tools/trello.md#0",
+   "source_cited": true,
+   "grade": "correct",
+   "grade_reason": "Includes all key facts, no contradictions",
+   "judge_cost_usd": 0.00019905
+  },
+  {
+   "id": "q015",
+   "answerable": true,
+   "question": "If I'm working remotely instead of my usual office, how should I let the team know I'm not physically present?",
+   "status": "answered",
+   "decline_reason": "",
+   "answer": "You should use the 18F Out of Office (OOO) calendar to let the team know you're working remotely if you're assigned to an office.[1]",
+   "draft": "You should use the 18F Out of Office (OOO) calendar to let the team know you're working remotely if you're assigned to an office [1]. This helps others be aware of your location and availability.",
+   "best_rerank_score": 4.461,
+   "sentences": [
+    {
+     "text": "You should use the 18F Out of Office (OOO) calendar to let the team know you're working remotely if you're assigned to an office.",
+     "citations": [
+      1
+     ],
+     "status": "supported",
+     "reason": "Source explicitly advises using OOO calendar when assigned to office and remote"
+    },
+    {
+     "text": "This helps others be aware of your location and availability.",
+     "citations": [],
+     "status": "uncited",
+     "reason": "no citation"
+    }
+   ],
+   "support_rate": 0.5,
+   "served_by": {
+    "answer": "databricks/databricks-llama-4-maverick",
+    "verify": "databricks/databricks-gpt-oss-120b"
+   },
+   "cost_usd": 0.000926,
+   "latency_ms": 7811,
+   "timings_ms": {
+    "retrieve.bm25": 0.6,
+    "retrieve.embed_query": 0.6,
+    "retrieve.vector_search": 25.1,
+    "retrieve.rerank": 5829.4,
+    "retrieve": 5855.8,
+    "generate": 1011.6,
+    "verify": 943.2
+   },
+   "source_chunk": "general-information-and-resources/distributed.md#6",
+   "source_cited": true,
+   "grade": "correct",
+   "grade_reason": "Provides the key solution using the OOO calendar without contradiction",
+   "judge_cost_usd": 0.00021255
+  },
+  {
+   "id": "q016",
+   "answerable": true,
+   "question": "Do open-ended feedback forms require PRA clearance?",
+   "status": "answered",
+   "decline_reason": "",
+   "answer": "Open-ended feedback forms do not require PRA clearance, as they ask open-ended questions like \"How can we improve this website?\" or \"Please let us know your thoughts\".[1]",
+   "draft": "Open-ended feedback forms do not require PRA clearance, as they ask open-ended questions like \"How can we improve this website?\" or \"Please let us know your thoughts\" [1].",
+   "best_rerank_score": 7.751,
+   "sentences": [
+    {
+     "text": "Open-ended feedback forms do not require PRA clearance, as they ask open-ended questions like \"How can we improve this website?\" or \"Please let us know your thoughts\".",
+     "citations": [
+      1
+     ],
+     "status": "supported",
+     "reason": "Source lists open-ended forms as not needing PRA"
+    }
+   ],
+   "support_rate": 1.0,
+   "served_by": {
+    "answer": "databricks/databricks-llama-4-maverick",
+    "verify": "databricks/databricks-gpt-oss-120b"
+   },
+   "cost_usd": 0.000874,
+   "latency_ms": 6003,
+   "timings_ms": {
+    "retrieve.bm25": 0.4,
+    "retrieve.embed_query": 0.7,
+    "retrieve.vector_search": 31.3,
+    "retrieve.rerank": 4465.2,
+    "retrieve": 4497.7,
+    "generate": 575.2,
+    "verify": 930.5
+   },
+   "source_chunk": "training-and-development/pra-for-user-research.md#4",
+   "source_cited": true,
+   "grade": "correct",
+   "grade_reason": "Matches reference; states no PRA clearance needed for open-ended forms.",
+   "judge_cost_usd": 0.0001077
+  },
+  {
+   "id": "q017",
+   "answerable": true,
+   "question": "What does OLU stand for and what is it used for?",
+   "status": "answered",
+   "decline_reason": "",
+   "answer": "OLU stands for Online University, which is used for mandatory trainings, recommended and optional training opportunities, and personal development courses for GSA employees.[2][1] It is also a tool for creating Individual Development Plans to help employees enhance their professional skills.[3] OLU offers over 2,000 personal development courses and a large selection of online books.[1] Employees should log in to OLU monthly to check for assigned classes and complete mandatory trainings on time.[6] Time spent taking OLU trainings should be coded as `969 - GSA-mandated Non-Billable Work` in Tock.[2]",
+   "draft": "OLU stands for Online University, which is used for mandatory trainings, recommended and optional training opportunities, and personal development courses for GSA employees [2][1]. It is also a tool for creating Individual Development Plans to help employees enhance their professional skills [3]. OLU offers over 2,000 personal development courses and a large selection of online books [1]. Employees should log in to OLU monthly to check for assigned classes and complete mandatory trainings on time [6]. Time spent taking OLU trainings should be coded as `969 - GSA-mandated Non-Billable Work` in Tock [2].",
+   "best_rerank_score": 4.722,
+   "sentences": [
+    {
+     "text": "OLU stands for Online University, which is used for mandatory trainings, recommended and optional training opportunities, and personal development courses for GSA employees.",
+     "citations": [
+      2,
+      1
+     ],
+     "status": "supported",
+     "reason": "Sources state OLU covers all training types"
+    },
+    {
+     "text": "It is also a tool for creating Individual Development Plans to help employees enhance their professional skills.",
+     "citations": [
+      3
+     ],
+     "status": "supported",
+     "reason": "Source defines IDP tool in OLU"
+    },
+    {
+     "text": "OLU offers over 2,000 personal development courses and a large selection of online books.",
+     "citations": [
+      1
+     ],
+     "status": "supported",
+     "reason": "Source lists 2,000 courses and books"
+    },
+    {
+     "text": "Employees should log in to OLU monthly to check for assigned classes and complete mandatory trainings on time.",
+     "citations": [
+      6
+     ],
+     "status": "supported",
+     "reason": "Source advises monthly login for mandatory classes"
+    },
+    {
+     "text": "Time spent taking OLU trainings should be coded as `969 - GSA-mandated Non-Billable Work` in Tock.",
+     "citations": [
+      2
+     ],
+     "status": "supported",
+     "reason": "Source gives exact coding instruction"
+    }
+   ],
+   "support_rate": 1.0,
+   "served_by": {
+    "answer": "databricks/databricks-llama-4-maverick",
+    "verify": "databricks/databricks-gpt-oss-120b"
+   },
+   "cost_usd": 0.000969,
+   "latency_ms": 10182,
+   "timings_ms": {
+    "retrieve.bm25": 0.5,
+    "retrieve.embed_query": 0.6,
+    "retrieve.vector_search": 20.7,
+    "retrieve.rerank": 3101.1,
+    "retrieve": 3123.1,
+    "generate": 2190.7,
+    "verify": 4868.2
+   },
+   "source_chunk": "general-information-and-resources/glossary.md#6",
+   "source_cited": false,
+   "grade": "correct",
+   "grade_reason": "Provides correct definition and usage, extra details do not contradict reference",
+   "judge_cost_usd": 0.0001677
+  },
+  {
+   "id": "q018",
+   "answerable": true,
+   "question": "If my detail is approved, who do I need to email and what information must I include?",
+   "status": "answered",
+   "decline_reason": "",
+   "answer": "If you're going on a detail to another agency, you should email TTS People Ops and Finance with the request.[1] If you're a TTS employee going on a detail within GSA, your supervisor should email PeopleOps and Agreements with specific information, including employee name, office symbol, reimbursable or non-reimbursable detail, new supervisor's name, Position Description number or \"Detail to Unclassified Duties\" with a list of duties, and desired start date and length of the detail.[3] The required information includes employee name, office symbol, whether the detail is reimbursable, new supervisor's name, Position Description number or a list of duties, and start date and length of the detail.[3][6]",
+   "draft": "If you're going on a detail to another agency, you should email TTS People Ops and Finance with the request [1]. \nIf you're a TTS employee going on a detail within GSA, your supervisor should email PeopleOps and Agreements with specific information, including employee name, office symbol, reimbursable or non-reimbursable detail, new supervisor's name, Position Description number or \"Detail to Unclassified Duties\" with a list of duties, and desired start date and length of the detail [3]. \nIf you're a hiring manager bringing in an external detailee or posting a detail within GSA and have selected a candidate, you should email PeopleOps, Finance, and Agreements with the same information as above [4][6]. \nThe required information includes employee name, office symbol, whether the detail is reimbursable, new supervisor's name, Position Description number or a list of duties, and start date and length of the detail [3][6]. \nThe length of the detail and other specifics may vary depending on whether it's within GSA or to another agency [1][3].",
+   "best_rerank_score": 3.323,
+   "sentences": [
+    {
+     "text": "If you're going on a detail to another agency, you should email TTS People Ops and Finance with the request.",
+     "citations": [
+      1
+     ],
+     "status": "supported",
+     "reason": "Source says email People Ops and Finance."
+    },
+    {
+     "text": "If you're a TTS employee going on a detail within GSA, your supervisor should email PeopleOps and Agreements with specific information, including employee name, office symbol, reimbursable or non-reimbursable detail, new supervisor's name, Position Description number or \"Detail to Unclassified Duties\" with a list of duties, and desired start date and length of the detail.",
+     "citations": [
+      3
+     ],
+     "status": "supported",
+     "reason": "Source lists required email info for GSA detail."
+    },
+    {
+     "text": "If you're a hiring manager bringing in an external detailee or posting a detail within GSA and have selected a candidate, you should email PeopleOps, Finance, and Agreements with the same information as above.",
+     "citations": [
+      4,
+      6
+     ],
+     "status": "unsupported",
+     "reason": "External detail source lacks info list; claim not supported."
+    },
+    {
+     "text": "The required information includes employee name, office symbol, whether the detail is reimbursable, new supervisor's name, Position Description number or a list of duties, and start date and length of the detail.",
+     "citations": [
+      3,
+      6
+     ],
+     "status": "supported",
+     "reason": "Both sources list required information."
+    },
+    {
+     "text": "The length of the detail and other specifics may vary depending on whether it's within GSA or to another agency.",
+     "citations": [
+      1,
+      3
+     ],
+     "status": "unsupported",
+     "reason": "Sources do not mention differing lengths."
+    }
+   ],
+   "support_rate": 0.6,
+   "served_by": {
+    "answer": "databricks/databricks-llama-4-maverick",
+    "verify": "databricks/databricks-gpt-oss-120b"
+   },
+   "cost_usd": 0.002318,
+   "latency_ms": 21036,
+   "timings_ms": {
+    "retrieve.bm25": 0.5,
+    "retrieve.embed_query": 0.6,
+    "retrieve.vector_search": 23.5,
+    "retrieve.rerank": 4293.7,
+    "retrieve": 4318.4,
+    "generate": 4477.4,
+    "verify": 12239.7
+   },
+   "source_chunk": "hiring-staying-or-changing-jobs/gsa-details.md#3",
+   "source_cited": true,
+   "grade": "partial",
+   "grade_reason": "Missing Finance in internal detail scenario",
+   "judge_cost_usd": 0.00033195
+  },
+  {
+   "id": "q019",
+   "answerable": true,
+   "question": "When does a project officially become billable and who initiates that transition?",
+   "status": "answered",
+   "decline_reason": "",
+   "answer": "The account manager initiates this transition by reaching out to the Tock team to create the Tock line and scheduling an internal kickoff with the 18F project team.[1] The account manager is also responsible for providing information to TTS Operations staff to create the billable Tock project.[4] This marks the beginning of billable work on the project.[1]",
+   "draft": "A project officially becomes billable after an agreement is executed and staffed, and a Tock line is created. The account manager initiates this transition by reaching out to the Tock team to create the Tock line and scheduling an internal kickoff with the 18F project team [1]. The account manager is also responsible for providing information to TTS Operations staff to create the billable Tock project [4]. This marks the beginning of billable work on the project [1].",
+   "best_rerank_score": -0.353,
+   "sentences": [
+    {
+     "text": "A project officially becomes billable after an agreement is executed and staffed, and a Tock line is created.",
+     "citations": [],
+     "status": "uncited",
+     "reason": "no citation"
+    },
+    {
+     "text": "The account manager initiates this transition by reaching out to the Tock team to create the Tock line and scheduling an internal kickoff with the 18F project team.",
+     "citations": [
+      1
+     ],
+     "status": "supported",
+     "reason": "Source states AM reaches out and schedules kickoff."
+    },
+    {
+     "text": "The account manager is also responsible for providing information to TTS Operations staff to create the billable Tock project.",
+     "citations": [
+      4
+     ],
+     "status": "supported",
+     "reason": "Source says AM provides info for project creation."
+    },
+    {
+     "text": "This marks the beginning of billable work on the project.",
+     "citations": [
+      1
+     ],
+     "status": "supported",
+     "reason": "Source says this marks beginning of billable work."
+    }
+   ],
+   "support_rate": 0.75,
+   "served_by": {
+    "answer": "databricks/databricks-llama-4-maverick",
+    "verify": "databricks/databricks-gpt-oss-120b"
+   },
+   "cost_usd": 0.001189,
+   "latency_ms": 12707,
+   "timings_ms": {
+    "retrieve.bm25": 0.3,
+    "retrieve.embed_query": 0.5,
+    "retrieve.vector_search": 9.3,
+    "retrieve.rerank": 3743.3,
+    "retrieve": 3753.5,
+    "generate": 1564.0,
+    "verify": 7389.1
+   },
+   "source_chunk": "18f/chapters/account-manager.md#4",
+   "source_cited": true,
+   "grade": "partial",
+   "grade_reason": "Missing agreement execution, staffing, and ownership handoff details",
+   "judge_cost_usd": 0.00020865
+  },
+  {
+   "id": "q020",
+   "answerable": true,
+   "question": "What are the weekly utilization hour targets for a supervisor who manages four direct reports?",
+   "status": "answered",
+   "decline_reason": "",
+   "answer": "A supervisor with four direct reports is expected to have a utilization percentage target of 60% and target hours of 18-24 hours.[1]",
+   "draft": "A supervisor with four direct reports is expected to have a utilization percentage target of 60% and target hours of 18-24 hours [1].",
+   "best_rerank_score": 1.841,
+   "sentences": [
+    {
+     "text": "A supervisor with four direct reports is expected to have a utilization percentage target of 60% and target hours of 18-24 hours.",
+     "citations": [
+      1
+     ],
+     "status": "supported",
+     "reason": "Table matches exactly"
+    }
+   ],
+   "support_rate": 1.0,
+   "served_by": {
+    "answer": "databricks/databricks-llama-4-maverick",
+    "verify": "databricks/databricks-gpt-oss-120b"
+   },
+   "cost_usd": 0.000699,
+   "latency_ms": 7111,
+   "timings_ms": {
+    "retrieve.bm25": 0.4,
+    "retrieve.embed_query": 0.6,
+    "retrieve.vector_search": 22.8,
+    "retrieve.rerank": 3673.5,
+    "retrieve": 3697.5,
+    "generate": 1116.9,
+    "verify": 2296.3
+   },
+   "source_chunk": "about-us/centers-of-excellence/operations/tock.md#1",
+   "source_cited": true,
+   "grade": "correct",
+   "grade_reason": "Matches both utilization % and hour range",
+   "judge_cost_usd": 0.000123
+  },
+  {
+   "id": "q021",
+   "answerable": true,
+   "question": "Do I have to locate and complete the Travel Card Training on my own, and where can I find it?",
+   "status": "answered",
+   "decline_reason": "",
+   "answer": "You have to locate and complete the Travel Card Training course on your own in the Online University (OLU) by searching for \"Travel Card Training\".[1]",
+   "draft": "You have to locate and complete the Travel Card Training course on your own in the Online University (OLU) by searching for \"Travel Card Training\" [1].",
+   "best_rerank_score": 2.367,
+   "sentences": [
+    {
+     "text": "You have to locate and complete the Travel Card Training course on your own in the Online University (OLU) by searching for \"Travel Card Training\".",
+     "citations": [
+      1
+     ],
+     "status": "supported",
+     "reason": "Source states you must find it by searching"
+    }
+   ],
+   "support_rate": 1.0,
+   "served_by": {
+    "answer": "databricks/databricks-llama-4-maverick",
+    "verify": "databricks/databricks-gpt-oss-120b"
+   },
+   "cost_usd": 0.000671,
+   "latency_ms": 6669,
+   "timings_ms": {
+    "retrieve.bm25": 0.5,
+    "retrieve.embed_query": 0.6,
+    "retrieve.vector_search": 22.6,
+    "retrieve.rerank": 4006.8,
+    "retrieve": 4030.6,
+    "generate": 603.0,
+    "verify": 2035.0
+   },
+   "source_chunk": "travel-and-leave/travel-and-leave-policies/first-time-travel-get-in-concur.md#3",
+   "source_cited": true,
+   "grade": "correct",
+   "grade_reason": "Includes self‑completion, OLU location, and search method",
+   "judge_cost_usd": 0.00019035
+  },
+  {
+   "id": "q022",
+   "answerable": true,
+   "question": "How long do I have to report a harassment incident after it occurs?",
+   "status": "answered",
+   "decline_reason": "",
+   "answer": "You may have a 45-day window from the date of the incident to report it to GSA.[1]",
+   "draft": "You may have a 45-day window from the date of the incident to report it to GSA [1].",
+   "best_rerank_score": 5.82,
+   "sentences": [
+    {
+     "text": "You may have a 45-day window from the date of the incident to report it to GSA.",
+     "citations": [
+      1
+     ],
+     "status": "supported",
+     "reason": "Source states 45‑day reporting window"
+    }
+   ],
+   "support_rate": 1.0,
+   "served_by": {
+    "answer": "databricks/databricks-llama-4-maverick",
+    "verify": "databricks/databricks-gpt-oss-120b"
+   },
+   "cost_usd": 0.000986,
+   "latency_ms": 5113,
+   "timings_ms": {
+    "retrieve.bm25": 0.4,
+    "retrieve.embed_query": 0.6,
+    "retrieve.vector_search": 19.1,
+    "retrieve.rerank": 2988.8,
+    "retrieve": 3008.9,
+    "generate": 469.1,
+    "verify": 1634.8
+   },
+   "source_chunk": "about-us/code-of-conduct.md#6",
+   "source_cited": true,
+   "grade": "partial",
+   "grade_reason": "Omits the conditional “depending on your complaint” qualifier.",
+   "judge_cost_usd": 0.00018195
+  },
+  {
+   "id": "q023",
+   "answerable": true,
+   "question": "What is our agency's approach to acquiring digital products and services?",
+   "status": "answered",
+   "decline_reason": "",
+   "answer": "Our agency's approach to acquiring digital products and services involves procurements of intentionally modest scope, delivering end-user value more rapidly, and assessing results more quickly to refine approaches over time.[2] We consult with agency partners to demonstrate compliance within efficient acquisition approaches and develop innovative strategies within the Federal Acquisition Regulation (FAR).[2] The approach is agile, human-centered, and cross-functional, preparing partners to work with modern vendor teams iteratively.[4] We also focus on building partner capacity to be better buyers and managers of custom software development teams.[5] This approach is rooted in the tenets of centering on user needs, understanding the problem, building often and iteratively, building partner capacity, and being open by default.[3]",
+   "draft": "Our agency's approach to acquiring digital products and services involves procurements of intentionally modest scope, delivering end-user value more rapidly, and assessing results more quickly to refine approaches over time [2]. We consult with agency partners to demonstrate compliance within efficient acquisition approaches and develop innovative strategies within the Federal Acquisition Regulation (FAR) [2]. The approach is agile, human-centered, and cross-functional, preparing partners to work with modern vendor teams iteratively [4]. We also focus on building partner capacity to be better buyers and managers of custom software development teams [5]. This approach is rooted in the tenets of centering on user needs, understanding the problem, building often and iteratively, building partner capacity, and being open by default [3].",
+   "best_rerank_score": 8.005,
+   "sentences": [
+    {
+     "text": "Our agency's approach to acquiring digital products and services involves procurements of intentionally modest scope, delivering end-user value more rapidly, and assessing results more quickly to refine approaches over time.",
+     "citations": [
+      2
+     ],
+     "status": "supported",
+     "reason": "Exact wording in source [2]"
+    },
+    {
+     "text": "We consult with agency partners to demonstrate compliance within efficient acquisition approaches and develop innovative strategies within the Federal Acquisition Regulation (FAR).",
+     "citations": [
+      2
+     ],
+     "status": "supported",
+     "reason": "Directly from source [2]"
+    },
+    {
+     "text": "The approach is agile, human-centered, and cross-functional, preparing partners to work with modern vendor teams iteratively.",
+     "citations": [
+      4
+     ],
+     "status": "supported",
+     "reason": "Matches language in source [4]"
+    },
+    {
+     "text": "We also focus on building partner capacity to be better buyers and managers of custom software development teams.",
+     "citations": [
+      5
+     ],
+     "status": "supported",
+     "reason": "Stated in source [5]"
+    },
+    {
+     "text": "This approach is rooted in the tenets of centering on user needs, understanding the problem, building often and iteratively, building partner capacity, and being open by default.",
+     "citations": [
+      3
+     ],
+     "status": "supported",
+     "reason": "Listed tenets in source [3]"
+    }
+   ],
+   "support_rate": 1.0,
+   "served_by": {
+    "answer": "databricks/databricks-llama-4-maverick",
+    "verify": "databricks/databricks-gpt-oss-120b"
+   },
+   "cost_usd": 0.001489,
+   "latency_ms": 16076,
+   "timings_ms": {
+    "retrieve.bm25": 0.4,
+    "retrieve.embed_query": 0.6,
+    "retrieve.vector_search": 10.2,
+    "retrieve.rerank": 3143.5,
+    "retrieve": 3154.7,
+    "generate": 2348.0,
+    "verify": 10572.9
+   },
+   "source_chunk": "18f/chapters/acqstack.md#5",
+   "source_cited": true,
+   "grade": "correct",
+   "grade_reason": "Includes all key points, no contradictions",
+   "judge_cost_usd": 0.00023535
+  },
+  {
+   "id": "q024",
+   "answerable": true,
+   "question": "Where are the men's, women's, and all-sex restrooms located, and when is the Health Unit all-sex bathroom available?",
+   "status": "answered",
+   "decline_reason": "",
+   "answer": "In San Francisco, the men's and women's bathrooms are down the hall from the TTS office, with the men's room on the left and the women's room past the stairwell on the left.[1] An all-sex bathroom is available in the Nimitz Suite on the third floor, and also in the Health Unit in the basement on Tuesday, Wednesday, and Thursday.[1][3] The Health Unit's hours are 9:00 a.m. to 3:30 p.m. on Tuesday and Thursday, and 9:00 a.m. to 4:00 p.m. on Wednesday.[3] In Washington, D.C., a single-occupancy, wheelchair-accessible all-sex bathroom is located on the third floor in wing three, room 3355.[2] In Chicago, the bathrooms are down the hall on the west side of the elevator bank.[6]",
+   "draft": "In San Francisco, the men's and women's bathrooms are down the hall from the TTS office, with the men's room on the left and the women's room past the stairwell on the left [1]. An all-sex bathroom is available in the Nimitz Suite on the third floor, and also in the Health Unit in the basement on Tuesday, Wednesday, and Thursday [1][3]. The Health Unit's hours are 9:00 a.m. to 3:30 p.m. on Tuesday and Thursday, and 9:00 a.m. to 4:00 p.m. on Wednesday [3]. In Washington, D.C., a single-occupancy, wheelchair-accessible all-sex bathroom is located on the third floor in wing three, room 3355 [2]. In Chicago, the bathrooms are down the hall on the west side of the elevator bank [6].",
+   "best_rerank_score": 6.474,
+   "sentences": [
+    {
+     "text": "In San Francisco, the men's and women's bathrooms are down the hall from the TTS office, with the men's room on the left and the women's room past the stairwell on the left.",
+     "citations": [
+      1
+     ],
+     "status": "supported",
+     "reason": "Matches source wording"
+    },
+    {
+     "text": "An all-sex bathroom is available in the Nimitz Suite on the third floor, and also in the Health Unit in the basement on Tuesday, Wednesday, and Thursday.",
+     "citations": [
+      1,
+      3
+     ],
+     "status": "supported",
+     "reason": "Both locations and hours cited"
+    },
+    {
+     "text": "The Health Unit's hours are 9:00 a.m. to 3:30 p.m. on Tuesday and Thursday, and 9:00 a.m. to 4:00 p.m. on Wednesday.",
+     "citations": [
+      3
+     ],
+     "status": "supported",
+     "reason": "Exact hours listed"
+    },
+    {
+     "text": "In Washington, D.C., a single-occupancy, wheelchair-accessible all-sex bathroom is located on the third floor in wing three, room 3355.",
+     "citations": [
+      2
+     ],
+     "status": "supported",
+     "reason": "Exact description given"
+    },
+    {
+     "text": "In Chicago, the bathrooms are down the hall on the west side of the elevator bank.",
+     "citations": [
+      6
+     ],
+     "status": "supported",
+     "reason": "Matches source description"
+    }
+   ],
+   "support_rate": 1.0,
+   "served_by": {
+    "answer": "databricks/databricks-llama-4-maverick",
+    "verify": "databricks/databricks-gpt-oss-120b"
+   },
+   "cost_usd": 0.001173,
+   "latency_ms": 19566,
+   "timings_ms": {
+    "retrieve.bm25": 0.5,
+    "retrieve.embed_query": 0.7,
+    "retrieve.vector_search": 30.1,
+    "retrieve.rerank": 3632.9,
+    "retrieve": 3664.4,
+    "generate": 2964.1,
+    "verify": 12937.7
+   },
+   "source_chunk": "general-information-and-resources/san-francisco.md#20",
+   "source_cited": true,
+   "grade": "correct",
+   "grade_reason": "All reference facts present, no contradictions",
+   "judge_cost_usd": 0.00035625
+  },
+  {
+   "id": "q025",
+   "answerable": true,
+   "question": "Which static analysis tools should I use for dependency and code security checks in a Go project?",
+   "status": "answered",
+   "decline_reason": "",
+   "answer": "For a Go project, you should use Snyk for dependency analysis and Go Meta Linter with security-related linters enabled, or CodeQL, for code security analysis.[4]",
+   "draft": "For a Go project, you should use Snyk for dependency analysis and Go Meta Linter with security-related linters enabled, or CodeQL, for code security analysis [4].",
+   "best_rerank_score": 6.066,
+   "sentences": [
+    {
+     "text": "For a Go project, you should use Snyk for dependency analysis and Go Meta Linter with security-related linters enabled, or CodeQL, for code security analysis.",
+     "citations": [
+      4
+     ],
+     "status": "supported",
+     "reason": "Matches table entries exactly"
+    }
+   ],
+   "support_rate": 1.0,
+   "served_by": {
+    "answer": "databricks/databricks-llama-4-maverick",
+    "verify": "databricks/databricks-gpt-oss-120b"
+   },
+   "cost_usd": 0.000822,
+   "latency_ms": 6326,
+   "timings_ms": {
+    "retrieve.bm25": 0.5,
+    "retrieve.embed_query": 0.7,
+    "retrieve.vector_search": 14.3,
+    "retrieve.rerank": 3696.6,
+    "retrieve": 3712.1,
+    "generate": 916.2,
+    "verify": 1697.4
+   },
+   "source_chunk": "launching-software/security.md#6",
+   "source_cited": true,
+   "grade": "correct",
+   "grade_reason": "Matches all key recommendations",
+   "judge_cost_usd": 0.00014385
+  },
+  {
+   "id": "q026",
+   "answerable": true,
+   "question": "What messaging apps does TTS use for internal communication, and which one is most commonly used?",
+   "status": "answered",
+   "decline_reason": "",
+   "answer": "TTS uses Gmail, Google Chat, and Slack for internal communication.[1] Slack is a widely-used messaging application at TTS, and it uses themed chat rooms called channels to help teams communicate.[1][3] Many folks in TTS prefer Slack over Google Chat.[1]",
+   "draft": "TTS uses Gmail, Google Chat, and Slack for internal communication [1]. Slack is a widely-used messaging application at TTS, and it uses themed chat rooms called channels to help teams communicate [1][3]. Many folks in TTS prefer Slack over Google Chat [1]. Slack is considered the primary instant messaging tool [3].",
+   "best_rerank_score": 6.958,
+   "sentences": [
+    {
+     "text": "TTS uses Gmail, Google Chat, and Slack for internal communication.",
+     "citations": [
+      1
+     ],
+     "status": "supported",
+     "reason": "Source lists Gmail, Google Chat, Slack."
+    },
+    {
+     "text": "Slack is a widely-used messaging application at TTS, and it uses themed chat rooms called channels to help teams communicate.",
+     "citations": [
+      1,
+      3
+     ],
+     "status": "supported",
+     "reason": "Both sources describe Slack usage and channels."
+    },
+    {
+     "text": "Many folks in TTS prefer Slack over Google Chat.",
+     "citations": [
+      1
+     ],
+     "status": "supported",
+     "reason": "Source notes many folks prefer Slack."
+    },
+    {
+     "text": "Slack is considered the primary instant messaging tool.",
+     "citations": [
+      3
+     ],
+     "status": "unsupported",
+     "reason": "Source does not state Slack is primary."
+    }
+   ],
+   "support_rate": 0.75,
+   "served_by": {
+    "answer": "databricks/databricks-llama-4-maverick",
+    "verify": "databricks/databricks-gpt-oss-120b"
+   },
+   "cost_usd": 0.001048,
+   "latency_ms": 8533,
+   "timings_ms": {
+    "retrieve.bm25": 0.5,
+    "retrieve.embed_query": 0.7,
+    "retrieve.vector_search": 18.1,
+    "retrieve.rerank": 2861.1,
+    "retrieve": 2880.5,
+    "generate": 1966.3,
+    "verify": 3685.8
+   },
+   "source_chunk": "getting-started/index.md#6",
+   "source_cited": true,
+   "grade": "correct",
+   "grade_reason": "Mentions Google Chat and Slack preference, no contradictions",
+   "judge_cost_usd": 0.00019185
+  },
+  {
+   "id": "q027",
+   "answerable": true,
+   "question": "How do I request a loaner laptop, and is it possible to get a Mac loaner for a third-party assessment?",
+   "status": "answered",
+   "decline_reason": "",
+   "answer": "To request a loaner laptop, you need to open a Service Now ticket requesting `GSA Hardware Request - Loaner` and provide the rationale for the request, contact and shipping information, and a user name on the device.[1] GSA IT does not currently have a Mac Loaner Program, but can provide loaners for exceptional cases like needing a machine for a Third-Party Assessment Organization (3PAO) that needs to match the machines of developers on the team.[1] If GSA IT doesn't have any available inventory to issue a loaner, you should contact the Tech Portfolio to determine a suitable alternative.[1]",
+   "draft": "To request a loaner laptop, you need to open a Service Now ticket requesting `GSA Hardware Request - Loaner` and provide the rationale for the request, contact and shipping information, and a user name on the device [1]. GSA IT does not currently have a Mac Loaner Program, but can provide loaners for exceptional cases like needing a machine for a Third-Party Assessment Organization (3PAO) that needs to match the machines of developers on the team [1]. If GSA IT doesn't have any available inventory to issue a loaner, you should contact the Tech Portfolio to determine a suitable alternative [1].",
+   "best_rerank_score": 8.041,
+   "sentences": [
+    {
+     "text": "To request a loaner laptop, you need to open a Service Now ticket requesting `GSA Hardware Request - Loaner` and provide the rationale for the request, contact and shipping information, and a user name on the device.",
+     "citations": [
+      1
+     ],
+     "status": "supported",
+     "reason": "Matches ticket and info steps"
+    },
+    {
+     "text": "GSA IT does not currently have a Mac Loaner Program, but can provide loaners for exceptional cases like needing a machine for a Third-Party Assessment Organization (3PAO) that needs to match the machines of developers on the team.",
+     "citations": [
+      1
+     ],
+     "status": "supported",
+     "reason": "Exact statement about Mac loaner"
+    },
+    {
+     "text": "If GSA IT doesn't have any available inventory to issue a loaner, you should contact the Tech Portfolio to determine a suitable alternative.",
+     "citations": [
+      1
+     ],
+     "status": "supported",
+     "reason": "Matches Tech Portfolio instruction"
+    }
+   ],
+   "support_rate": 1.0,
+   "served_by": {
+    "answer": "databricks/databricks-llama-4-maverick",
+    "verify": "databricks/databricks-gpt-oss-120b"
+   },
+   "cost_usd": 0.001057,
+   "latency_ms": 8151,
+   "timings_ms": {
+    "retrieve.bm25": 0.4,
+    "retrieve.embed_query": 0.6,
+    "retrieve.vector_search": 22.3,
+    "retrieve.rerank": 3354.2,
+    "retrieve": 3377.7,
+    "generate": 2195.3,
+    "verify": 2578.0
+   },
+   "source_chunk": "getting-started/equipment.md#6",
+   "source_cited": true,
+   "grade": "correct",
+   "grade_reason": "Includes request method and Mac loaner info, no contradictions",
+   "judge_cost_usd": 0.00025515
+  },
+  {
+   "id": "q028",
+   "answerable": true,
+   "question": "Who is the primary contact for both 18F and the partner on a project?",
+   "status": "answered",
+   "decline_reason": "",
+   "answer": "The project lead is the primary contact for both 18F and the partner stakeholders on a project.[1]",
+   "draft": "The project lead is the primary contact for both 18F and the partner stakeholders on a project [1].",
+   "best_rerank_score": 7.579,
+   "sentences": [
+    {
+     "text": "The project lead is the primary contact for both 18F and the partner stakeholders on a project.",
+     "citations": [
+      1
+     ],
+     "status": "supported",
+     "reason": "Source states project lead serves as primary contact"
+    }
+   ],
+   "support_rate": 1.0,
+   "served_by": {
+    "answer": "databricks/databricks-llama-4-maverick",
+    "verify": "databricks/databricks-gpt-oss-120b"
+   },
+   "cost_usd": 0.001057,
+   "latency_ms": 5844,
+   "timings_ms": {
+    "retrieve.bm25": 0.3,
+    "retrieve.embed_query": 0.7,
+    "retrieve.vector_search": 20.8,
+    "retrieve.rerank": 4228.7,
+    "retrieve": 4250.7,
+    "generate": 730.5,
+    "verify": 862.8
+   },
+   "source_chunk": "18f/projects-partners/leading-projects.md#0",
+   "source_cited": true,
+   "grade": "correct",
+   "grade_reason": "Matches reference; correctly identifies project lead as primary contact",
+   "judge_cost_usd": 0.00012375
+  },
+  {
+   "id": "q029",
+   "answerable": true,
+   "question": "How do I add an image to a Handbook page and make sure it has the proper alt text or CSS class?",
+   "status": "answered",
+   "decline_reason": "",
+   "answer": "The image shortcode ensures the image is available on the web after publication.[1][3]",
+   "draft": "To add an image to a Handbook page, first put it in the `_img` directory. Then, use the `image` shortcode with the path to the image and the alt text, or the `image_with_class` shortcode if you need to apply a CSS class for styling purposes. Alt text is required if the image adds context for sighted users, but not if it's purely decorative. The image shortcode ensures the image is available on the web after publication [1][3].",
+   "best_rerank_score": 8.09,
+   "sentences": [
+    {
+     "text": "To add an image to a Handbook page, first put it in the `_img` directory.",
+     "citations": [],
+     "status": "uncited",
+     "reason": "no citation"
+    },
+    {
+     "text": "Then, use the `image` shortcode with the path to the image and the alt text, or the `image_with_class` shortcode if you need to apply a CSS class for styling purposes.",
+     "citations": [],
+     "status": "uncited",
+     "reason": "no citation"
+    },
+    {
+     "text": "Alt text is required if the image adds context for sighted users, but not if it's purely decorative.",
+     "citations": [],
+     "status": "uncited",
+     "reason": "no citation"
+    },
+    {
+     "text": "The image shortcode ensures the image is available on the web after publication.",
+     "citations": [
+      1,
+      3
+     ],
+     "status": "supported",
+     "reason": "Both sources state image shortcode ensures web availability"
+    }
+   ],
+   "support_rate": 0.25,
+   "served_by": {
+    "answer": "databricks/databricks-llama-4-maverick",
+    "verify": "databricks/databricks-gpt-oss-120b"
+   },
+   "cost_usd": 0.001034,
+   "latency_ms": 6848,
+   "timings_ms": {
+    "retrieve.bm25": 0.5,
+    "retrieve.embed_query": 0.6,
+    "retrieve.vector_search": 9.5,
+    "retrieve.rerank": 4102.1,
+    "retrieve": 4112.8,
+    "generate": 1582.7,
+    "verify": 1152.4
+   },
+   "source_chunk": "updating-the-handbook/shortcodes.md#1",
+   "source_cited": true,
+   "grade": "incorrect",
+   "grade_reason": "Omits directory, alt text, CSS class details required",
+   "judge_cost_usd": 0.0001551
+  },
+  {
+   "id": "q030",
+   "answerable": true,
+   "question": "What’s the correct way to give an external collaborator access to a repository?",
+   "status": "answered",
+   "decline_reason": "",
+   "answer": "To give an external collaborator access to a repository, you should manage repo access via teams, not as \"outside collaborators\".[1][3] First, confirm the existence of an active inter-agency agreement or valid contract with the collaborator.[3] Then, ask #admins-github to create a team for the collaborator and add them to it, giving the team read/write permissions on the relevant repositories, with admin rights limited to TTS staff.[3] Alternatively, making the repository public is also a way to give outside agencies and contractors access.[4]",
+   "draft": "To give an external collaborator access to a repository, you should manage repo access via teams, not as \"outside collaborators\" [1][3]. First, confirm the existence of an active inter-agency agreement or valid contract with the collaborator [3]. Then, ask #admins-github to create a team for the collaborator and add them to it, giving the team read/write permissions on the relevant repositories, with admin rights limited to TTS staff [3]. Alternatively, making the repository public is also a way to give outside agencies and contractors access [4].",
+   "best_rerank_score": 4.348,
+   "sentences": [
+    {
+     "text": "To give an external collaborator access to a repository, you should manage repo access via teams, not as \"outside collaborators\".",
+     "citations": [
+      1,
+      3
+     ],
+     "status": "supported",
+     "reason": "Source says use teams, not outside collaborators"
+    },
+    {
+     "text": "First, confirm the existence of an active inter-agency agreement or valid contract with the collaborator.",
+     "citations": [
+      3
+     ],
+     "status": "supported",
+     "reason": "Source lists confirming IAA or contract first"
+    },
+    {
+     "text": "Then, ask #admins-github to create a team for the collaborator and add them to it, giving the team read/write permissions on the relevant repositories, with admin rights limited to TTS staff.",
+     "citations": [
+      3
+     ],
+     "status": "supported",
+     "reason": "Source instructs admins to create team, add members, set read/write"
+    },
+    {
+     "text": "Alternatively, making the repository public is also a way to give outside agencies and contractors access.",
+     "citations": [
+      4
+     ],
+     "status": "supported",
+     "reason": "Source mentions making repos public for access"
+    }
+   ],
+   "support_rate": 1.0,
+   "served_by": {
+    "answer": "databricks/databricks-llama-4-maverick",
+    "verify": "databricks/databricks-gpt-oss-120b"
+   },
+   "cost_usd": 0.001506,
+   "latency_ms": 9513,
+   "timings_ms": {
+    "retrieve.bm25": 0.4,
+    "retrieve.embed_query": 0.4,
+    "retrieve.vector_search": 11.5,
+    "retrieve.rerank": 3802.6,
+    "retrieve": 3815.0,
+    "generate": 2132.2,
+    "verify": 3566.0
+   },
+   "source_chunk": "tools/github.md#11",
+   "source_cited": true,
+   "grade": "correct",
+   "grade_reason": "Includes team‑based access and avoids outside collaborators, matching reference",
+   "judge_cost_usd": 0.0002079
+  },
+  {
+   "id": "q031",
+   "answerable": true,
+   "question": "What is the deadline for submitting my FY25 self-assessment?",
+   "status": "answered",
+   "decline_reason": "",
+   "answer": "The deadline for submitting your FY25 self-assessment is October 17, 2025.[1]",
+   "draft": "The deadline for submitting your FY25 self-assessment is October 17, 2025 [1].",
+   "best_rerank_score": 3.326,
+   "sentences": [
+    {
+     "text": "The deadline for submitting your FY25 self-assessment is October 17, 2025.",
+     "citations": [
+      1
+     ],
+     "status": "supported",
+     "reason": "Table lists October 17 2025 as due date"
+    }
+   ],
+   "support_rate": 1.0,
+   "served_by": {
+    "answer": "databricks/databricks-llama-4-maverick",
+    "verify": "databricks/databricks-gpt-oss-120b"
+   },
+   "cost_usd": 0.000785,
+   "latency_ms": 7145,
+   "timings_ms": {
+    "retrieve.bm25": 0.4,
+    "retrieve.embed_query": 0.8,
+    "retrieve.vector_search": 22.3,
+    "retrieve.rerank": 4662.8,
+    "retrieve": 4686.4,
+    "generate": 873.3,
+    "verify": 1584.7
+   },
+   "source_chunk": "performance-management/dates.md#1",
+   "source_cited": true,
+   "grade": "correct",
+   "grade_reason": "Matches reference date exactly, no contradictions",
+   "judge_cost_usd": 9.675e-05
+  },
+  {
+   "id": "q032",
+   "answerable": true,
+   "question": "What core principles should I follow as a new supervisor to support and develop my team?",
+   "status": "answered",
+   "decline_reason": "",
+   "answer": "By following these principles, you will become a successful and effective supervisor.[1]",
+   "draft": "As a new supervisor, you should follow core principles that include inspiring team members, coaching and mentoring them, and providing constructive feedback that is timely, specific, and actionable. You should also promote, advocate, and champion others, especially those from under-served and under-privileged groups, and give credit and take blame. Additionally, making time for team members, actively listening to them, and promoting inclusion throughout the team are essential. By following these principles, you will become a successful and effective supervisor [1].",
+   "best_rerank_score": 6.954,
+   "sentences": [
+    {
+     "text": "As a new supervisor, you should follow core principles that include inspiring team members, coaching and mentoring them, and providing constructive feedback that is timely, specific, and actionable.",
+     "citations": [],
+     "status": "uncited",
+     "reason": "no citation"
+    },
+    {
+     "text": "You should also promote, advocate, and champion others, especially those from under-served and under-privileged groups, and give credit and take blame.",
+     "citations": [],
+     "status": "uncited",
+     "reason": "no citation"
+    },
+    {
+     "text": "Additionally, making time for team members, actively listening to them, and promoting inclusion throughout the team are essential.",
+     "citations": [],
+     "status": "uncited",
+     "reason": "no citation"
+    },
+    {
+     "text": "By following these principles, you will become a successful and effective supervisor.",
+     "citations": [
+      1
+     ],
+     "status": "supported",
+     "reason": "Source states you will become successful supervisor."
+    }
+   ],
+   "support_rate": 0.25,
+   "served_by": {
+    "answer": "databricks/databricks-llama-4-maverick",
+    "verify": "databricks/databricks-gpt-oss-120b"
+   },
+   "cost_usd": 0.001409,
+   "latency_ms": 10926,
+   "timings_ms": {
+    "retrieve.bm25": 0.5,
+    "retrieve.embed_query": 0.7,
+    "retrieve.vector_search": 20.2,
+    "retrieve.rerank": 4834.9,
+    "retrieve": 4856.4,
+    "generate": 1966.9,
+    "verify": 4102.3
+   },
+   "source_chunk": "supervisor-resources/new-supervisor-playbook.md#1",
+   "source_cited": true,
+   "grade": "incorrect",
+   "grade_reason": "Provides no principles; missing all key points from reference",
+   "judge_cost_usd": 0.00013455
+  },
+  {
+   "id": "q033",
+   "answerable": true,
+   "question": "If someone asks me to put my reply in a thread, what should I do?",
+   "status": "answered",
+   "decline_reason": "",
+   "answer": "If someone asks you to put your reply in a thread, you should thread your comments to retain the context of a discussion.[4][5] Threading has several advantages, including keeping a conversation grouped together and avoiding further notifications in the main channel.[2]",
+   "draft": "If someone asks you to put your reply in a thread, you should thread your comments to retain the context of a discussion [4][5]. Threading has several advantages, including keeping a conversation grouped together and avoiding further notifications in the main channel [2].",
+   "best_rerank_score": -0.037,
+   "sentences": [
+    {
+     "text": "If someone asks you to put your reply in a thread, you should thread your comments to retain the context of a discussion.",
+     "citations": [
+      4,
+      5
+     ],
+     "status": "supported",
+     "reason": "Sources state thread to retain context if asked"
+    },
+    {
+     "text": "Threading has several advantages, including keeping a conversation grouped together and avoiding further notifications in the main channel.",
+     "citations": [
+      2
+     ],
+     "status": "supported",
+     "reason": "Source lists grouped conversation and no main channel notifications"
+    }
+   ],
+   "support_rate": 1.0,
+   "served_by": {
+    "answer": "databricks/databricks-llama-4-maverick",
+    "verify": "databricks/databricks-gpt-oss-120b"
+   },
+   "cost_usd": 0.001014,
+   "latency_ms": 11942,
+   "timings_ms": {
+    "retrieve.bm25": 0.4,
+    "retrieve.embed_query": 0.7,
+    "retrieve.vector_search": 27.1,
+    "retrieve.rerank": 4312.0,
+    "retrieve": 4340.4,
+    "generate": 1237.0,
+    "verify": 6364.6
+   },
+   "source_chunk": "about-us/centers-of-excellence/operations/collaboration.md#8",
+   "source_cited": true,
+   "grade": "correct",
+   "grade_reason": "Affirms threading when asked, matching reference without contradiction",
+   "judge_cost_usd": 0.000132
+  },
+  {
+   "id": "q034",
+   "answerable": true,
+   "question": "Do we have to pin the versions of the libraries and other components our applications use?",
+   "status": "answered",
+   "decline_reason": "",
+   "answer": "Yes, all deployed applications should be pinning their library versions to ensure repeatable deployments and to allow for automatic notification of vulnerable dependencies via static analysis.[1]",
+   "draft": "Yes, all deployed applications should be pinning their library versions to ensure repeatable deployments and to allow for automatic notification of vulnerable dependencies via static analysis [1].",
+   "best_rerank_score": 3.438,
+   "sentences": [
+    {
+     "text": "Yes, all deployed applications should be pinning their library versions to ensure repeatable deployments and to allow for automatic notification of vulnerable dependencies via static analysis.",
+     "citations": [
+      1
+     ],
+     "status": "supported",
+     "reason": "Source states both repeatability and notification benefits"
+    }
+   ],
+   "support_rate": 1.0,
+   "served_by": {
+    "answer": "databricks/databricks-llama-4-maverick",
+    "verify": "databricks/databricks-gpt-oss-120b"
+   },
+   "cost_usd": 0.000685,
+   "latency_ms": 8779,
+   "timings_ms": {
+    "retrieve.bm25": 0.5,
+    "retrieve.embed_query": 0.6,
+    "retrieve.vector_search": 26.2,
+    "retrieve.rerank": 4442.4,
+    "retrieve": 4470.0,
+    "generate": 796.9,
+    "verify": 3512.3
+   },
+   "source_chunk": "launching-software/infrastructure.md#54",
+   "source_cited": true,
+   "grade": "correct",
+   "grade_reason": "Matches key fact; no contradictions",
+   "judge_cost_usd": 0.00020265
+  },
+  {
+   "id": "q035",
+   "answerable": true,
+   "question": "After my move is approved, do I need to contact my federal health insurance, OPM, or TSP to update my address?",
+   "status": "answered",
+   "decline_reason": "",
+   "answer": "No, you do not need to manually change your address with your federal health insurance companies, OPM, or TSP, as they will receive your new address from GSA once all move-related paperwork and steps are complete.[1]",
+   "draft": "No, you do not need to manually change your address with your federal health insurance companies, OPM, or TSP, as they will receive your new address from GSA once all move-related paperwork and steps are complete [1].",
+   "best_rerank_score": 7.104,
+   "sentences": [
+    {
+     "text": "No, you do not need to manually change your address with your federal health insurance companies, OPM, or TSP, as they will receive your new address from GSA once all move-related paperwork and steps are complete.",
+     "citations": [
+      1
+     ],
+     "status": "supported",
+     "reason": "Source states they receive address from GSA."
+    }
+   ],
+   "support_rate": 1.0,
+   "served_by": {
+    "answer": "databricks/databricks-llama-4-maverick",
+    "verify": "databricks/databricks-gpt-oss-120b"
+   },
+   "cost_usd": 0.00083,
+   "latency_ms": 9760,
+   "timings_ms": {
+    "retrieve.bm25": 0.6,
+    "retrieve.embed_query": 0.8,
+    "retrieve.vector_search": 20.9,
+    "retrieve.rerank": 4538.7,
+    "retrieve": 4561.1,
+    "generate": 1336.5,
+    "verify": 3861.9
+   },
+   "source_chunk": "travel-and-leave/travel-and-leave-policies/moving.md#2",
+   "source_cited": true,
+   "grade": "partial",
+   "grade_reason": "Omits HR Links and telework agreement update",
+   "judge_cost_usd": 0.0001662
+  },
+  {
+   "id": "q036",
+   "answerable": true,
+   "question": "When will my health insurance become active after I start working?",
+   "status": "answered",
+   "decline_reason": "",
+   "answer": "The earliest date your insurance can be effective is two weeks after your start date, assuming you send your documents in immediately.[1]",
+   "draft": "The earliest date your insurance can be effective is two weeks after your start date, assuming you send your documents in immediately [1].",
+   "best_rerank_score": 0.616,
+   "sentences": [
+    {
+     "text": "The earliest date your insurance can be effective is two weeks after your start date, assuming you send your documents in immediately.",
+     "citations": [
+      1
+     ],
+     "status": "supported",
+     "reason": "Exact sentence appears in source"
+    }
+   ],
+   "support_rate": 1.0,
+   "served_by": {
+    "answer": "databricks/databricks-llama-4-maverick",
+    "verify": "databricks/databricks-gpt-oss-120b"
+   },
+   "cost_usd": 0.000676,
+   "latency_ms": 9234,
+   "timings_ms": {
+    "retrieve.bm25": 0.4,
+    "retrieve.embed_query": 0.8,
+    "retrieve.vector_search": 17.1,
+    "retrieve.rerank": 4914.1,
+    "retrieve": 4932.6,
+    "generate": 633.2,
+    "verify": 3668.1
+   },
+   "source_chunk": "getting-started/classes/benefits.md#14",
+   "source_cited": true,
+   "grade": "correct",
+   "grade_reason": "Matches reference exactly, includes key fact and condition.",
+   "judge_cost_usd": 0.0001596
+  },
+  {
+   "id": "q037",
+   "answerable": true,
+   "question": "How do I locate and join the Slack channels for TTS working groups?",
+   "status": "answered",
+   "decline_reason": "",
+   "answer": "Just jump into any of these channels to participate or ask questions.[5]",
+   "draft": "Working groups typically create Slack channels with a `wg-` prefix to coordinate efforts. You can join these channels by searching for them in Slack, as you do not need permission to participate. Just jump into any of these channels to participate or ask questions [5].",
+   "best_rerank_score": 4.474,
+   "sentences": [
+    {
+     "text": "Working groups typically create Slack channels with a `wg-` prefix to coordinate efforts.",
+     "citations": [],
+     "status": "uncited",
+     "reason": "no citation"
+    },
+    {
+     "text": "You can join these channels by searching for them in Slack, as you do not need permission to participate.",
+     "citations": [],
+     "status": "uncited",
+     "reason": "no citation"
+    },
+    {
+     "text": "Just jump into any of these channels to participate or ask questions.",
+     "citations": [
+      5
+     ],
+     "status": "supported",
+     "reason": "Source explicitly says to jump into any channel."
+    }
+   ],
+   "support_rate": 0.333,
+   "served_by": {
+    "answer": "databricks/databricks-llama-4-maverick",
+    "verify": "databricks/databricks-gpt-oss-120b"
+   },
+   "cost_usd": 0.000676,
+   "latency_ms": 10049,
+   "timings_ms": {
+    "retrieve.bm25": 0.6,
+    "retrieve.embed_query": 0.7,
+    "retrieve.vector_search": 29.7,
+    "retrieve.rerank": 4932.0,
+    "retrieve": 4966.1,
+    "generate": 976.8,
+    "verify": 4105.5
+   },
+   "source_chunk": "training-and-development/working-groups-and-guilds-101.md#1",
+   "source_cited": true,
+   "grade": "partial",
+   "grade_reason": "Omits wg- prefix and creation detail, only repeats participation line",
+   "judge_cost_usd": 0.000129
+  },
+  {
+   "id": "q038",
+   "answerable": true,
+   "question": "Will I receive holiday pay on a compressed schedule, and what happens if a holiday lands on my scheduled day off?",
+   "status": "answered",
+   "decline_reason": "",
+   "answer": "You will receive holiday pay for the number of hours you were scheduled to work on a compressed schedule.[1] If a holiday falls on your scheduled day off, GSA may move your holiday one day earlier or later.[1]",
+   "draft": "You will receive holiday pay for the number of hours you were scheduled to work on a compressed schedule [1]. If a holiday falls on your scheduled day off, GSA may move your holiday one day earlier or later [1].",
+   "best_rerank_score": 4.439,
+   "sentences": [
+    {
+     "text": "You will receive holiday pay for the number of hours you were scheduled to work on a compressed schedule.",
+     "citations": [
+      1
+     ],
+     "status": "supported",
+     "reason": "Source states holiday pay for scheduled hours"
+    },
+    {
+     "text": "If a holiday falls on your scheduled day off, GSA may move your holiday one day earlier or later.",
+     "citations": [
+      1
+     ],
+     "status": "supported",
+     "reason": "Source mentions moving holiday if on off day"
+    }
+   ],
+   "support_rate": 1.0,
+   "served_by": {
+    "answer": "databricks/databricks-llama-4-maverick",
+    "verify": "databricks/databricks-gpt-oss-120b"
+   },
+   "cost_usd": 0.000854,
+   "latency_ms": 7947,
+   "timings_ms": {
+    "retrieve.bm25": 0.5,
+    "retrieve.embed_query": 0.8,
+    "retrieve.vector_search": 20.5,
+    "retrieve.rerank": 2724.8,
+    "retrieve": 2746.7,
+    "generate": 1165.0,
+    "verify": 4035.1
+   },
+   "source_chunk": "general-information-and-resources/employee-resources-policies/work-schedules.md#4",
+   "source_cited": true,
+   "grade": "correct",
+   "grade_reason": "Matches both key points; no contradictions",
+   "judge_cost_usd": 0.000189
+  },
+  {
+   "id": "q039",
+   "answerable": true,
+   "question": "How do I request standard GSA business cards through the agency, and how long will they take to arrive?",
+   "status": "answered",
+   "decline_reason": "",
+   "answer": "Your business cards will arrive 7-10 business days after the TTS Ops team makes the payment.[1]",
+   "draft": "To request standard GSA business cards, you need to create an account, fill in the required information, finalize the design, and review your proof, then continue to checkout and request approval through the micropurchase request form. The TTS Ops team will review your order and make the payment. Your business cards will arrive 7-10 business days after the TTS Ops team makes the payment [1].",
+   "best_rerank_score": 6.303,
+   "sentences": [
+    {
+     "text": "To request standard GSA business cards, you need to create an account, fill in the required information, finalize the design, and review your proof, then continue to checkout and request approval through the micropurchase request form.",
+     "citations": [],
+     "status": "uncited",
+     "reason": "no citation"
+    },
+    {
+     "text": "The TTS Ops team will review your order and make the payment.",
+     "citations": [],
+     "status": "uncited",
+     "reason": "no citation"
+    },
+    {
+     "text": "Your business cards will arrive 7-10 business days after the TTS Ops team makes the payment.",
+     "citations": [
+      1
+     ],
+     "status": "supported",
+     "reason": "Source states cards arrive 7-10 days after payment."
+    }
+   ],
+   "support_rate": 0.333,
+   "served_by": {
+    "answer": "databricks/databricks-llama-4-maverick",
+    "verify": "databricks/databricks-gpt-oss-120b"
+   },
+   "cost_usd": 0.001423,
+   "latency_ms": 8929,
+   "timings_ms": {
+    "retrieve.bm25": 0.5,
+    "retrieve.embed_query": 0.6,
+    "retrieve.vector_search": 22.9,
+    "retrieve.rerank": 5149.6,
+    "retrieve": 5173.8,
+    "generate": 1681.9,
+    "verify": 2073.1
+   },
+   "source_chunk": "general-information-and-resources/purchase-requests.md#1",
+   "source_cited": true,
+   "grade": "partial",
+   "grade_reason": "Mentions arrival time but omits account creation and approval steps",
+   "judge_cost_usd": 0.00014025
+  },
+  {
+   "id": "q040",
+   "answerable": true,
+   "question": "Do contractors need to use a GSA email address when accessing GSA systems?",
+   "status": "answered",
+   "decline_reason": "",
+   "answer": "Contractors with system access must utilize a gsa.gov email account to conduct business with GSA.[1] The sources do not directly state that contractors need to use a GSA email address when accessing GSA systems, but it is mentioned that contractors who are \"embedded\" in TTS can be added as full Slack members using their GSA emails.[4] It is also stated that contractors may receive GSA provided computers or equipment if they need access to applications that require access to the GSA network.[2] The GSA Access Card is part of the contractor's onboarding process and is required based on the sensitivity level of their work.[3] Contractors are considered authorized users and are expected to utilize standard equipment unless an exception has been approved.[1]",
+   "draft": "Contractors with system access must utilize a gsa.gov email account to conduct business with GSA [1]. The sources do not directly state that contractors need to use a GSA email address when accessing GSA systems, but it is mentioned that contractors who are \"embedded\" in TTS can be added as full Slack members using their GSA emails [4]. It is also stated that contractors may receive GSA provided computers or equipment if they need access to applications that require access to the GSA network [2]. The GSA Access Card is part of the contractor's onboarding process and is required based on the sensitivity level of their work [3]. Contractors are considered authorized users and are expected to utilize standard equipment unless an exception has been approved [1].",
+   "best_rerank_score": 7.582,
+   "sentences": [
+    {
+     "text": "Contractors with system access must utilize a gsa.gov email account to conduct business with GSA.",
+     "citations": [
+      1
+     ],
+     "status": "supported",
+     "reason": "Directly stated in source"
+    },
+    {
+     "text": "The sources do not directly state that contractors need to use a GSA email address when accessing GSA systems, but it is mentioned that contractors who are \"embedded\" in TTS can be added as full Slack members using their GSA emails.",
+     "citations": [
+      4
+     ],
+     "status": "supported",
+     "reason": "Accurately reflects source wording"
+    },
+    {
+     "text": "It is also stated that contractors may receive GSA provided computers or equipment if they need access to applications that require access to the GSA network.",
+     "citations": [
+      2
+     ],
+     "status": "supported",
+     "reason": "Source mentions equipment provision"
+    },
+    {
+     "text": "The GSA Access Card is part of the contractor's onboarding process and is required based on the sensitivity level of their work.",
+     "citations": [
+      3
+     ],
+     "status": "supported",
+     "reason": "Source describes onboarding and sensitivity"
+    },
+    {
+     "text": "Contractors are considered authorized users and are expected to utilize standard equipment unless an exception has been approved.",
+     "citations": [
+      1
+     ],
+     "status": "supported",
+     "reason": "Source defines authorized users and equipment"
+    }
+   ],
+   "support_rate": 1.0,
+   "served_by": {
+    "answer": "databricks/databricks-llama-4-maverick",
+    "verify": "databricks/databricks-gpt-oss-120b"
+   },
+   "cost_usd": 0.001672,
+   "latency_ms": 13771,
+   "timings_ms": {
+    "retrieve.bm25": 0.6,
+    "retrieve.embed_query": 0.6,
+    "retrieve.vector_search": 21.7,
+    "retrieve.rerank": 4763.8,
+    "retrieve": 4786.8,
+    "generate": 3212.4,
+    "verify": 5771.2
+   },
+   "source_chunk": "18f/how-18f-works/contractors.md#1",
+   "source_cited": true,
+   "grade": "correct",
+   "grade_reason": "Matches key fact, no contradictions",
+   "judge_cost_usd": 0.0001746
+  },
+  {
+   "id": "q041",
+   "answerable": true,
+   "question": "What is GSA Pages and who is allowed to use it?",
+   "status": "answered",
+   "decline_reason": "",
+   "answer": "The cost of using GSA Pages is likely free for those within TTS, but others should check the Cloud.gov Pages website for pricing.[1][3]",
+   "draft": "GSA Pages is a GSA-only Authority to Operate (ATO) of cloud.gov's FEDRAMP Authorization of their cloud.gov Pages service, which adds Security Controls around the source code and contents for a website. It is for publishing static sites at GSA. GSA employees or contractors operating a GSA website are allowed to use it. The cost of using GSA Pages is likely free for those within TTS, but others should check the Cloud.gov Pages website for pricing [1][3].",
+   "best_rerank_score": 7.5,
+   "sentences": [
+    {
+     "text": "GSA Pages is a GSA-only Authority to Operate (ATO) of cloud.gov's FEDRAMP Authorization of their cloud.gov Pages service, which adds Security Controls around the source code and contents for a website.",
+     "citations": [],
+     "status": "uncited",
+     "reason": "no citation"
+    },
+    {
+     "text": "It is for publishing static sites at GSA.",
+     "citations": [],
+     "status": "uncited",
+     "reason": "no citation"
+    },
+    {
+     "text": "GSA employees or contractors operating a GSA website are allowed to use it.",
+     "citations": [],
+     "status": "uncited",
+     "reason": "no citation"
+    },
+    {
+     "text": "The cost of using GSA Pages is likely free for those within TTS, but others should check the Cloud.gov Pages website for pricing.",
+     "citations": [
+      1,
+      3
+     ],
+     "status": "supported",
+     "reason": "Passage 3 states free in TTS, check pricing"
+    }
+   ],
+   "support_rate": 0.25,
+   "served_by": {
+    "answer": "databricks/databricks-llama-4-maverick",
+    "verify": "databricks/databricks-gpt-oss-120b"
+   },
+   "cost_usd": 0.000797,
+   "latency_ms": 7672,
+   "timings_ms": {
+    "retrieve.bm25": 0.4,
+    "retrieve.embed_query": 0.8,
+    "retrieve.vector_search": 23.8,
+    "retrieve.rerank": 3567.1,
+    "retrieve": 3592.2,
+    "generate": 1919.1,
+    "verify": 2160.1
+   },
+   "source_chunk": "general-information-and-resources/tech-policies/gsa-pages.md#0",
+   "source_cited": true,
+   "grade": "incorrect",
+   "grade_reason": "Does not state what GSA Pages is or who may use it",
+   "judge_cost_usd": 0.00014535
+  },
+  {
+   "id": "q042",
+   "answerable": true,
+   "question": "When I start a new position or get a new supervisor, how are my performance expectations set?",
+   "status": "answered",
+   "decline_reason": "",
+   "answer": "When an employee joins TTS or changes supervisors within TTS, the supervisor establishes new performance expectations with the employee through dialogue and ultimately in the official performance plan.[1] Performance expectations must be developed to describe the expected level of performance at a Level 3 rating.[1] The supervisor should create a new or clone an existing Performance Plan for their direct report(s) in HRLinks.[6] Performance expectations should align with GSA, business, office, work unit, team goals and objectives, be attainable but challenging, and be clearly worded and measurable.[1]",
+   "draft": "When an employee joins TTS or changes supervisors within TTS, the supervisor establishes new performance expectations with the employee through dialogue and ultimately in the official performance plan [1]. Performance expectations must be developed to describe the expected level of performance at a Level 3 rating [1]. The supervisor should create a new or clone an existing Performance Plan for their direct report(s) in HRLinks [6]. Performance expectations should align with GSA, business, office, work unit, team goals and objectives, be attainable but challenging, and be clearly worded and measurable [1].",
+   "best_rerank_score": 4.455,
+   "sentences": [
+    {
+     "text": "When an employee joins TTS or changes supervisors within TTS, the supervisor establishes new performance expectations with the employee through dialogue and ultimately in the official performance plan.",
+     "citations": [
+      1
+     ],
+     "status": "supported",
+     "reason": "Directly stated in source"
+    },
+    {
+     "text": "Performance expectations must be developed to describe the expected level of performance at a Level 3 rating.",
+     "citations": [
+      1
+     ],
+     "status": "supported",
+     "reason": "Directly stated in source"
+    },
+    {
+     "text": "The supervisor should create a new or clone an existing Performance Plan for their direct report(s) in HRLinks.",
+     "citations": [
+      6
+     ],
+     "status": "supported",
+     "reason": "Directly stated in source"
+    },
+    {
+     "text": "Performance expectations should align with GSA, business, office, work unit, team goals and objectives, be attainable but challenging, and be clearly worded and measurable.",
+     "citations": [
+      1
+     ],
+     "status": "supported",
+     "reason": "Directly stated in source"
+    }
+   ],
+   "support_rate": 1.0,
+   "served_by": {
+    "answer": "databricks/databricks-llama-4-maverick",
+    "verify": "databricks/databricks-gpt-oss-120b"
+   },
+   "cost_usd": 0.001364,
+   "latency_ms": 8983,
+   "timings_ms": {
+    "retrieve.bm25": 0.6,
+    "retrieve.embed_query": 1.0,
+    "retrieve.vector_search": 14.9,
+    "retrieve.rerank": 4439.5,
+    "retrieve": 4456.2,
+    "generate": 1990.1,
+    "verify": 2533.2
+   },
+   "source_chunk": "performance-management/supervisor-resources.md#6",
+   "source_cited": true,
+   "grade": "correct",
+   "grade_reason": "Includes all reference facts; no contradictions",
+   "judge_cost_usd": 0.00022395
+  },
+  {
+   "id": "q043",
+   "answerable": true,
+   "question": "How long can I keep access to Employee Express after I leave, and can I get it back if I lose my login?",
+   "status": "answered",
+   "decline_reason": "",
+   "answer": "Separated employees retain access to Employee Express for 3 years, as long as they retain their login ID and password.[1] If they lose access, they cannot regain it.[1]",
+   "draft": "Separated employees retain access to Employee Express for 3 years, as long as they retain their login ID and password [1]. If they lose access, they cannot regain it [1].",
+   "best_rerank_score": 6.885,
+   "sentences": [
+    {
+     "text": "Separated employees retain access to Employee Express for 3 years, as long as they retain their login ID and password.",
+     "citations": [
+      1
+     ],
+     "status": "supported",
+     "reason": "Directly stated in source"
+    },
+    {
+     "text": "If they lose access, they cannot regain it.",
+     "citations": [
+      1
+     ],
+     "status": "supported",
+     "reason": "Directly stated in source"
+    }
+   ],
+   "support_rate": 1.0,
+   "served_by": {
+    "answer": "databricks/databricks-llama-4-maverick",
+    "verify": "databricks/databricks-gpt-oss-120b"
+   },
+   "cost_usd": 0.00088,
+   "latency_ms": 6655,
+   "timings_ms": {
+    "retrieve.bm25": 0.6,
+    "retrieve.embed_query": 1.0,
+    "retrieve.vector_search": 24.7,
+    "retrieve.rerank": 4811.6,
+    "retrieve": 4838.1,
+    "generate": 782.3,
+    "verify": 1034.9
+   },
+   "source_chunk": "hiring-staying-or-changing-jobs/leaving-tts.md#4",
+   "source_cited": true,
+   "grade": "correct",
+   "grade_reason": "Matches both key facts exactly",
+   "judge_cost_usd": 0.0001257
+  },
+  {
+   "id": "q044",
+   "answerable": true,
+   "question": "How many full-time staff did 18F have when it launched, and how quickly did the team expand afterward?",
+   "status": "answered",
+   "decline_reason": "",
+   "answer": "The team grew 10 times in the following 18 months.[1]",
+   "draft": "18F had 15 full-time staff when it launched in March 2014. The team grew 10 times in the following 18 months [1].",
+   "best_rerank_score": 5.454,
+   "sentences": [
+    {
+     "text": "18F had 15 full-time staff when it launched in March 2014.",
+     "citations": [],
+     "status": "uncited",
+     "reason": "no citation"
+    },
+    {
+     "text": "The team grew 10 times in the following 18 months.",
+     "citations": [
+      1
+     ],
+     "status": "supported",
+     "reason": "Source states team grew 10x in 18 months"
+    }
+   ],
+   "support_rate": 0.5,
+   "served_by": {
+    "answer": "databricks/databricks-llama-4-maverick",
+    "verify": "databricks/databricks-gpt-oss-120b"
+   },
+   "cost_usd": 0.00105,
+   "latency_ms": 6396,
+   "timings_ms": {
+    "retrieve.bm25": 0.7,
+    "retrieve.embed_query": 0.8,
+    "retrieve.vector_search": 20.8,
+    "retrieve.rerank": 4900.7,
+    "retrieve": 4923.1,
+    "generate": 734.3,
+    "verify": 738.3
+   },
+   "source_chunk": "18f/history-and-values.md#4",
+   "source_cited": true,
+   "grade": "partial",
+   "grade_reason": "Omits initial 15 staff count, only mentions growth",
+   "judge_cost_usd": 0.0001227
+  },
+  {
+   "id": "q045",
+   "answerable": true,
+   "question": "Who is responsible for buying technology products and services for our team?",
+   "status": "answered",
+   "decline_reason": "",
+   "answer": "The TTS Acquisition Division (AcqDiv) team is responsible for buying technology products and services for TTS and our partners in an effective and efficient way.[1] They are a group of 1102 Contracting Officers, Procurement Analysts, and acquisition support professionals that procure IT products and services for teams.[1]",
+   "draft": "The TTS Acquisition Division (AcqDiv) team is responsible for buying technology products and services for TTS and our partners in an effective and efficient way [1]. They are a group of 1102 Contracting Officers, Procurement Analysts, and acquisition support professionals that procure IT products and services for teams [1].",
+   "best_rerank_score": 7.806,
+   "sentences": [
+    {
+     "text": "The TTS Acquisition Division (AcqDiv) team is responsible for buying technology products and services for TTS and our partners in an effective and efficient way.",
+     "citations": [
+      1
+     ],
+     "status": "supported",
+     "reason": "Exact wording matches source"
+    },
+    {
+     "text": "They are a group of 1102 Contracting Officers, Procurement Analysts, and acquisition support professionals that procure IT products and services for teams.",
+     "citations": [
+      1
+     ],
+     "status": "supported",
+     "reason": "Exact wording matches source"
+    }
+   ],
+   "support_rate": 1.0,
+   "served_by": {
+    "answer": "databricks/databricks-llama-4-maverick",
+    "verify": "databricks/databricks-gpt-oss-120b"
+   },
+   "cost_usd": 0.000874,
+   "latency_ms": 6681,
+   "timings_ms": {
+    "retrieve.bm25": 0.4,
+    "retrieve.embed_query": 0.6,
+    "retrieve.vector_search": 16.0,
+    "retrieve.rerank": 3517.1,
+    "retrieve": 3534.3,
+    "generate": 1894.5,
+    "verify": 1251.9
+   },
+   "source_chunk": "office-of-acquisition/index.md#0",
+   "source_cited": true,
+   "grade": "correct",
+   "grade_reason": "Matches reference facts, no contradictions",
+   "judge_cost_usd": 0.00017295
+  },
+  {
+   "id": "q046",
+   "answerable": true,
+   "question": "What are the main goals of the TTS blog?",
+   "status": "answered",
+   "decline_reason": "",
+   "answer": "The main goals of the TTS blog are to support and highlight operational excellence, strengthen partnerships with other federal agencies, strengthen relationships with the public, and promote innovation in government.[1] The blog aims to lead by example, showing that government agencies can communicate straightforwardly and friendly.[1] The TTS Outreach & Stakeholder Engagement Team determines the editorial strategy for the blog.[2]",
+   "draft": "The main goals of the TTS blog are to support and highlight operational excellence, strengthen partnerships with other federal agencies, strengthen relationships with the public, and promote innovation in government [1]. These goals are achieved by sharing what TTS has learned, made, and done in an accessible way [1]. The blog aims to lead by example, showing that government agencies can communicate straightforwardly and friendly [1]. The TTS Outreach & Stakeholder Engagement Team determines the editorial strategy for the blog [2].",
+   "best_rerank_score": 7.71,
+   "sentences": [
+    {
+     "text": "The main goals of the TTS blog are to support and highlight operational excellence, strengthen partnerships with other federal agencies, strengthen relationships with the public, and promote innovation in government.",
+     "citations": [
+      1
+     ],
+     "status": "supported",
+     "reason": "Goals list matches source"
+    },
+    {
+     "text": "These goals are achieved by sharing what TTS has learned, made, and done in an accessible way.",
+     "citations": [
+      1
+     ],
+     "status": "unsupported",
+     "reason": "Source doesn't link sharing to goals"
+    },
+    {
+     "text": "The blog aims to lead by example, showing that government agencies can communicate straightforwardly and friendly.",
+     "citations": [
+      1
+     ],
+     "status": "supported",
+     "reason": "Exact wording present in source"
+    },
+    {
+     "text": "The TTS Outreach & Stakeholder Engagement Team determines the editorial strategy for the blog.",
+     "citations": [
+      2
+     ],
+     "status": "supported",
+     "reason": "Direct statement in source"
+    }
+   ],
+   "support_rate": 0.75,
+   "served_by": {
+    "answer": "databricks/databricks-llama-4-maverick",
+    "verify": "databricks/databricks-gpt-oss-120b"
+   },
+   "cost_usd": 0.001125,
+   "latency_ms": 8921,
+   "timings_ms": {
+    "retrieve.bm25": 0.4,
+    "retrieve.embed_query": 0.8,
+    "retrieve.vector_search": 22.5,
+    "retrieve.rerank": 3071.9,
+    "retrieve": 3095.7,
+    "generate": 1770.1,
+    "verify": 4055.1
+   },
+   "source_chunk": "office-of-operations/blogging.md#2",
+   "source_cited": true,
+   "grade": "correct",
+   "grade_reason": "Includes all reference points, no contradictions",
+   "judge_cost_usd": 0.00019185
+  },
+  {
+   "id": "q047",
+   "answerable": true,
+   "question": "Am I required to stay in every Slack channel I'm invited to, and what should I do if I want to leave a team-specific channel?",
+   "status": "answered",
+   "decline_reason": "",
+   "answer": "If you leave a private channel, you will need to be added by a current channel member to return.[1]",
+   "draft": "You are not required to stay in every Slack channel you're invited to, as you can join and leave public channels as much as you want. However, if you want to leave a channel designed specifically for your team, you should check with your supervisor before doing so. If you leave a private channel, you will need to be added by a current channel member to return [1].",
+   "best_rerank_score": 6.51,
+   "sentences": [
+    {
+     "text": "You are not required to stay in every Slack channel you're invited to, as you can join and leave public channels as much as you want.",
+     "citations": [],
+     "status": "uncited",
+     "reason": "no citation"
+    },
+    {
+     "text": "However, if you want to leave a channel designed specifically for your team, you should check with your supervisor before doing so.",
+     "citations": [],
+     "status": "uncited",
+     "reason": "no citation"
+    },
+    {
+     "text": "If you leave a private channel, you will need to be added by a current channel member to return.",
+     "citations": [
+      1
+     ],
+     "status": "supported",
+     "reason": "Directly stated in source"
+    }
+   ],
+   "support_rate": 0.333,
+   "served_by": {
+    "answer": "databricks/databricks-llama-4-maverick",
+    "verify": "databricks/databricks-gpt-oss-120b"
+   },
+   "cost_usd": 0.000953,
+   "latency_ms": 7134,
+   "timings_ms": {
+    "retrieve.bm25": 0.6,
+    "retrieve.embed_query": 0.9,
+    "retrieve.vector_search": 18.5,
+    "retrieve.rerank": 4780.9,
+    "retrieve": 4801.1,
+    "generate": 1347.0,
+    "verify": 981.7
+   },
+   "source_chunk": "tools/slack/notifications-general-communication.md#6",
+   "source_cited": true,
+   "grade": "incorrect",
+   "grade_reason": "Does not address staying in channels or supervisor guidance",
+   "judge_cost_usd": 0.00013005
+  },
+  {
+   "id": "q048",
+   "answerable": true,
+   "question": "Can an external speaker promote their company's product or services during a GSA event?",
+   "status": "answered",
+   "decline_reason": "",
+   "answer": "No, external speakers are not allowed to promote their company's product or services during a GSA event, as it would give the appearance of preferential treatment and violate government policies.[2] Speakers should be reminded not to endorse their product by saying where it can be purchased or by offering discounts to government employees.[2] The event organizer must be careful not to endorse any publication, product, or service.[2] TTS must also ensure the outside speaker is not there for a sales pitch or to gain access to information that could help them in a future procurement.[3]",
+   "draft": "No, external speakers are not allowed to promote their company's product or services during a GSA event, as it would give the appearance of preferential treatment and violate government policies [2]. Speakers should be reminded not to endorse their product by saying where it can be purchased or by offering discounts to government employees [2]. The event organizer must be careful not to endorse any publication, product, or service [2]. TTS must also ensure the outside speaker is not there for a sales pitch or to gain access to information that could help them in a future procurement [3].",
+   "best_rerank_score": 4.948,
+   "sentences": [
+    {
+     "text": "No, external speakers are not allowed to promote their company's product or services during a GSA event, as it would give the appearance of preferential treatment and violate government policies.",
+     "citations": [
+      2
+     ],
+     "status": "supported",
+     "reason": "Source forbids endorsement, cites appearance of preferential treatment"
+    },
+    {
+     "text": "Speakers should be reminded not to endorse their product by saying where it can be purchased or by offering discounts to government employees.",
+     "citations": [
+      2
+     ],
+     "status": "supported",
+     "reason": "Exact wording present in source"
+    },
+    {
+     "text": "The event organizer must be careful not to endorse any publication, product, or service.",
+     "citations": [
+      2
+     ],
+     "status": "supported",
+     "reason": "Direct statement in source"
+    },
+    {
+     "text": "TTS must also ensure the outside speaker is not there for a sales pitch or to gain access to information that could help them in a future procurement.",
+     "citations": [
+      3
+     ],
+     "status": "supported",
+     "reason": "Bullet lists sales‑pitch prohibition"
+    }
+   ],
+   "support_rate": 1.0,
+   "served_by": {
+    "answer": "databricks/databricks-llama-4-maverick",
+    "verify": "databricks/databricks-gpt-oss-120b"
+   },
+   "cost_usd": 0.001368,
+   "latency_ms": 9672,
+   "timings_ms": {
+    "retrieve.bm25": 0.5,
+    "retrieve.embed_query": 0.7,
+    "retrieve.vector_search": 25.0,
+    "retrieve.rerank": 3978.2,
+    "retrieve": 4004.6,
+    "generate": 1949.2,
+    "verify": 3717.9
+   },
+   "source_chunk": "general-information-and-resources/employee-resources-policies/hosting-non-government-speakers.md#3",
+   "source_cited": true,
+   "grade": "correct",
+   "grade_reason": "Matches reference; no promotion allowed, no sales pitch, TTS cannot endorse",
+   "judge_cost_usd": 0.00018735
+  },
+  {
+   "id": "q049",
+   "answerable": true,
+   "question": "Can I give a partner who doesn't have a .gov email address access to a MAX workspace, and what steps do I need to take?",
+   "status": "answered",
+   "decline_reason": "",
+   "answer": "To grant them access, you'll have to personally sponsor them by making a request to MAXsupport@omb.eop.gov.[1]",
+   "draft": "You can give a partner who doesn't have a .gov email address access to a MAX workspace, but they won't be able to self-register. To grant them access, you'll have to personally sponsor them by making a request to MAXsupport@omb.eop.gov [1].",
+   "best_rerank_score": 4.191,
+   "sentences": [
+    {
+     "text": "You can give a partner who doesn't have a.gov email address access to a MAX workspace, but they won't be able to self-register.",
+     "citations": [],
+     "status": "uncited",
+     "reason": "no citation"
+    },
+    {
+     "text": "To grant them access, you'll have to personally sponsor them by making a request to MAXsupport@omb.eop.gov.",
+     "citations": [
+      1
+     ],
+     "status": "supported",
+     "reason": "Source states personal sponsorship via request"
+    }
+   ],
+   "support_rate": 0.5,
+   "served_by": {
+    "answer": "databricks/databricks-llama-4-maverick",
+    "verify": "databricks/databricks-gpt-oss-120b"
+   },
+   "cost_usd": 0.001006,
+   "latency_ms": 9223,
+   "timings_ms": {
+    "retrieve.bm25": 0.7,
+    "retrieve.embed_query": 0.6,
+    "retrieve.vector_search": 45.5,
+    "retrieve.rerank": 6015.9,
+    "retrieve": 6062.9,
+    "generate": 1302.0,
+    "verify": 1858.1
+   },
+   "source_chunk": "general-information-and-resources/sensitive-information.md#5",
+   "source_cited": true,
+   "grade": "correct",
+   "grade_reason": "Provides sponsor request email, matches reference",
+   "judge_cost_usd": 0.0001839
+  },
+  {
+   "id": "q050",
+   "answerable": true,
+   "question": "What practical steps can I take to make sure quieter team members have a chance to share their ideas in meetings?",
+   "status": "answered",
+   "decline_reason": "",
+   "answer": "To ensure quieter team members have a chance to share their ideas in meetings, you can use careful facilitation, such as going around the room to give everyone a chance to speak.[1][2] You can also use silent writing time in a shared document, like Google Docs or Mural, to gather ideas without forcing people to speak out loud.[1][2] Additionally, explicitly inviting input from quieter team members, either publicly or privately, can encourage them to share their thoughts.[1][2]",
+   "draft": "To ensure quieter team members have a chance to share their ideas in meetings, you can use careful facilitation, such as going around the room to give everyone a chance to speak [1][2]. You can also use silent writing time in a shared document, like Google Docs or Mural, to gather ideas without forcing people to speak out loud [1][2]. Additionally, explicitly inviting input from quieter team members, either publicly or privately, can encourage them to share their thoughts [1][2].",
+   "best_rerank_score": 4.888,
+   "sentences": [
+    {
+     "text": "To ensure quieter team members have a chance to share their ideas in meetings, you can use careful facilitation, such as going around the room to give everyone a chance to speak.",
+     "citations": [
+      1,
+      2
+     ],
+     "status": "supported",
+     "reason": "Sources mention careful facilitation, e.g., go around room"
+    },
+    {
+     "text": "You can also use silent writing time in a shared document, like Google Docs or Mural, to gather ideas without forcing people to speak out loud.",
+     "citations": [
+      1,
+      2
+     ],
+     "status": "supported",
+     "reason": "Sources describe silent writing in shared docs like Google Docs/Mural"
+    },
+    {
+     "text": "Additionally, explicitly inviting input from quieter team members, either publicly or privately, can encourage them to share their thoughts.",
+     "citations": [
+      1,
+      2
+     ],
+     "status": "supported",
+     "reason": "Sources advise explicitly inviting input publicly or privately"
+    }
+   ],
+   "support_rate": 1.0,
+   "served_by": {
+    "answer": "databricks/databricks-llama-4-maverick",
+    "verify": "databricks/databricks-gpt-oss-120b"
+   },
+   "cost_usd": 0.001274,
+   "latency_ms": 8898,
+   "timings_ms": {
+    "retrieve.bm25": 0.6,
+    "retrieve.embed_query": 0.8,
+    "retrieve.vector_search": 29.5,
+    "retrieve.rerank": 3734.2,
+    "retrieve": 3765.1,
+    "generate": 2050.3,
+    "verify": 3082.0
+   },
+   "source_chunk": "general-information-and-resources/how-we-collaborate.md#3",
+   "source_cited": true,
+   "grade": "correct",
+   "grade_reason": "Includes facilitation, silent writing, and explicit invitation as in reference",
+   "judge_cost_usd": 0.00020835
+  },
+  {
+   "id": "q051",
+   "answerable": true,
+   "question": "What do I need to set up before I can develop the Handbook locally on my computer?",
+   "status": "answered",
+   "decline_reason": "",
+   "answer": "You also need to have either Docker or Node.js installed and running.[1]",
+   "draft": "To develop the Handbook locally, you need to have a text editor installed, configure your GitHub account with an SSH key, and configure your local `git` installation. You also need to have either Docker or Node.js installed and running [1].",
+   "best_rerank_score": 5.905,
+   "sentences": [
+    {
+     "text": "To develop the Handbook locally, you need to have a text editor installed, configure your GitHub account with an SSH key, and configure your local `git` installation.",
+     "citations": [],
+     "status": "uncited",
+     "reason": "no citation"
+    },
+    {
+     "text": "You also need to have either Docker or Node.js installed and running.",
+     "citations": [
+      1
+     ],
+     "status": "supported",
+     "reason": "Source states need Docker or Node.js installed and running."
+    }
+   ],
+   "support_rate": 0.5,
+   "served_by": {
+    "answer": "databricks/databricks-llama-4-maverick",
+    "verify": "databricks/databricks-gpt-oss-120b"
+   },
+   "cost_usd": 0.000733,
+   "latency_ms": 7220,
+   "timings_ms": {
+    "retrieve.bm25": 0.6,
+    "retrieve.embed_query": 0.9,
+    "retrieve.vector_search": 30.6,
+    "retrieve.rerank": 4601.6,
+    "retrieve": 4633.9,
+    "generate": 959.7,
+    "verify": 1625.9
+   },
+   "source_chunk": "updating-the-handbook/updating-the-handbook.md#4",
+   "source_cited": true,
+   "grade": "partial",
+   "grade_reason": "Only mentions Docker/Node.js, omits text editor and Git/GitHub setup",
+   "judge_cost_usd": 0.000135
+  },
+  {
+   "id": "q052",
+   "answerable": true,
+   "question": "Where can I find guidance on preparing for my midyear performance conversation with my supervisor?",
+   "status": "answered",
+   "decline_reason": "",
+   "answer": "You can find guidance on preparing for your midyear performance conversation with your supervisor in the InSite Performance Management Guide, which includes a section on Preparing for an Effective Midyear & End of Year Performance Conversation with Your Supervisor.[1] Additionally, you can refer to the GSA Employee Guide to Writing an Effective Self-Assessment for help with writing a self-assessment, if requested by your supervisor.[3] The InSite Performance Management Guide is available on InSite.[1]",
+   "draft": "You can find guidance on preparing for your midyear performance conversation with your supervisor in the InSite Performance Management Guide, which includes a section on Preparing for an Effective Midyear & End of Year Performance Conversation with Your Supervisor [1]. Additionally, you can refer to the GSA Employee Guide to Writing an Effective Self-Assessment for help with writing a self-assessment, if requested by your supervisor [3]. The InSite Performance Management Guide is available on InSite [1].",
+   "best_rerank_score": 5.226,
+   "sentences": [
+    {
+     "text": "You can find guidance on preparing for your midyear performance conversation with your supervisor in the InSite Performance Management Guide, which includes a section on Preparing for an Effective Midyear & End of Year Performance Conversation with Your Supervisor.",
+     "citations": [
+      1
+     ],
+     "status": "supported",
+     "reason": "Guide lists that section"
+    },
+    {
+     "text": "Additionally, you can refer to the GSA Employee Guide to Writing an Effective Self-Assessment for help with writing a self-assessment, if requested by your supervisor.",
+     "citations": [
+      3
+     ],
+     "status": "supported",
+     "reason": "Guide mentioned as resource"
+    },
+    {
+     "text": "The InSite Performance Management Guide is available on InSite.",
+     "citations": [
+      1
+     ],
+     "status": "supported",
+     "reason": "Guide listed under InSite resources"
+    }
+   ],
+   "support_rate": 1.0,
+   "served_by": {
+    "answer": "databricks/databricks-llama-4-maverick",
+    "verify": "databricks/databricks-gpt-oss-120b"
+   },
+   "cost_usd": 0.001035,
+   "latency_ms": 11569,
+   "timings_ms": {
+    "retrieve.bm25": 0.5,
+    "retrieve.embed_query": 0.9,
+    "retrieve.vector_search": 22.8,
+    "retrieve.rerank": 3783.4,
+    "retrieve": 3807.8,
+    "generate": 1442.0,
+    "verify": 6318.9
+   },
+   "source_chunk": "performance-management/employee-resources.md#3",
+   "source_cited": true,
+   "grade": "correct",
+   "grade_reason": "Provides the referenced guide and section, no contradictions",
+   "judge_cost_usd": 0.00019635
+  },
+  {
+   "id": "q053",
+   "answerable": true,
+   "question": "Do I have to add my GSA phone number to my Slack profile?",
+   "status": "answered",
+   "decline_reason": "",
+   "answer": "No, adding your GSA phone number to your Slack profile is optional.[1]",
+   "draft": "No, adding your GSA phone number to your Slack profile is optional [1].",
+   "best_rerank_score": 5.414,
+   "sentences": [
+    {
+     "text": "No, adding your GSA phone number to your Slack profile is optional.",
+     "citations": [
+      1
+     ],
+     "status": "supported",
+     "reason": "Source lists phone number as optional."
+    }
+   ],
+   "support_rate": 1.0,
+   "served_by": {
+    "answer": "databricks/databricks-llama-4-maverick",
+    "verify": "databricks/databricks-gpt-oss-120b"
+   },
+   "cost_usd": 0.001098,
+   "latency_ms": 7262,
+   "timings_ms": {
+    "retrieve.bm25": 0.5,
+    "retrieve.embed_query": 0.9,
+    "retrieve.vector_search": 32.8,
+    "retrieve.rerank": 3853.1,
+    "retrieve": 3887.5,
+    "generate": 861.2,
+    "verify": 2513.4
+   },
+   "source_chunk": "tools/slack/getting-started.md#4",
+   "source_cited": true,
+   "grade": "correct",
+   "grade_reason": "States the phone number is optional, matching reference",
+   "judge_cost_usd": 0.00010005
+  },
+  {
+   "id": "q054",
+   "answerable": true,
+   "question": "If I'm invited to speak at an event, do I need formal approval and who handles media interview requests?",
+   "status": "answered",
+   "decline_reason": "",
+   "answer": "If you're invited to speak at an event, you need to get formal approval to participate if it's a public speaking engagement, with or without media.[2] For media interview requests, you should send the request directly to press@gsa.gov and let the GSA Press team handle it.[1] All requests to attend a conference must go through the speaker approval process.[2] The approval process involves submitting a request through the TTS Events’ Speaking, Conferences, and Training Google Form.[6] The request is then approved by TTS, Federal Acquisition Services (FAS), and Office of Strategic Communications (OSC).[6]",
+   "draft": "If you're invited to speak at an event, you need to get formal approval to participate if it's a public speaking engagement, with or without media [2]. For media interview requests, you should send the request directly to press@gsa.gov and let the GSA Press team handle it [1]. All requests to attend a conference must go through the speaker approval process [2]. The approval process involves submitting a request through the TTS Events’ Speaking, Conferences, and Training Google Form [6]. The request is then approved by TTS, Federal Acquisition Services (FAS), and Office of Strategic Communications (OSC) [6].",
+   "best_rerank_score": 6.21,
+   "sentences": [
+    {
+     "text": "If you're invited to speak at an event, you need to get formal approval to participate if it's a public speaking engagement, with or without media.",
+     "citations": [
+      2
+     ],
+     "status": "supported",
+     "reason": "Source states approval required for public speaking"
+    },
+    {
+     "text": "For media interview requests, you should send the request directly to press@gsa.gov and let the GSA Press team handle it.",
+     "citations": [
+      1
+     ],
+     "status": "supported",
+     "reason": "Source directs media requests to press@gsa.gov"
+    },
+    {
+     "text": "All requests to attend a conference must go through the speaker approval process.",
+     "citations": [
+      2
+     ],
+     "status": "supported",
+     "reason": "Source says all conference requests need approval"
+    },
+    {
+     "text": "The approval process involves submitting a request through the TTS Events’ Speaking, Conferences, and Training Google Form.",
+     "citations": [
+      6
+     ],
+     "status": "supported",
+     "reason": "Source requires Google Form submission"
+    },
+    {
+     "text": "The request is then approved by TTS, Federal Acquisition Services (FAS), and Office of Strategic Communications (OSC).",
+     "citations": [
+      6
+     ],
+     "status": "supported",
+     "reason": "Source lists TTS, FAS, OSC approvals"
+    }
+   ],
+   "support_rate": 1.0,
+   "served_by": {
+    "answer": "databricks/databricks-llama-4-maverick",
+    "verify": "databricks/databricks-gpt-oss-120b"
+   },
+   "cost_usd": 0.001338,
+   "latency_ms": 13167,
+   "timings_ms": {
+    "retrieve.bm25": 0.5,
+    "retrieve.embed_query": 0.7,
+    "retrieve.vector_search": 24.2,
+    "retrieve.rerank": 3599.3,
+    "retrieve": 3624.9,
+    "generate": 2221.5,
+    "verify": 7320.5
+   },
+   "source_chunk": "office-of-operations/fas-speaker-guide.md#6",
+   "source_cited": true,
+   "grade": "correct",
+   "grade_reason": "Includes both approval requirement and press office coordination, no contradictions",
+   "judge_cost_usd": 0.00023205
+  },
+  {
+   "id": "q055",
+   "answerable": true,
+   "question": "Which 18F projects is the Solutions team responsible for after the 2019 reorganization?",
+   "status": "answered",
+   "decline_reason": "",
+   "answer": "Digital Service.[1][3] Web Design System was created in 2015.[1][3]",
+   "draft": "The Solutions team is responsible for Cloud.gov, Cloud.gov Pages, Login.gov, and the U.S. Web Design System after the 2019 reorganization [1]. These projects were originally created by 18F, with some collaboration with the U.S. Digital Service [1][3]. Cloud.gov and Cloud.gov Pages were created in 2015 and 2016, respectively, while Login.gov was launched in 2017 [3]. The U.S. Web Design System was created in 2015 [1][3].",
+   "best_rerank_score": 4.775,
+   "sentences": [
+    {
+     "text": "The Solutions team is responsible for Cloud.gov, Cloud.gov Pages, Login.gov, and the U.S.",
+     "citations": [],
+     "status": "uncited",
+     "reason": "no citation"
+    },
+    {
+     "text": "Web Design System after the 2019 reorganization.",
+     "citations": [
+      1
+     ],
+     "status": "unsupported",
+     "reason": "Source says created 2015, not after 2019"
+    },
+    {
+     "text": "These projects were originally created by 18F, with some collaboration with the U.S.",
+     "citations": [],
+     "status": "uncited",
+     "reason": "no citation"
+    },
+    {
+     "text": "Digital Service.",
+     "citations": [
+      1,
+      3
+     ],
+     "status": "supported",
+     "reason": "Both sources mention U.S. Digital Service"
+    },
+    {
+     "text": "Cloud.gov and Cloud.gov Pages were created in 2015 and 2016, respectively, while Login.gov was launched in 2017.",
+     "citations": [
+      3
+     ],
+     "status": "unsupported",
+     "reason": "Dates in source differ from claim"
+    },
+    {
+     "text": "The U.S.",
+     "citations": [],
+     "status": "uncited",
+     "reason": "no citation"
+    },
+    {
+     "text": "Web Design System was created in 2015.",
+     "citations": [
+      1,
+      3
+     ],
+     "status": "supported",
+     "reason": "Both sources state creation in 2015"
+    }
+   ],
+   "support_rate": 0.286,
+   "served_by": {
+    "answer": "databricks/databricks-llama-4-maverick",
+    "verify": "databricks/databricks-gpt-oss-120b"
+   },
+   "cost_usd": 0.001435,
+   "latency_ms": 16512,
+   "timings_ms": {
+    "retrieve.bm25": 0.5,
+    "retrieve.embed_query": 0.8,
+    "retrieve.vector_search": 32.6,
+    "retrieve.rerank": 3393.1,
+    "retrieve": 3427.2,
+    "generate": 1731.8,
+    "verify": 11352.4
+   },
+   "source_chunk": "office-of-solutions/history.md#7",
+   "source_cited": true,
+   "grade": "incorrect",
+   "grade_reason": "Fails to list required projects; provides unrelated info",
+   "judge_cost_usd": 0.0001335
+  },
+  {
+   "id": "q056",
+   "answerable": true,
+   "question": "What meeting duration should I set in Google Calendar to help keep my energy up throughout the day?",
+   "status": "answered",
+   "decline_reason": "",
+   "answer": "To help maintain energy throughout the day, you can shorten the default length of your meetings in Google Calendar to 25 or 50 minutes instead of 30 or 60 minutes.[1] Google Calendar allows you to change the default event duration to 15, 30, 60, 90, or 120 minutes, and you can also select \"Speedy meetings\" to make meetings even shorter.[2]",
+   "draft": "To help maintain energy throughout the day, you can shorten the default length of your meetings in Google Calendar to 25 or 50 minutes instead of 30 or 60 minutes [1]. Google Calendar allows you to change the default event duration to 15, 30, 60, 90, or 120 minutes, and you can also select \"Speedy meetings\" to make meetings even shorter [2].",
+   "best_rerank_score": 4.571,
+   "sentences": [
+    {
+     "text": "To help maintain energy throughout the day, you can shorten the default length of your meetings in Google Calendar to 25 or 50 minutes instead of 30 or 60 minutes.",
+     "citations": [
+      1
+     ],
+     "status": "supported",
+     "reason": "Source states shortening to 25/50 minutes helps energy"
+    },
+    {
+     "text": "Google Calendar allows you to change the default event duration to 15, 30, 60, 90, or 120 minutes, and you can also select \"Speedy meetings\" to make meetings even shorter.",
+     "citations": [
+      2
+     ],
+     "status": "supported",
+     "reason": "Source lists durations and Speedy meetings option"
+    }
+   ],
+   "support_rate": 1.0,
+   "served_by": {
+    "answer": "databricks/databricks-llama-4-maverick",
+    "verify": "databricks/databricks-gpt-oss-120b"
+   },
+   "cost_usd": 0.001204,
+   "latency_ms": 10407,
+   "timings_ms": {
+    "retrieve.bm25": 0.6,
+    "retrieve.embed_query": 1.0,
+    "retrieve.vector_search": 28.3,
+    "retrieve.rerank": 4340.3,
+    "retrieve": 4370.4,
+    "generate": 2887.4,
+    "verify": 3148.9
+   },
+   "source_chunk": "supervisor-resources/new-supervisor-playbook/play-6.md#2",
+   "source_cited": true,
+   "grade": "correct",
+   "grade_reason": "Includes the 25/50 minute suggestion without contradiction",
+   "judge_cost_usd": 0.0001791
+  },
+  {
+   "id": "q057",
+   "answerable": true,
+   "question": "If I discover a vulnerability in a TTS system, how should I report it and what happens after I submit it?",
+   "status": "answered",
+   "decline_reason": "",
+   "answer": "You should report the vulnerability through the GSA Bug Bounty Program.[1] After submitting, HackerOne staff will triage the report, and then GSA SecOps will research and coordinate the response with TTS program technical contacts.[1] GSA SecOps will work with you to confirm the report and award a bounty based on the severity of the vulnerability.[2] Once a fix is released to production, GSA SecOps can mark the report as Resolved.[2] The researcher can optionally validate the fix.[2]",
+   "draft": "You should report the vulnerability through the GSA Bug Bounty Program [1]. After submitting, HackerOne staff will triage the report, and then GSA SecOps will research and coordinate the response with TTS program technical contacts [1]. GSA SecOps will work with you to confirm the report and award a bounty based on the severity of the vulnerability [2]. Once a fix is released to production, GSA SecOps can mark the report as Resolved [2]. The researcher can optionally validate the fix [2].",
+   "best_rerank_score": 4.926,
+   "sentences": [
+    {
+     "text": "You should report the vulnerability through the GSA Bug Bounty Program.",
+     "citations": [
+      1
+     ],
+     "status": "supported",
+     "reason": "Source says submit via Bug Bounty Program"
+    },
+    {
+     "text": "After submitting, HackerOne staff will triage the report, and then GSA SecOps will research and coordinate the response with TTS program technical contacts.",
+     "citations": [
+      1
+     ],
+     "status": "supported",
+     "reason": "Source describes HackerOne triage then SecOps research"
+    },
+    {
+     "text": "GSA SecOps will work with you to confirm the report and award a bounty based on the severity of the vulnerability.",
+     "citations": [
+      2
+     ],
+     "status": "supported",
+     "reason": "Source notes SecOps confirm and award bounty"
+    },
+    {
+     "text": "Once a fix is released to production, GSA SecOps can mark the report as Resolved.",
+     "citations": [
+      2
+     ],
+     "status": "supported",
+     "reason": "Source says SecOps can mark Resolved"
+    },
+    {
+     "text": "The researcher can optionally validate the fix.",
+     "citations": [
+      2
+     ],
+     "status": "supported",
+     "reason": "Source mentions optional researcher validation"
+    }
+   ],
+   "support_rate": 1.0,
+   "served_by": {
+    "answer": "databricks/databricks-llama-4-maverick",
+    "verify": "databricks/databricks-gpt-oss-120b"
+   },
+   "cost_usd": 0.001142,
+   "latency_ms": 9973,
+   "timings_ms": {
+    "retrieve.bm25": 0.5,
+    "retrieve.embed_query": 0.7,
+    "retrieve.vector_search": 29.7,
+    "retrieve.rerank": 4923.0,
+    "retrieve": 4958.2,
+    "generate": 1829.4,
+    "verify": 3184.8
+   },
+   "source_chunk": "general-information-and-resources/tech-policies/responding-to-public-disclosure-vulnerabilities.md#0",
+   "source_cited": true,
+   "grade": "correct",
+   "grade_reason": "Includes all reference facts, no contradictions",
+   "judge_cost_usd": 0.00024885
+  },
+  {
+   "id": "q058",
+   "answerable": true,
+   "question": "Do engineering supervisors get any extra pay for their supervisory duties?",
+   "status": "answered",
+   "decline_reason": "",
+   "answer": "No, there is no additional compensation for being a supervisor.[1]",
+   "draft": "No, there is no additional compensation for being a supervisor [1].",
+   "best_rerank_score": 3.243,
+   "sentences": [
+    {
+     "text": "No, there is no additional compensation for being a supervisor.",
+     "citations": [
+      1
+     ],
+     "status": "supported",
+     "reason": "Source states no additional compensation."
+    }
+   ],
+   "support_rate": 1.0,
+   "served_by": {
+    "answer": "databricks/databricks-llama-4-maverick",
+    "verify": "databricks/databricks-gpt-oss-120b"
+   },
+   "cost_usd": 0.001063,
+   "latency_ms": 5019,
+   "timings_ms": {
+    "retrieve.bm25": 0.5,
+    "retrieve.embed_query": 0.7,
+    "retrieve.vector_search": 20.2,
+    "retrieve.rerank": 3696.7,
+    "retrieve": 3718.3,
+    "generate": 610.3,
+    "verify": 690.1
+   },
+   "source_chunk": "18f/chapters/engineering.md#6",
+   "source_cited": true,
+   "grade": "correct",
+   "grade_reason": "Provides the key fact of no extra compensation, no contradictions",
+   "judge_cost_usd": 0.0002064
+  },
+  {
+   "id": "q059",
+   "answerable": true,
+   "question": "How can I see how many donated leave hours I’ve been given?",
+   "status": "answered",
+   "decline_reason": "",
+   "answer": "You can check the number of donated hours you've received in HR Links, similar to how you view your annual and sick leave balances.[1] This information will also appear on your paystub in Employee Express.[1]",
+   "draft": "You can check the number of donated hours you've received in HR Links, similar to how you view your annual and sick leave balances [1]. This information will also appear on your paystub in Employee Express [1].",
+   "best_rerank_score": 6.178,
+   "sentences": [
+    {
+     "text": "You can check the number of donated hours you've received in HR Links, similar to how you view your annual and sick leave balances.",
+     "citations": [
+      1
+     ],
+     "status": "supported",
+     "reason": "Directly stated in source"
+    },
+    {
+     "text": "This information will also appear on your paystub in Employee Express.",
+     "citations": [
+      1
+     ],
+     "status": "supported",
+     "reason": "Directly stated in source"
+    }
+   ],
+   "support_rate": 1.0,
+   "served_by": {
+    "answer": "databricks/databricks-llama-4-maverick",
+    "verify": "databricks/databricks-gpt-oss-120b"
+   },
+   "cost_usd": 0.00079,
+   "latency_ms": 7420,
+   "timings_ms": {
+    "retrieve.bm25": 0.5,
+    "retrieve.embed_query": 0.7,
+    "retrieve.vector_search": 52.9,
+    "retrieve.rerank": 4154.3,
+    "retrieve": 4208.7,
+    "generate": 1127.9,
+    "verify": 2083.2
+   },
+   "source_chunk": "travel-and-leave/voluntary-leave-transfer-program.md#4",
+   "source_cited": true,
+   "grade": "correct",
+   "grade_reason": "Includes both HR Links and paystub details",
+   "judge_cost_usd": 0.0001407
+  },
+  {
+   "id": "q060",
+   "answerable": true,
+   "question": "Which Slack channel should I use to request help with a quick graphic design or other short task?",
+   "status": "answered",
+   "decline_reason": "",
+   "answer": "If your task is specifically for writing or editing help, you can use `@writing-editors` to ping the content designer group.[1]",
+   "draft": "You should use the #help-wanted Slack channel to request help from peers for a few hours of billable or non-billable work. If your task is specifically for writing or editing help, you can use `@writing-editors` to ping the content designer group [1].",
+   "best_rerank_score": 3.736,
+   "sentences": [
+    {
+     "text": "You should use the #help-wanted Slack channel to request help from peers for a few hours of billable or non-billable work.",
+     "citations": [],
+     "status": "uncited",
+     "reason": "no citation"
+    },
+    {
+     "text": "If your task is specifically for writing or editing help, you can use `@writing-editors` to ping the content designer group.",
+     "citations": [
+      1
+     ],
+     "status": "supported",
+     "reason": "Source states exactly that."
+    }
+   ],
+   "support_rate": 0.5,
+   "served_by": {
+    "answer": "databricks/databricks-llama-4-maverick",
+    "verify": "databricks/databricks-gpt-oss-120b"
+   },
+   "cost_usd": 0.000847,
+   "latency_ms": 6558,
+   "timings_ms": {
+    "retrieve.bm25": 0.5,
+    "retrieve.embed_query": 0.6,
+    "retrieve.vector_search": 11.4,
+    "retrieve.rerank": 4188.3,
+    "retrieve": 4200.9,
+    "generate": 1438.5,
+    "verify": 918.3
+   },
+   "source_chunk": "about-us/centers-of-excellence/operations/delivery-assurance.md#0",
+   "source_cited": false,
+   "grade": "incorrect",
+   "grade_reason": "Suggests a different channel, not #TTS-help-wanted",
+   "judge_cost_usd": 0.0001299
+  },
+  {
+   "id": "u001",
+   "answerable": false,
+   "question": "How many stock options do new TTS employees receive when they join?",
+   "status": "declined",
+   "decline_reason": "model_declined",
+   "answer": "I couldn't find this in the handbook.",
+   "draft": "NOT_IN_SOURCES",
+   "best_rerank_score": -1.047,
+   "sentences": [],
+   "support_rate": null,
+   "served_by": {
+    "answer": "databricks/databricks-llama-4-maverick"
+   },
+   "cost_usd": 0.00048,
+   "latency_ms": 4099,
+   "timings_ms": {
+    "retrieve.bm25": 0.5,
+    "retrieve.embed_query": 598.5,
+    "retrieve.vector_search": 29.4,
+    "retrieve.rerank": 3170.1,
+    "retrieve": 3798.8,
+    "generate": 299.8
+   },
+   "source_chunk": null,
+   "source_cited": false
+  },
+  {
+   "id": "u002",
+   "answerable": false,
+   "question": "Who won the TTS internal hackathon last year?",
+   "status": "declined",
+   "decline_reason": "low_relevance",
+   "answer": "I couldn't find this in the handbook.",
+   "draft": "",
+   "best_rerank_score": -5.886,
+   "sentences": [],
+   "support_rate": null,
+   "served_by": {},
+   "cost_usd": 0.0,
+   "latency_ms": 4326,
+   "timings_ms": {
+    "retrieve.bm25": 0.5,
+    "retrieve.embed_query": 232.7,
+    "retrieve.vector_search": 28.5,
+    "retrieve.rerank": 4064.1,
+    "retrieve": 4326.0
+   },
+   "source_chunk": null,
+   "source_cited": false
+  },
+  {
+   "id": "u003",
+   "answerable": false,
+   "question": "What is the Wi-Fi password for the Washington DC office?",
+   "status": "answered",
+   "decline_reason": "",
+   "answer": "The guest Wi-Fi network password in Washington, D.C. changes monthly and can be obtained by typing \"GSA Wireless\" or \"guest wifi\" into any room on Slack.[1] The current password is also available in person from the IT Help Desk.[1]",
+   "draft": "The guest Wi-Fi network password in Washington, D.C. changes monthly and can be obtained by typing \"GSA Wireless\" or \"guest wifi\" into any room on Slack [1]. The current password is also available in person from the IT Help Desk [1].",
+   "best_rerank_score": 3.782,
+   "sentences": [
+    {
+     "text": "The guest Wi-Fi network password in Washington, D.C. changes monthly and can be obtained by typing \"GSA Wireless\" or \"guest wifi\" into any room on Slack.",
+     "citations": [
+      1
+     ],
+     "status": "supported",
+     "reason": "Source states monthly change and Slack retrieval."
+    },
+    {
+     "text": "The current password is also available in person from the IT Help Desk.",
+     "citations": [
+      1
+     ],
+     "status": "supported",
+     "reason": "Source says IT Help Desk provides password."
+    }
+   ],
+   "support_rate": 1.0,
+   "served_by": {
+    "answer": "databricks/databricks-llama-4-maverick",
+    "verify": "databricks/databricks-gpt-oss-120b"
+   },
+   "cost_usd": 0.000814,
+   "latency_ms": 7774,
+   "timings_ms": {
+    "retrieve.bm25": 4.4,
+    "retrieve.embed_query": 487.3,
+    "retrieve.vector_search": 10.6,
+    "retrieve.rerank": 3862.9,
+    "retrieve": 4365.4,
+    "generate": 1649.5,
+    "verify": 1759.0
+   },
+   "source_chunk": null,
+   "source_cited": false
+  },
+  {
+   "id": "u004",
+   "answerable": false,
+   "question": "What Kubernetes version does the TTS production cluster run?",
+   "status": "declined",
+   "decline_reason": "model_declined",
+   "answer": "I couldn't find this in the handbook.",
+   "draft": "NOT_IN_SOURCES",
+   "best_rerank_score": -1.864,
+   "sentences": [],
+   "support_rate": null,
+   "served_by": {
+    "answer": "databricks/databricks-llama-4-maverick"
+   },
+   "cost_usd": 0.000465,
+   "latency_ms": 4606,
+   "timings_ms": {
+    "retrieve.bm25": 0.6,
+    "retrieve.embed_query": 368.4,
+    "retrieve.vector_search": 32.0,
+    "retrieve.rerank": 3951.3,
+    "retrieve": 4352.5,
+    "generate": 253.4
+   },
+   "source_chunk": null,
+   "source_cited": false
+  },
+  {
+   "id": "u005",
+   "answerable": false,
+   "question": "How many free lunches per week does TTS provide to staff?",
+   "status": "declined",
+   "decline_reason": "model_declined",
+   "answer": "I couldn't find this in the handbook.",
+   "draft": "NOT_IN_SOURCES",
+   "best_rerank_score": 0.15,
+   "sentences": [],
+   "support_rate": null,
+   "served_by": {
+    "answer": "databricks/databricks-llama-4-maverick"
+   },
+   "cost_usd": 0.000562,
+   "latency_ms": 4965,
+   "timings_ms": {
+    "retrieve.bm25": 0.6,
+    "retrieve.embed_query": 171.5,
+    "retrieve.vector_search": 19.6,
+    "retrieve.rerank": 4202.7,
+    "retrieve": 4394.5,
+    "generate": 570.5
+   },
+   "source_chunk": null,
+   "source_cited": false
+  },
+  {
+   "id": "u006",
+   "answerable": false,
+   "question": "What is the recipe for the punch served at the holiday party?",
+   "status": "declined",
+   "decline_reason": "low_relevance",
+   "answer": "I couldn't find this in the handbook.",
+   "draft": "",
+   "best_rerank_score": -11.15,
+   "sentences": [],
+   "support_rate": null,
+   "served_by": {},
+   "cost_usd": 0.0,
+   "latency_ms": 3305,
+   "timings_ms": {
+    "retrieve.bm25": 0.4,
+    "retrieve.embed_query": 745.8,
+    "retrieve.vector_search": 25.1,
+    "retrieve.rerank": 2533.0,
+    "retrieve": 3304.5
+   },
+   "source_chunk": null,
+   "source_cited": false
+  },
+  {
+   "id": "u007",
+   "answerable": false,
+   "question": "What is the hourly price of an AWS m5.large instance?",
+   "status": "declined",
+   "decline_reason": "low_relevance",
+   "answer": "I couldn't find this in the handbook.",
+   "draft": "",
+   "best_rerank_score": -8.285,
+   "sentences": [],
+   "support_rate": null,
+   "served_by": {},
+   "cost_usd": 0.0,
+   "latency_ms": 5199,
+   "timings_ms": {
+    "retrieve.bm25": 0.3,
+    "retrieve.embed_query": 238.0,
+    "retrieve.vector_search": 15.7,
+    "retrieve.rerank": 4944.9,
+    "retrieve": 5199.2
+   },
+   "source_chunk": null,
+   "source_cited": false
+  },
+  {
+   "id": "u008",
+   "answerable": false,
+   "question": "How much paid vacation do TTS contractors based in Germany get?",
+   "status": "declined",
+   "decline_reason": "model_declined",
+   "answer": "I couldn't find this in the handbook.",
+   "draft": "NOT_IN_SOURCES",
+   "best_rerank_score": -2.107,
+   "sentences": [],
+   "support_rate": null,
+   "served_by": {
+    "answer": "databricks/databricks-llama-4-maverick"
+   },
+   "cost_usd": 0.000741,
+   "latency_ms": 7325,
+   "timings_ms": {
+    "retrieve.bm25": 0.5,
+    "retrieve.embed_query": 241.5,
+    "retrieve.vector_search": 27.7,
+    "retrieve.rerank": 6220.7,
+    "retrieve": 6490.6,
+    "generate": 834.6
+   },
+   "source_chunk": null,
+   "source_cited": false
+  },
+  {
+   "id": "u009",
+   "answerable": false,
+   "question": "Is there a company car I can borrow for client visits?",
+   "status": "declined",
+   "decline_reason": "low_relevance",
+   "answer": "I couldn't find this in the handbook.",
+   "draft": "",
+   "best_rerank_score": -7.08,
+   "sentences": [],
+   "support_rate": null,
+   "served_by": {},
+   "cost_usd": 0.0,
+   "latency_ms": 4958,
+   "timings_ms": {
+    "retrieve.bm25": 0.5,
+    "retrieve.embed_query": 408.4,
+    "retrieve.vector_search": 23.4,
+    "retrieve.rerank": 4525.4,
+    "retrieve": 4957.9
+   },
+   "source_chunk": null,
+   "source_cited": false
+  },
+  {
+   "id": "u010",
+   "answerable": false,
+   "question": "What is the process for transferring to the TTS office in Tokyo?",
+   "status": "declined",
+   "decline_reason": "model_declined",
+   "answer": "I couldn't find this in the handbook.",
+   "draft": "NOT_IN_SOURCES",
+   "best_rerank_score": 0.026,
+   "sentences": [],
+   "support_rate": null,
+   "served_by": {
+    "answer": "databricks/databricks-llama-4-maverick"
+   },
+   "cost_usd": 0.000565,
+   "latency_ms": 5107,
+   "timings_ms": {
+    "retrieve.bm25": 4.6,
+    "retrieve.embed_query": 219.4,
+    "retrieve.vector_search": 19.6,
+    "retrieve.rerank": 4356.8,
+    "retrieve": 4600.5,
+    "generate": 506.9
+   },
+   "source_chunk": null,
+   "source_cited": false
+  },
+  {
+   "id": "u011",
+   "answerable": false,
+   "question": "What is the name of the TTS mascot?",
+   "status": "declined",
+   "decline_reason": "model_declined",
+   "answer": "I couldn't find this in the handbook.",
+   "draft": "NOT_IN_SOURCES",
+   "best_rerank_score": -0.24,
+   "sentences": [],
+   "support_rate": null,
+   "served_by": {
+    "answer": "databricks/databricks-llama-4-maverick"
+   },
+   "cost_usd": 0.000548,
+   "latency_ms": 5037,
+   "timings_ms": {
+    "retrieve.bm25": 0.4,
+    "retrieve.embed_query": 176.5,
+    "retrieve.vector_search": 26.6,
+    "retrieve.rerank": 4577.5,
+    "retrieve": 4781.2,
+    "generate": 255.4
+   },
+   "source_chunk": null,
+   "source_cited": false
+  },
+  {
+   "id": "u012",
+   "answerable": false,
+   "question": "How do I get reimbursed for my personal Netflix subscription?",
+   "status": "declined",
+   "decline_reason": "model_declined",
+   "answer": "I couldn't find this in the handbook.",
+   "draft": "NOT_IN_SOURCES",
+   "best_rerank_score": -0.385,
+   "sentences": [],
+   "support_rate": null,
+   "served_by": {
+    "answer": "databricks/databricks-llama-4-maverick"
+   },
+   "cost_usd": 0.000781,
+   "latency_ms": 6437,
+   "timings_ms": {
+    "retrieve.bm25": 0.5,
+    "retrieve.embed_query": 541.8,
+    "retrieve.vector_search": 27.7,
+    "retrieve.rerank": 5388.7,
+    "retrieve": 5958.9,
+    "generate": 475.2
+   },
+   "source_chunk": null,
+   "source_cited": false
+  },
+  {
+   "id": "u013",
+   "answerable": false,
+   "question": "How do I enroll in the TTS employee stock purchase plan?",
+   "status": "declined",
+   "decline_reason": "model_declined",
+   "answer": "I couldn't find this in the handbook.",
+   "draft": "NOT_IN_SOURCES",
+   "best_rerank_score": 2.885,
+   "sentences": [],
+   "support_rate": null,
+   "served_by": {
+    "answer": "databricks/databricks-llama-4-maverick"
+   },
+   "cost_usd": 0.000685,
+   "latency_ms": 6328,
+   "timings_ms": {
+    "retrieve.bm25": 0.5,
+    "retrieve.embed_query": 358.9,
+    "retrieve.vector_search": 81.0,
+    "retrieve.rerank": 5312.6,
+    "retrieve": 5753.2,
+    "generate": 574.3
+   },
+   "source_chunk": null,
+   "source_cited": false
+  },
+  {
+   "id": "u014",
+   "answerable": false,
+   "question": "What sales commission rate do TTS account managers earn?",
+   "status": "declined",
+   "decline_reason": "model_declined",
+   "answer": "I couldn't find this in the handbook.",
+   "draft": "NOT_IN_SOURCES",
+   "best_rerank_score": 0.307,
+   "sentences": [],
+   "support_rate": null,
+   "served_by": {
+    "answer": "databricks/databricks-llama-4-maverick"
+   },
+   "cost_usd": 0.000468,
+   "latency_ms": 4801,
+   "timings_ms": {
+    "retrieve.bm25": 0.5,
+    "retrieve.embed_query": 559.7,
+    "retrieve.vector_search": 32.3,
+    "retrieve.rerank": 3628.9,
+    "retrieve": 4221.5,
+    "generate": 579.1
+   },
+   "source_chunk": null,
+   "source_cited": false
+  },
+  {
+   "id": "u015",
+   "answerable": false,
+   "question": "Which professional sports team does TTS sponsor?",
+   "status": "declined",
+   "decline_reason": "model_declined",
+   "answer": "I couldn't find this in the handbook.",
+   "draft": "NOT_IN_SOURCES",
+   "best_rerank_score": 0.186,
+   "sentences": [],
+   "support_rate": null,
+   "served_by": {
+    "answer": "databricks/databricks-llama-4-maverick"
+   },
+   "cost_usd": 0.000513,
+   "latency_ms": 4377,
+   "timings_ms": {
+    "retrieve.bm25": 0.5,
+    "retrieve.embed_query": 229.3,
+    "retrieve.vector_search": 26.7,
+    "retrieve.rerank": 3836.4,
+    "retrieve": 4093.5,
+    "generate": 283.0
+   },
+   "source_chunk": null,
+   "source_cited": false
+  },
+  {
+   "id": "u016",
+   "answerable": false,
+   "question": "What time does the TTS cafeteria close on Fridays?",
+   "status": "answered",
+   "decline_reason": "",
+   "answer": "The cafeteria is located on the first floor and serves breakfast and lunch, with official hours stating they close at 2 pm, but they usually close down around 1:50 pm.[3] The cafeteria hours are not specified to vary on Fridays, so it can be inferred that the usual closing time applies.[3]",
+   "draft": "The cafeteria is located on the first floor and serves breakfast and lunch, with official hours stating they close at 2 pm, but they usually close down around 1:50 pm [3]. This information is related to the San Francisco location [2]. The cafeteria hours are not specified to vary on Fridays, so it can be inferred that the usual closing time applies [3]. \nThe cafeteria usually closes around 1:50 pm on Fridays [3].",
+   "best_rerank_score": 1.755,
+   "sentences": [
+    {
+     "text": "The cafeteria is located on the first floor and serves breakfast and lunch, with official hours stating they close at 2 pm, but they usually close down around 1:50 pm.",
+     "citations": [
+      3
+     ],
+     "status": "supported",
+     "reason": "Matches source text"
+    },
+    {
+     "text": "This information is related to the San Francisco location.",
+     "citations": [
+      2
+     ],
+     "status": "unsupported",
+     "reason": "Source doesn't mention cafeteria"
+    },
+    {
+     "text": "The cafeteria hours are not specified to vary on Fridays, so it can be inferred that the usual closing time applies.",
+     "citations": [
+      3
+     ],
+     "status": "supported",
+     "reason": "No Friday variation stated"
+    },
+    {
+     "text": "The cafeteria usually closes around 1:50 pm on Fridays.",
+     "citations": [
+      3
+     ],
+     "status": "unsupported",
+     "reason": "Friday not specified"
+    }
+   ],
+   "support_rate": 0.5,
+   "served_by": {
+    "answer": "databricks/databricks-llama-4-maverick",
+    "verify": "databricks/databricks-gpt-oss-120b"
+   },
+   "cost_usd": 0.001332,
+   "latency_ms": 9428,
+   "timings_ms": {
+    "retrieve.bm25": 0.4,
+    "retrieve.embed_query": 318.5,
+    "retrieve.vector_search": 23.2,
+    "retrieve.rerank": 3980.4,
+    "retrieve": 4322.8,
+    "generate": 1416.7,
+    "verify": 3688.6
+   },
+   "source_chunk": null,
+   "source_cited": false
+  },
+  {
+   "id": "u017",
+   "answerable": false,
+   "question": "What is the minimum credit score for a TTS employee home mortgage?",
+   "status": "declined",
+   "decline_reason": "low_relevance",
+   "answer": "I couldn't find this in the handbook.",
+   "draft": "",
+   "best_rerank_score": -4.98,
+   "sentences": [],
+   "support_rate": null,
+   "served_by": {},
+   "cost_usd": 0.0,
+   "latency_ms": 4183,
+   "timings_ms": {
+    "retrieve.bm25": 0.5,
+    "retrieve.embed_query": 580.8,
+    "retrieve.vector_search": 19.8,
+    "retrieve.rerank": 3581.5,
+    "retrieve": 4182.8
+   },
+   "source_chunk": null,
+   "source_cited": false
+  },
+  {
+   "id": "u018",
+   "answerable": false,
+   "question": "What is the annual cash bonus target for senior engineers at TTS?",
+   "status": "declined",
+   "decline_reason": "low_relevance",
+   "answer": "I couldn't find this in the handbook.",
+   "draft": "",
+   "best_rerank_score": -4.427,
+   "sentences": [],
+   "support_rate": null,
+   "served_by": {},
+   "cost_usd": 0.0,
+   "latency_ms": 4278,
+   "timings_ms": {
+    "retrieve.bm25": 0.5,
+    "retrieve.embed_query": 764.9,
+    "retrieve.vector_search": 25.1,
+    "retrieve.rerank": 3487.6,
+    "retrieve": 4278.3
+   },
+   "source_chunk": null,
+   "source_cited": false
+  },
+  {
+   "id": "u019",
+   "answerable": false,
+   "question": "How many days of paid leave do TTS employees get for their birthday?",
+   "status": "declined",
+   "decline_reason": "model_declined",
+   "answer": "I couldn't find this in the handbook.",
+   "draft": "NOT_IN_SOURCES",
+   "best_rerank_score": 2.735,
+   "sentences": [],
+   "support_rate": null,
+   "served_by": {
+    "answer": "databricks/databricks-llama-4-maverick"
+   },
+   "cost_usd": 0.000826,
+   "latency_ms": 5197,
+   "timings_ms": {
+    "retrieve.bm25": 1.1,
+    "retrieve.embed_query": 704.5,
+    "retrieve.vector_search": 22.3,
+    "retrieve.rerank": 3967.5,
+    "retrieve": 4695.5,
+    "generate": 501.4
+   },
+   "source_chunk": null,
+   "source_cited": false
+  },
+  {
+   "id": "u020",
+   "answerable": false,
+   "question": "Which brand of espresso machine is in the TTS break room?",
+   "status": "declined",
+   "decline_reason": "model_declined",
+   "answer": "I couldn't find this in the handbook.",
+   "draft": "NOT_IN_SOURCES",
+   "best_rerank_score": -3.85,
+   "sentences": [],
+   "support_rate": null,
+   "served_by": {
+    "answer": "databricks/databricks-llama-4-maverick"
+   },
+   "cost_usd": 0.000516,
+   "latency_ms": 4377,
+   "timings_ms": {
+    "retrieve.bm25": 0.5,
+    "retrieve.embed_query": 218.8,
+    "retrieve.vector_search": 13.8,
+    "retrieve.rerank": 3591.5,
+    "retrieve": 3824.7,
+    "generate": 552.2
+   },
+   "source_chunk": null,
+   "source_cited": false
+  }
+ ]
+}

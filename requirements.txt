@@ -1,0 +1,11 @@
+fastapi>=0.115
+uvicorn[standard]>=0.30
+httpx>=0.27
+pydantic>=2.7
+pyyaml>=6
+numpy>=1.26
+snowballstemmer>=2.2
+qdrant-client>=1.12
+databricks-sdk>=0.30
+torch>=2.3
+transformers>=4.44

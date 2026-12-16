@@ -1,0 +1,427 @@
+{
+ "generator": "open-weights",
+ "seed": 7,
+ "cost_usd": 0.01634,
+ "questions": [
+  {
+   "id": "q001",
+   "question": "If a team is removed from a project unexpectedly, who handles reassigning them and what is the financial impact on 18F?",
+   "reference": "When a team rolls off a project unexpectedly, staffing representatives must re-staff that team, and each team member’s opportunity cost to 18F is about $10,000 per week.",
+   "source_chunk": "18f/projects-partners/projects-in-distress.md#14",
+   "source_doc": "18f/projects-partners/projects-in-distress.md"
+  },
+  {
+   "id": "q002",
+   "question": "Where can I get basic office supplies like paper and pens in the D.C. GSA office?",
+   "reference": "The D.C. office has a supply center on the first floor of the GSA building that offers paper, pens, notebooks, and other basic office supplies (many of which can also be found in printer rooms throughout the building).",
+   "source_chunk": "getting-started/classes/gsa-internal-tools.md#8",
+   "source_doc": "getting-started/classes/gsa-internal-tools.md"
+  },
+  {
+   "id": "q003",
+   "question": "Who makes up a CoE engagement team and what roles do CoE staff fill on those teams?",
+   "reference": "CoE engagement teams are composed of federal employees and vendors, and individuals from the centers are staffed in the roles of engagement lead and/or technical consultant.",
+   "source_chunk": "about-us/centers-of-excellence/about/mission.md#4",
+   "source_doc": "about-us/centers-of-excellence/about/mission.md"
+  },
+  {
+   "id": "q004",
+   "question": "How often and how long should I schedule my one-on-one meetings with my manager?",
+   "reference": "Hold half-hour 1:1s weekly, and never miss them (rescheduling is OK).",
+   "source_chunk": "18f/how-18f-works/one-on-ones.md#0",
+   "source_doc": "18f/how-18f-works/one-on-ones.md"
+  },
+  {
+   "id": "q005",
+   "question": "What kind of professional development or skills can I expect to gain from participating in consulting engagements?",
+   "reference": "You’ll get a chance to test and validate the depth of your knowledge as you share and teach. Client communication and rapid prototyping, project scoping and problem analysis, pattern recognition skills and human (soft) skills are all areas for growth.",
+   "source_chunk": "18f/projects-partners/consulting-engineering-guide.md#10",
+   "source_doc": "18f/projects-partners/consulting-engineering-guide.md"
+  },
+  {
+   "id": "q006",
+   "question": "After I install the Map Smartcard app on my MacBook, what should I do next and is there anything I must not do?",
+   "reference": "Now you can remove your card and log out of your computer. Note: DO NOT REBOOT. This will brick the machine; only log out.",
+   "source_chunk": "getting-started/piv.md#1",
+   "source_doc": "getting-started/piv.md"
+  },
+  {
+   "id": "q007",
+   "question": "How can I share a non-GSA federal calendar from Outlook using MAX.gov?",
+   "reference": "Register for a MAX.gov account with your GSA email, then in Outlook click Publish online → Configure public calendar, select the calendar and set the permission level, click Save, copy the .ics file, and then follow instructions #4-6 from the previous section.",
+   "source_chunk": "tools/sharedcalendars.md#5",
+   "source_doc": "tools/sharedcalendars.md"
+  },
+  {
+   "id": "q008",
+   "question": "If TTS is providing IT products or services to another agency, do we always need GSA CIO approval for the contract?",
+   "reference": "No. Approval from GSA IT is required only if GSA owns the Authority to Operate (ATO) or a GSA-owned platform/infrastructure is used; otherwise no GSA IT approval is needed.",
+   "source_chunk": "general-information-and-resources/tech-policies/fitara.md#5",
+   "source_doc": "general-information-and-resources/tech-policies/fitara.md"
+  },
+  {
+   "id": "q009",
+   "question": "If I paid for something with my personal credit card, which payment type should I select in Concur?",
+   "reference": "Use CASH for anything paid for using cash or a personal card.",
+   "source_chunk": "travel-and-leave/travel-and-leave-policies/travel-guide-faq.md#31",
+   "source_doc": "travel-and-leave/travel-and-leave-policies/travel-guide-faq.md"
+  },
+  {
+   "id": "q010",
+   "question": "How should I decide what to focus on when giving feedback to a colleague?",
+   "reference": "Think about what you want to accomplish in the conversation. This reflection allows you to hone in on your key message, as well as see what might get in the way.",
+   "source_chunk": "general-information-and-resources/conflict-feedback-principles.md#1",
+   "source_doc": "general-information-and-resources/conflict-feedback-principles.md"
+  },
+  {
+   "id": "q011",
+   "question": "Where should I store raw interview notes that contain personally identifiable information (PII) for a research project?",
+   "reference": "The best place to store it is in a locked-down folder on Google Drive that is only accessible to the core research team, as Google Drive is a GSA-approved place to store PII. Paper documents with PII must be placed in a locked file cabinet.",
+   "source_chunk": "18f/how-18f-works/research-guidelines.md#13",
+   "source_doc": "18f/how-18f-works/research-guidelines.md"
+  },
+  {
+   "id": "q012",
+   "question": "What does 'accountability' mean in the context of working with partner agencies?",
+   "reference": "Accountability here means learning how the partner’s program and their agency currently approaches managing technology. Success can include progress toward staff at partner agencies being able to make decisions about their digital products, being able to conduct design research and use it to inform decisions, and being able to hire better contractors to help them.",
+   "source_chunk": "18f/projects-partners/project-teams.md#5",
+   "source_doc": "18f/projects-partners/project-teams.md"
+  },
+  {
+   "id": "q013",
+   "question": "If I only work three days in a given week, how many billable hours am I expected to log?",
+   "reference": "You need to bill at least 19 hours, which is 80% of the 24 hours you work in a three-day week.",
+   "source_chunk": "tools/tock.md#11",
+   "source_doc": "tools/tock.md"
+  },
+  {
+   "id": "q014",
+   "question": "When will Trello be shut down and what do I need to do with any boards I still have?",
+   "reference": "GSA IT has decommissioned Trello across the agency effective September 1 2025; after that date your Trello boards and cards will no longer be accessible, so if you need to retain any artifacts you must export them now.",
+   "source_chunk": "tools/trello.md#0",
+   "source_doc": "tools/trello.md"
+  },
+  {
+   "id": "q015",
+   "question": "If I'm working remotely instead of my usual office, how should I let the team know I'm not physically present?",
+   "reference": "Use the 18F Out of Office (OOO) calendar if you're assigned to an office and working remotely or if you're working in a different place than usual.",
+   "source_chunk": "general-information-and-resources/distributed.md#6",
+   "source_doc": "general-information-and-resources/distributed.md"
+  },
+  {
+   "id": "q016",
+   "question": "Do open-ended feedback forms require PRA clearance?",
+   "reference": "Open-ended feedback forms that ask open-ended questions do not require PRA clearance.",
+   "source_chunk": "training-and-development/pra-for-user-research.md#4",
+   "source_doc": "training-and-development/pra-for-user-research.md"
+  },
+  {
+   "id": "q017",
+   "question": "What does OLU stand for and what is it used for?",
+   "reference": "OLU - On-Line University, where our agency's mandatory training classes are hosted.",
+   "source_chunk": "general-information-and-resources/glossary.md#6",
+   "source_doc": "general-information-and-resources/glossary.md"
+  },
+  {
+   "id": "q018",
+   "question": "If my detail is approved, who do I need to email and what information must I include?",
+   "reference": "PeopleOps, Finance, and Agreements should be emailed with the Employee Name, Office Symbol the employee is being detailed to, whether it is a reimbursable or non-reimbursable detail, the name of the new supervisor, the Position Description number (or “Detail to Unclassified Duties” with a list of duties), and the desired start date and length of the detail.",
+   "source_chunk": "hiring-staying-or-changing-jobs/gsa-details.md#3",
+   "source_doc": "hiring-staying-or-changing-jobs/gsa-details.md"
+  },
+  {
+   "id": "q019",
+   "question": "When does a project officially become billable and who initiates that transition?",
+   "reference": "Billable work begins once the agreement is executed and staffed, a Tock line is created by the account manager, and the AM schedules an internal kickoff, which marks the start of billable work and the handoff of primary ownership to the staffed team.",
+   "source_chunk": "18f/chapters/account-manager.md#4",
+   "source_doc": "18f/chapters/account-manager.md"
+  },
+  {
+   "id": "q020",
+   "question": "What are the weekly utilization hour targets for a supervisor who manages four direct reports?",
+   "reference": "Supervisors with 4 direct reports have a utilization target of 60%, which corresponds to 18-24 billable hours per week.",
+   "source_chunk": "about-us/centers-of-excellence/operations/tock.md#1",
+   "source_doc": "about-us/centers-of-excellence/operations/tock.md"
+  },
+  {
+   "id": "q021",
+   "question": "Do I have to locate and complete the Travel Card Training on my own, and where can I find it?",
+   "reference": "You need to complete this year's Travel Card Training course in OLU; it will not be assigned to you, and you can find it by searching for \"Travel Card Training\" and then save a PDF copy of your certificate.",
+   "source_chunk": "travel-and-leave/travel-and-leave-policies/first-time-travel-get-in-concur.md#3",
+   "source_doc": "travel-and-leave/travel-and-leave-policies/first-time-travel-get-in-concur.md"
+  },
+  {
+   "id": "q022",
+   "question": "How long do I have to report a harassment incident after it occurs?",
+   "reference": "Depending on your complaint, you may have a 45-day window from the date of the incident to report it to GSA.",
+   "source_chunk": "about-us/code-of-conduct.md#6",
+   "source_doc": "about-us/code-of-conduct.md"
+  },
+  {
+   "id": "q023",
+   "question": "What is our agency's approach to acquiring digital products and services?",
+   "reference": "We focus on procurements of intentionally modest scope for digital products and services (procures and deliver incrementally), so that we can deliver end-user value more rapidly, assess the results more quickly, and refine our approaches over time.",
+   "source_chunk": "18f/chapters/acqstack.md#5",
+   "source_doc": "18f/chapters/acqstack.md"
+  },
+  {
+   "id": "q024",
+   "question": "Where are the men's, women's, and all-sex restrooms located, and when is the Health Unit all-sex bathroom available?",
+   "reference": "The men’s bathroom is just down the hall on the left as you walk away from the elevator bays, the women’s is further down the hall past the left stairwell, an all-sex bathroom is in the Nimitz Suite on the third floor (room 3198), and another all-sex bathroom is available in the Health Unit basement on Tuesdays through Thursdays for limited hours.",
+   "source_chunk": "general-information-and-resources/san-francisco.md#20",
+   "source_doc": "general-information-and-resources/san-francisco.md"
+  },
+  {
+   "id": "q025",
+   "question": "Which static analysis tools should I use for dependency and code security checks in a Go project?",
+   "reference": "For Go, use Snyk for dependency analysis and Go Meta Linter with the security-related linters (like SafeSQL, if you're doing SQL queries) enabled, or CodeQL for code security analysis.",
+   "source_chunk": "launching-software/security.md#6",
+   "source_doc": "launching-software/security.md"
+  },
+  {
+   "id": "q026",
+   "question": "What messaging apps does TTS use for internal communication, and which one is most commonly used?",
+   "reference": "You can use Google Chat for internal instant messaging needs (note: many folks in TTS prefer Slack).",
+   "source_chunk": "getting-started/index.md#6",
+   "source_doc": "getting-started/index.md"
+  },
+  {
+   "id": "q027",
+   "question": "How do I request a loaner laptop, and is it possible to get a Mac loaner for a third-party assessment?",
+   "reference": "You can request a loaner PC through the IT Service Desk. GSA IT does not currently have a Mac Loaner Program, but can provide loaners for exceptional cases like needing a machine for a Third-Party Assessment Organization (3PAO) that needs to match the machines of developers on the team.",
+   "source_chunk": "getting-started/equipment.md#6",
+   "source_doc": "getting-started/equipment.md"
+  },
+  {
+   "id": "q028",
+   "question": "Who is the primary contact for both 18F and the partner on a project?",
+   "reference": "Each team has a project lead who coordinates and represents the project, both to the partner and within 18F. The project lead serves as the primary contact for 18F and for partner stakeholders.",
+   "source_chunk": "18f/projects-partners/leading-projects.md#0",
+   "source_doc": "18f/projects-partners/leading-projects.md"
+  },
+  {
+   "id": "q029",
+   "question": "How do I add an image to a Handbook page and make sure it has the proper alt text or CSS class?",
+   "reference": "Put the image in the `_img` directory and reference it with the `image` shortcode (path then alt text); if you need a CSS class, use the `image_with_class` shortcode, and include alt text unless the image is purely decorative.",
+   "source_chunk": "updating-the-handbook/shortcodes.md#1",
+   "source_doc": "updating-the-handbook/shortcodes.md"
+  },
+  {
+   "id": "q030",
+   "question": "What’s the correct way to give an external collaborator access to a repository?",
+   "reference": "Confusingly, no one should be an \"outside collaborator\" in GitHub parlance. Instead, we should manage repo access exclusively via teams.",
+   "source_chunk": "tools/github.md#11",
+   "source_doc": "tools/github.md"
+  },
+  {
+   "id": "q031",
+   "question": "What is the deadline for submitting my FY25 self-assessment?",
+   "reference": "Self-assessment submittal due date is October 17, 2025.",
+   "source_chunk": "performance-management/dates.md#1",
+   "source_doc": "performance-management/dates.md"
+  },
+  {
+   "id": "q032",
+   "question": "What core principles should I follow as a new supervisor to support and develop my team?",
+   "reference": "You should inspire, coach and mentor your team, provide timely and specific feedback, promote and champion under-served groups, give credit for successes and take blame for failures, make time to listen, address problems directly, and follow through on your commitments.",
+   "source_chunk": "supervisor-resources/new-supervisor-playbook.md#1",
+   "source_doc": "supervisor-resources/new-supervisor-playbook.md"
+  },
+  {
+   "id": "q033",
+   "question": "If someone asks me to put my reply in a thread, what should I do?",
+   "reference": "If asked to thread, please do so.",
+   "source_chunk": "about-us/centers-of-excellence/operations/collaboration.md#8",
+   "source_doc": "about-us/centers-of-excellence/operations/collaboration.md"
+  },
+  {
+   "id": "q034",
+   "question": "Do we have to pin the versions of the libraries and other components our applications use?",
+   "reference": "Yes, all deployed applications should be pinning their library (and where possible: language, OS, etc.) versions.",
+   "source_chunk": "launching-software/infrastructure.md#54",
+   "source_doc": "launching-software/infrastructure.md"
+  },
+  {
+   "id": "q035",
+   "question": "After my move is approved, do I need to contact my federal health insurance, OPM, or TSP to update my address?",
+   "reference": "No—you cannot manually change your address with those agencies; they will receive your new address from GSA once all move-related paperwork and steps are complete. You only need to update your home address in HR Links and modify your telework agreement.",
+   "source_chunk": "travel-and-leave/travel-and-leave-policies/moving.md#2",
+   "source_doc": "travel-and-leave/travel-and-leave-policies/moving.md"
+  },
+  {
+   "id": "q036",
+   "question": "When will my health insurance become active after I start working?",
+   "reference": "The earliest date your insurance can be effective is two weeks after your start date, assuming you send your documents in immediately.",
+   "source_chunk": "getting-started/classes/benefits.md#14",
+   "source_doc": "getting-started/classes/benefits.md"
+  },
+  {
+   "id": "q037",
+   "question": "How do I locate and join the Slack channels for TTS working groups?",
+   "reference": "Working groups typically create Slack channels to coordinate efforts, and the channels have a `wg-` prefix. Feel free to jump into any of these channels to participate or ask questions.",
+   "source_chunk": "training-and-development/working-groups-and-guilds-101.md#1",
+   "source_doc": "training-and-development/working-groups-and-guilds-101.md"
+  },
+  {
+   "id": "q038",
+   "question": "Will I receive holiday pay on a compressed schedule, and what happens if a holiday lands on my scheduled day off?",
+   "reference": "Yes - You will receive holiday pay for the 8, 9, 10, 12 hours you were scheduled to work. If a holiday falls on your scheduled off day, GSA may move your holiday one day earlier or later.",
+   "source_chunk": "general-information-and-resources/employee-resources-policies/work-schedules.md#4",
+   "source_doc": "general-information-and-resources/employee-resources-policies/work-schedules.md"
+  },
+  {
+   "id": "q039",
+   "question": "How do I request standard GSA business cards through the agency, and how long will they take to arrive?",
+   "reference": "Create an Envision account, fill in the required information and design, request approval via the micropurchase request form, and the TTS Ops team will place the order; your business cards will arrive 7-10 business days after that.",
+   "source_chunk": "general-information-and-resources/purchase-requests.md#1",
+   "source_doc": "general-information-and-resources/purchase-requests.md"
+  },
+  {
+   "id": "q040",
+   "question": "Do contractors need to use a GSA email address when accessing GSA systems?",
+   "reference": "Contractors with system access must utilize a gsa.gov email account to conduct business with GSA.",
+   "source_chunk": "18f/how-18f-works/contractors.md#1",
+   "source_doc": "18f/how-18f-works/contractors.md"
+  },
+  {
+   "id": "q041",
+   "question": "What is GSA Pages and who is allowed to use it?",
+   "reference": "GSA Pages is a GSA-only Authority to Operate (ATO) of cloud.gov's FEDRAMP-authorized Pages service, and it is for GSA employees or contractors operating a GSA website.",
+   "source_chunk": "general-information-and-resources/tech-policies/gsa-pages.md#0",
+   "source_doc": "general-information-and-resources/tech-policies/gsa-pages.md"
+  },
+  {
+   "id": "q042",
+   "question": "When I start a new position or get a new supervisor, how are my performance expectations set?",
+   "reference": "Your supervisor will discuss and then record your performance expectations in the official performance plan, describing the expected level of performance at a Level 3 rating and aligning them with GSA, business, office, work unit, and team goals.",
+   "source_chunk": "performance-management/supervisor-resources.md#6",
+   "source_doc": "performance-management/supervisor-resources.md"
+  },
+  {
+   "id": "q043",
+   "question": "How long can I keep access to Employee Express after I leave, and can I get it back if I lose my login?",
+   "reference": "Separated employees retain access to Employee Express (EEX) for 3 years, so long as they retain their login ID and password. Separated employees who lose access to EEX cannot regain it.",
+   "source_chunk": "hiring-staying-or-changing-jobs/leaving-tts.md#4",
+   "source_doc": "hiring-staying-or-changing-jobs/leaving-tts.md"
+  },
+  {
+   "id": "q044",
+   "question": "How many full-time staff did 18F have when it launched, and how quickly did the team expand afterward?",
+   "reference": "When GSA officially launched 18F on March 19, 2014, the team had 15 full-time staff, and it grew tenfold over the next 18 months.",
+   "source_chunk": "18f/history-and-values.md#4",
+   "source_doc": "18f/history-and-values.md"
+  },
+  {
+   "id": "q045",
+   "question": "Who is responsible for buying technology products and services for our team?",
+   "reference": "The TTS Acquisition Division, a group of 1,102 Contracting Officers, Procurement Analysts and acquisition support professionals, procures IT products and services for your teams.",
+   "source_chunk": "office-of-acquisition/index.md#0",
+   "source_doc": "office-of-acquisition/index.md"
+  },
+  {
+   "id": "q046",
+   "question": "What are the main goals of the TTS blog?",
+   "reference": "The TTS blogs aim to support and highlight operational excellence, strengthen partnerships with other federal agencies and the public (including potential recruits), and actively promote innovation in government.",
+   "source_chunk": "office-of-operations/blogging.md#2",
+   "source_doc": "office-of-operations/blogging.md"
+  },
+  {
+   "id": "q047",
+   "question": "Am I required to stay in every Slack channel I'm invited to, and what should I do if I want to leave a team-specific channel?",
+   "reference": "No, you don’t have to stay in every channel; you can join and leave public channels freely, but you should check with your supervisor before leaving a channel designed specifically for your team.",
+   "source_chunk": "tools/slack/notifications-general-communication.md#6",
+   "source_doc": "tools/slack/notifications-general-communication.md"
+  },
+  {
+   "id": "q048",
+   "question": "Can an external speaker promote their company's product or services during a GSA event?",
+   "reference": "No - the speaker must not be here for a sales pitch or discuss how their company can help federal agencies, and TTS cannot endorse or promote the entity that is speaking at GSA.",
+   "source_chunk": "general-information-and-resources/employee-resources-policies/hosting-non-government-speakers.md#3",
+   "source_doc": "general-information-and-resources/employee-resources-policies/hosting-non-government-speakers.md"
+  },
+  {
+   "id": "q049",
+   "question": "Can I give a partner who doesn't have a .gov email address access to a MAX workspace, and what steps do I need to take?",
+   "reference": "Only .gov/.mil/.fed.us users can self-register on Max.gov; for other email domains you must personally sponsor them by sending a request to MAXsupport@omb.eop.gov.",
+   "source_chunk": "general-information-and-resources/sensitive-information.md#5",
+   "source_doc": "general-information-and-resources/sensitive-information.md"
+  },
+  {
+   "id": "q050",
+   "question": "What practical steps can I take to make sure quieter team members have a chance to share their ideas in meetings?",
+   "reference": "You can use concurrent silent writing in a shared document, employ careful facilitation such as a 30-second round for each person, and explicitly invite quieter members to share either publicly or via direct message.",
+   "source_chunk": "general-information-and-resources/how-we-collaborate.md#3",
+   "source_doc": "general-information-and-resources/how-we-collaborate.md"
+  },
+  {
+   "id": "q051",
+   "question": "What do I need to set up before I can develop the Handbook locally on my computer?",
+   "reference": "You must have a text editor installed, configure your GitHub account with an SSH key and your local git installation, and have either Docker or Node.js installed and running; these are one-time requirements.",
+   "source_chunk": "updating-the-handbook/updating-the-handbook.md#4",
+   "source_doc": "updating-the-handbook/updating-the-handbook.md"
+  },
+  {
+   "id": "q052",
+   "question": "Where can I find guidance on preparing for my midyear performance conversation with my supervisor?",
+   "reference": "The InSite Performance Management Guide includes a section titled 'Preparing for an Effective Midyear & End of Year Performance Conversation with Your Supervisor.'",
+   "source_chunk": "performance-management/employee-resources.md#3",
+   "source_doc": "performance-management/employee-resources.md"
+  },
+  {
+   "id": "q053",
+   "question": "Do I have to add my GSA phone number to my Slack profile?",
+   "reference": "Phone number: Your GSA phone number. _Optional_.",
+   "source_chunk": "tools/slack/getting-started.md#4",
+   "source_doc": "tools/slack/getting-started.md"
+  },
+  {
+   "id": "q054",
+   "question": "If I'm invited to speak at an event, do I need formal approval and who handles media interview requests?",
+   "reference": "All requests to attend a conference, including GSA-hosted conferences, must go through the speaker approval process; if the invitation is for a media interview, you must work with GSA’s press office to coordinate.",
+   "source_chunk": "office-of-operations/fas-speaker-guide.md#6",
+   "source_doc": "office-of-operations/fas-speaker-guide.md"
+  },
+  {
+   "id": "q055",
+   "question": "Which 18F projects is the Solutions team responsible for after the 2019 reorganization?",
+   "reference": "We became responsible for a number of 18F projects, including Cloud.gov, Cloud.gov Pages, Login.gov, and the U.S. Web Design System.",
+   "source_chunk": "office-of-solutions/history.md#7",
+   "source_doc": "office-of-solutions/history.md"
+  },
+  {
+   "id": "q056",
+   "question": "What meeting duration should I set in Google Calendar to help keep my energy up throughout the day?",
+   "reference": "Shortening the default length of your meetings in Google Calendar, so that they are 25/50 minutes, instead of 30/60.",
+   "source_chunk": "supervisor-resources/new-supervisor-playbook/play-6.md#2",
+   "source_doc": "supervisor-resources/new-supervisor-playbook/play-6.md"
+  },
+  {
+   "id": "q057",
+   "question": "If I discover a vulnerability in a TTS system, how should I report it and what happens after I submit it?",
+   "reference": "Submit your report through the GSA Bug Bounty Program. When a new vulnerability is reported through HackerOne using the GSA Bug Bounty Program, HackerOne will triage the submission, then GSA SecOps will research the report and coordinate the response with TTS program technical contacts.",
+   "source_chunk": "general-information-and-resources/tech-policies/responding-to-public-disclosure-vulnerabilities.md#0",
+   "source_doc": "general-information-and-resources/tech-policies/responding-to-public-disclosure-vulnerabilities.md"
+  },
+  {
+   "id": "q058",
+   "question": "Do engineering supervisors get any extra pay for their supervisory duties?",
+   "reference": "While there is no additional compensation for being a supervisor, it’s an opportunity to help make team members’ time at 18F great.",
+   "source_chunk": "18f/chapters/engineering.md#6",
+   "source_doc": "18f/chapters/engineering.md"
+  },
+  {
+   "id": "q059",
+   "question": "How can I see how many donated leave hours I’ve been given?",
+   "reference": "You can check how many donated hours you’ve received in HR Links (the same place you view annual and sick leave balances), and the amount will also appear on your paystub in Employee Express.",
+   "source_chunk": "travel-and-leave/voluntary-leave-transfer-program.md#4",
+   "source_doc": "travel-and-leave/voluntary-leave-transfer-program.md"
+  },
+  {
+   "id": "q060",
+   "question": "Which Slack channel should I use to request help with a quick graphic design or other short task?",
+   "reference": "Use the #TTS-help-wanted channel for short, fast, billable or non-billable tasks like writing review, graphic design, general volunteers.",
+   "source_chunk": "about-us/centers-of-excellence/operations/delivery-assurance.md#0",
+   "source_doc": "about-us/centers-of-excellence/operations/delivery-assurance.md"
+  }
+ ]
+}

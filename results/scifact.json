@@ -1,0 +1,60 @@
+{
+ "dataset": "BEIR SciFact (test split)",
+ "docs": 5183,
+ "queries": 300,
+ "reranker": "cross-encoder/ms-marco-MiniLM-L6-v2",
+ "rerank_candidates": 50,
+ "embedding_runs": {
+  "databricks/databricks-gte-large-en": {
+   "seconds": 1875.9,
+   "api_calls": 1041,
+   "tokens": 1609231,
+   "dim": 1024
+  }
+ },
+ "note": "Parsed from the run log: the run was stopped during the optional local nomic-embed-text pass (about 40 more minutes on CPU), before the script wrote its JSON. MRR and per-query scores were not logged. Latencies were measured while other jobs shared the CPU. The hybrid + rerank latency is low because its (query, passage) pairs had already been scored by the earlier rerank runs and were served from a cache.",
+ "results": [
+  {
+   "system": "BM25",
+   "ndcg@10": 0.6862,
+   "recall@10": 0.8168,
+   "recall@50": 0.8936,
+   "latency_ms_p50": 1.0
+  },
+  {
+   "system": "BM25 + rerank",
+   "ndcg@10": 0.687,
+   "recall@10": 0.8111,
+   "recall@50": 0.8936,
+   "latency_ms_p50": 4151.0
+  },
+  {
+   "system": "Dense (databricks-gte-large-en)",
+   "ndcg@10": 0.8243,
+   "recall@10": 0.9466,
+   "recall@50": 0.9983,
+   "latency_ms_p50": 30.0
+  },
+  {
+   "system": "Hybrid: BM25 + databricks-gte-large-en (RRF)",
+   "ndcg@10": 0.7951,
+   "recall@10": 0.9141,
+   "recall@50": 0.99,
+   "latency_ms_p50": 30.0
+  },
+  {
+   "system": "Dense (databricks-gte-large-en) + rerank",
+   "ndcg@10": 0.7195,
+   "recall@10": 0.8696,
+   "recall@50": 0.9983,
+   "latency_ms_p50": 1838.0
+  },
+  {
+   "system": "Hybrid (databricks-gte-large-en) + rerank",
+   "ndcg@10": 0.7,
+   "recall@10": 0.8346,
+   "recall@50": 0.99,
+   "latency_ms_p50": 24.0
+  }
+ ]
+}

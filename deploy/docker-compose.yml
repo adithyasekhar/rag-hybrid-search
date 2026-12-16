@@ -1,0 +1,24 @@
+# RAG API + Qdrant server. Expects the LLM gateway (github.com/adithyasekhar/llm-gateway) reachable at GATEWAY_URL,
+# and an index built with scripts/build_index.py, mounted at /index (chunks.jsonl + manifest.json).
+#   Load the vectors into the Qdrant server once:  python scripts/load_qdrant.py --index <dir> --url http://localhost:6333
+#   cd deploy && docker compose up --build
+services:
+  rag:
+    build: ..
+    ports: ["8000:8000"]
+    environment:
+      QDRANT_URL: http://qdrant:6333
+      GATEWAY_URL: ${GATEWAY_URL:-http://host.docker.internal:8080}
+      GATEWAY_API_KEY: ${GATEWAY_API_KEY:-sk-demo-research}
+      RAG_EMBEDDER: databricks:databricks-gte-large-en
+      DATABRICKS_HOST: ${DATABRICKS_HOST:-}
+      DATABRICKS_TOKEN: ${DATABRICKS_TOKEN:-}
+    volumes: ["${RAG_INDEX_DIR:-../index}:/index"]
+    extra_hosts: ["host.docker.internal:host-gateway"]
+    depends_on: [qdrant]
+  qdrant:
+    image: qdrant/qdrant:v1.12.4
+    ports: ["6333:6333"]
+    volumes: ["qdrant-data:/qdrant/storage"]
+volumes:
+  qdrant-data:
