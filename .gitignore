@@ -5,3 +5,14 @@ __pycache__/
 *.log
 index/
 .env
+.venv/
+
+# Terraform
+deploy/terraform/.terraform/
+deploy/terraform/*.tfstate*
+deploy/terraform/*.tfvars
+.terraform.lock.hcl.bak
+index-*/
+
+# downloaded corpus (scripts/download_data.py)
+data/handbook/

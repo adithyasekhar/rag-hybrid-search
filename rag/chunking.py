@@ -35,10 +35,14 @@ class Chunk:
     text: str
     url: str = ""
     meta: dict = field(default_factory=dict)
+    context: str = ""   # Contextual Retrieval: an LLM-written sentence or two situating the chunk in its page
 
     @property
     def embed_text(self) -> str:
+        """What gets embedded and BM25-indexed: heading path, then the chunk's context (if any), then its text."""
         head = self.title if not self.section else f"{self.title} > {self.section}"
+        if self.context:
+            return f"{head}\n\n{self.context}\n\n{self.text}"
         return f"{head}\n\n{self.text}"
 
     def to_dict(self) -> dict:
@@ -158,6 +162,20 @@ def chunk_page(raw: str, doc: str, url: str = "", max_words: int = 300, overlap_
         out.append(Chunk(id=f"{doc}#{len(out)}", doc=doc, title=title, section=" > ".join(pending[0]),
                          text=pending[1], url=url))
     return out
+
+
+def page_text(raw: str, doc: str) -> str:
+    """The whole page as clean text (title + body): the document a chunk is situated in for Contextual Retrieval."""
+    meta, body = parse_page(raw)
+    title = str(meta.get("title") or Path(doc).stem.replace("-", " ").capitalize())
+    return f"# {title}\n\n{clean_markdown(body)}"
+
+
+def load_pages(root: Path) -> dict[str, str]:
+    """doc path -> clean page text, for every .md file under root."""
+    return {p.relative_to(root).as_posix(): page_text(p.read_text(encoding="utf-8", errors="replace"),
+                                                      p.relative_to(root).as_posix())
+            for p in sorted(root.rglob("*.md"))}
 
 
 def chunk_directory(root: Path, url_template: str = "", **kw) -> list[Chunk]:

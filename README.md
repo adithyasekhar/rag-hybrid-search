@@ -4,12 +4,21 @@
 ![FastAPI](https://img.shields.io/badge/FastAPI-API-009688?logo=fastapi&logoColor=white)
 ![Qdrant](https://img.shields.io/badge/Qdrant-vectors-DC244C)
 ![Databricks](https://img.shields.io/badge/Databricks-GTE%20embeddings%20%2B%20LLMs-FF3621?logo=databricks&logoColor=white)
-![Tests](https://img.shields.io/badge/tests-27%20passing-brightgreen)
+![AWS](https://img.shields.io/badge/AWS-Bedrock%20%7C%20Lambda%20%7C%20API%20Gateway%20%7C%20S3-FF9900?logo=amazonwebservices&logoColor=white)
+![Terraform](https://img.shields.io/badge/Terraform-IaC-7B42BC?logo=terraform&logoColor=white)
+![Tests](https://img.shields.io/badge/tests-42%20passing-brightgreen)
 
 Ask questions about a 235-page staff handbook and get answers where **every sentence has been checked against the
 passage it cites**. Search combines keyword search (BM25) and meaning-based search (embeddings in Qdrant), merges
 the two with reciprocal rank fusion, and reranks the merged results with a cross-encoder. When the handbook doesn't
 contain the answer, the system says so instead of guessing.
+
+**New: [Contextual Retrieval](#contextual-retrieval).** Before indexing, Claude writes a short context for every chunk
+that places it within its page, and that context is indexed with the chunk for both BM25 and the embeddings. Measured
+on the same 60 questions, it **did not help here** (hit@1 76.7% → 71.7% with reranking; the difference is within
+noise), and the section below explains why. The API also
+[deploys to AWS](#deploy-on-aws) with Terraform: a container on Lambda behind API Gateway with API keys and
+throttling, the index in S3, and models on Bedrock.
 
 All model calls go through my [LLM gateway](https://github.com/adithyasekhar/llm-gateway), so this project gets
 the gateway's provider fallback, budgets, rate limits and cost tracking for free.
@@ -94,6 +103,79 @@ Embedding the corpus took 1.6M tokens (about $0.21 at Databricks' list price). I
 local model (nomic-embed-text via Ollama) after the GTE runs finished, because it needed about 40 more minutes of CPU;
 the script supports it (`--embedders ollama:nomic-embed-text`).
 
+## Contextual Retrieval
+
+Following Anthropic's [Contextual Retrieval](https://www.anthropic.com/news/contextual-retrieval) write-up: a chunk
+like "Submit it within 5 days" doesn't say what "it" is, so neither BM25 nor an embedding can match it to a question
+about travel receipts. Before indexing, an LLM reads the **whole page** and writes one or two sentences situating
+each chunk in it. That context is placed between the heading path and the chunk text, and the result is what gets
+embedded and BM25-indexed ([`rag/contextualize.py`](rag/contextualize.py)).
+
+- **Model:** Claude through the official Anthropic SDK, on either platform: a Bedrock ID (`anthropic.claude-opus-5-5`)
+  uses `AnthropicBedrockMantle`, signed with the normal AWS credential chain; a plain ID (`claude-opus-5-5`) uses the
+  Claude API (`ant auth login` or `ANTHROPIC_API_KEY`). No key is stored in the repo. The run below used Claude
+  Opus 5.5 on the Claude API at `effort: low`.
+- **Prompt caching:** the page goes first in the request and is marked cacheable. All chunks of a page are processed
+  one after another, so every call after the first reads the page from the cache at about a tenth of the input
+  price. The build reports cache-write and cache-read tokens and the estimated cost in `manifest.json`.
+- **Rebuilds are free:** contexts are cached on disk by (model, page, chunk). A refused or failed call leaves that
+  chunk without a context instead of failing the build, and failures are not cached, so the next build retries them.
+- **Fair comparison:** chunking doesn't depend on the contexts, so the plain and contextual indexes have identical
+  chunk ids, and both are evaluated on the same 60 questions with the same embedder and reranker
+  ([`eval/contextual_retrieval.py`](eval/contextual_retrieval.py)). Besides hit@k and MRR, it reports Anthropic's
+  metric, **failure@20**: the share of questions whose source chunk is not in the top 20.
+
+### Result: no improvement on this corpus
+
+| Mode | Index | Hit@1 | Hit@5 | Hit@20 | Failure@20 | MRR@10 |
+|---|---|---|---|---|---|---|
+| BM25 | plain | 61.7% | 85.0% | 91.7% | 8.3% | 0.714 |
+| | contextual | 61.7% | 81.7% | 88.3% | 11.7% | 0.700 |
+| Dense | plain | 65.0% | 90.0% | 96.7% | 3.3% | 0.751 |
+| | contextual | 61.7% | 86.7% | 95.0% | 5.0% | 0.729 |
+| Hybrid | plain | 68.3% | 93.3% | 100% | 0.0% | 0.782 |
+| | contextual | 65.0% | 86.7% | 98.3% | 1.7% | 0.753 |
+| Hybrid + rerank | plain | **76.7%** | 91.7% | 100% | 0.0% | **0.826** |
+| | contextual | 71.7% | 90.0% | 100% | 0.0% | 0.805 |
+
+1,810 chunks, 0 failed, 0 refused; Claude Opus 5.5 cost **$10.31** (5.6M tokens read from the prompt cache). Full
+numbers and per-question ranks: [`results/contextual_retrieval.json`](results/contextual_retrieval.json).
+
+**How big is the drop?** Small. With reranking, the right chunk moved up for 8 questions, down for 11 and stayed put
+for 41. A sign test on 8 vs 11 gives p = 0.65, so with 60 questions this is indistinguishable from no effect. What
+the data does rule out is the large gain Anthropic reported (a 35% cut in failure@20 from contexts alone): failure@20
+was already 0% for the hybrid pipeline, so there was little left to fix.
+
+**Why it didn't help here** (from inspecting the generated contexts):
+
+- **The contexts are long relative to the chunks.** Median 56 words of context on an 83-word chunk, so about 40% of
+  every embedded text is context. Anthropic's write-up assumes contexts of 50–100 *tokens* on much longer chunks.
+- **Contexts on the same page look alike.** On average 69% of a context's words also appear in the contexts of its
+  sibling chunks ("This chunk is from 18F's Corrective Action Plan responding to the October 2016 GSA Inspector
+  General evaluation…"). That makes chunks of one page harder to tell apart, and the benchmark needs the exact
+  source chunk.
+- **Some contexts describe neighbouring sections** ("…and it precedes the list of TTS policy deliverables, such as
+  internal project review, timekeeping controls…"), which lets a chunk match questions about content it doesn't
+  contain. 114 of 1,810 contexts do this.
+- **The handbook chunks mostly carry their own context already**: every chunk is indexed with its page title and
+  heading path, so a fragment like "submit it within 5 days" already has "Travel › Receipts" attached.
+- **The questions were generated from chunk text**, so they share wording with the chunk; anything that dilutes that
+  wording costs points.
+
+Contextual Retrieval should pay off where chunks lack titles and headings (PDFs, transcripts, code) and where they are
+longer. The natural next experiment is a stricter prompt (one sentence, no description of other sections), which
+would also cut the cost, since output tokens were 40% of it.
+
+```bash
+python -I scripts/build_index.py --pages data/handbook/pages --profile aiml --index index-contextual \
+    --contextualize claude-opus-5-5                       # Claude API; or anthropic.claude-opus-5-5 --aws-region us-east-2
+python -I eval/contextual_retrieval.py --baseline index --contextual index-contextual --profile aiml
+```
+
+**Also on Bedrock:** `--reranker bedrock:cohere.rerank-v3-5:0` swaps the cross-encoder for Amazon Bedrock Rerank
+([`rag/rerank.py`](rag/rerank.py)), and `--embedder bedrock:amazon.titan-embed-text-v2:0` swaps Databricks GTE for
+Titan Text Embeddings V2, which makes an all-AWS deployment possible.
+
 ## How it works
 
 ```mermaid
@@ -148,19 +230,20 @@ links to the exact handbook page, which model served each step, the cost, and a 
 
 ```bash
 pip install -r requirements-dev.txt
-pytest                                                     # 27 tests, no network needed
+pytest                                                     # 42 tests, no network or cloud credentials needed
 
 python scripts/download_data.py --data data                # handbook (pinned commit) + SciFact
 databricks auth login --profile aiml                       # or set DATABRICKS_HOST / DATABRICKS_TOKEN
 python scripts/build_index.py --pages data/handbook/pages --profile aiml --index index
 
-# The LLM gateway must be running (github.com/adithyasekhar/llm-gateway), then:
-RAG_INDEX_DIR=index DATABRICKS_CONFIG_PROFILE=aiml GATEWAY_API_KEY=sk-demo-research \
+# The LLM gateway must be running (github.com/adithyasekhar/llm-gateway), or set RAG_LLM=bedrock. Then:
+RAG_INDEX_DIR=index DATABRICKS_CONFIG_PROFILE=aiml GATEWAY_API_KEY=sk-demo-research RAG_API_KEYS=dev-key-1 \
   uvicorn --factory rag.api:create_app --port 8000
 
-curl localhost:8000/ask -H "Content-Type: application/json" \
+curl localhost:8000/ask -H "x-api-key: dev-key-1" -H "Content-Type: application/json" \
   -d '{"question": "How long do separated employees keep access to Employee Express?"}'
-curl localhost:8000/search -H "Content-Type: application/json" -d '{"query": "lost laptop", "mode": "hybrid_rerank"}'
+curl localhost:8000/search -H "x-api-key: dev-key-1" -H "Content-Type: application/json" \
+  -d '{"query": "lost laptop", "mode": "hybrid_rerank"}'
 
 # Evaluations
 python eval/scifact_retrieval.py --data data --embedders databricks:databricks-gte-large-en ollama:nomic-embed-text --profile aiml
@@ -169,8 +252,50 @@ python eval/handbook_qa.py --index index --profile aiml
 python scripts/make_charts.py
 ```
 
+**API keys.** `/search` and `/ask` require a key (`x-api-key` header or `Authorization: Bearer`), taken from
+`RAG_API_KEYS` or a Secrets Manager secret (`RAG_API_KEYS_SECRET_ARN`). Keys are compared as SHA-256 digests in
+constant time, and the app **refuses to start** with no keys configured rather than running open. `RAG_AUTH=off`
+is for local development; on AWS, API Gateway checks the keys (`RAG_AUTH=api_gateway`). `/healthz` stays open.
+
 **Docker:** `deploy/docker-compose.yml` runs the API with a Qdrant server; `scripts/load_qdrant.py` copies an index's
-vectors into it.
+vectors into it. CI builds the image and loads the baked-in reranker on every push.
+
+## Deploy on AWS
+
+```mermaid
+flowchart LR
+    C[Client] -->|x-api-key| G[API Gateway<br/>usage plan: key, 2 rps, 500/day]
+    G --> L[Lambda container<br/>FastAPI + Web Adapter]
+    L -->|cold start| S[(S3: index<br/>private, encrypted, versioned)]
+    L --> B[Bedrock: Claude<br/>answer + verify]
+    L --> D[Query embeddings<br/>Databricks GTE or Titan]
+    SM[Secrets Manager] -.-> L
+    GH[GitHub Actions] -->|OIDC role, no keys| E[(ECR)] --> L
+```
+
+Everything is in [`deploy/terraform`](deploy/terraform), and every service is **pay-per-request**: nothing bills
+while idle except S3 storage for the index (tens of MB) and the ECR image.
+
+- **API Gateway (REST)** requires an API key and applies a usage plan (2 requests/s, burst 5, 500/day by default).
+- **Lambda** runs the same Docker image through the [Lambda Web Adapter](https://github.com/awslabs/aws-lambda-web-adapter).
+  At cold start it copies the index from S3 to `/tmp`. Reserved concurrency (5) caps parallel runs, and with them spend.
+- **IAM** follows least privilege: the function may read only its index prefix, its one secret and its log group, and
+  call Bedrock. The GitHub deploy role can be assumed only by workflow runs on `main` of this repository, and may
+  only push to this ECR repository and update this one function.
+- **S3** is private (all public access blocked, bucket-owner ACLs), encrypted, versioned, and refuses non-TLS
+  requests. **ECR** scans images on push and keeps tags immutable.
+- **Secrets** (the Databricks token for query embeddings) are set outside Terraform, so they never enter its state.
+- **Monitoring:** X-Ray tracing on API Gateway and Lambda, logs with 14-day retention, and, with `alert_email`,
+  alarms on Lambda errors and 5XX responses plus a monthly budget alert.
+
+```powershell
+aws login                                                       # or any AWS credentials
+.\scripts\deploy.ps1 -IndexDir index-contextual -DatabricksHost https://<workspace>.cloud.databricks.com
+.\scripts\destroy.ps1                                            # removes all of it
+```
+
+**Not deployed yet.** The Terraform passes `terraform validate` and CI runs it, but no `apply` has been run against
+a real account.
 
 ## Limitations
 
@@ -179,8 +304,12 @@ vectors into it.
   measurement.
 - **Retrieval hit rates on the handbook use one "correct" passage per question**, though some answers appear on more
   than one page. "Source page in top 5" is 98% for hybrid + rerank.
-- **The Docker setup has not been run.** There's no Docker on the development machine. Everything else was run for
-  real, including the live API shown above.
+- **The Docker image is built in CI, not run end to end against a live index there.** The AWS stack has not been
+  applied to a real account yet.
+- **Bedrock IAM is broad for Claude:** `bedrock-mantle:CreateInference` is granted on `*` until the account's model
+  ARNs are confirmed; narrow it then.
+- **Cold starts:** the first request after idle loads torch, the reranker and the index (several seconds), and
+  API Gateway REST APIs time out at 29 s.
 - **Reranking runs on CPU**, adding 1-2 s per question. A GPU, or reranking fewer candidates, would cut that.
 - **Single-turn only:** no conversation memory and no streaming.
 
@@ -194,10 +323,14 @@ rag/
   store.py        Qdrant wrapper (embedded or server)  fusion.py   reciprocal rank fusion
   rerank.py       cross-encoder reranker             retriever.py  the six retrieval modes
   answer.py       grounded generation + sentence-level citation checking
-  llm.py          LLM gateway client                 index.py    build / load an index
-  api.py          FastAPI: /search, /ask, /healthz
-eval/             SciFact benchmark, question generation, handbook evaluation, question sets
-scripts/          download data, build index, charts, Qdrant loader
+  contextualize.py  Contextual Retrieval: Claude (API or Bedrock), prompt caching, on-disk context cache
+  llm.py          LLM gateway client, Bedrock client     index.py    build / load an index
+  api.py          FastAPI: /search, /ask, /healthz, API-key auth    aws.py   S3 index download, secrets
+  evaluation.py   retrieval metrics (hit@k, MRR, failure@20)
+eval/             SciFact benchmark, question generation, handbook + contextual retrieval evaluations
+scripts/          download data, build index, charts, Qdrant loader, deploy.ps1 / destroy.ps1
+deploy/terraform  S3, ECR, Lambda, API Gateway, IAM, GitHub OIDC, alarms, budget
+.github/workflows ci (lint, tests, terraform validate, docker build) and deploy (manual, OIDC)
 results/          evaluation outputs and charts
-tests/            27 tests
+tests/            42 tests
 ```

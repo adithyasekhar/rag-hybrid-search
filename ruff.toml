@@ -1,0 +1,10 @@
+line-length = 125
+target-version = "py312"
+
+[lint]
+select = ["E", "F", "W"]
+ignore = ["E741"]   # short loop names like `l` are used deliberately in a few comprehensions
+
+[lint.per-file-ignores]
+"scripts/*" = ["E402"]
+"eval/*" = ["E402", "E501", "E702", "E731"]   # one-off research scripts

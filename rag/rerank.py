@@ -47,3 +47,42 @@ class OverlapReranker:
 
         q = set(tokenize(query))
         return np.array([len(q & set(tokenize(p))) / max(len(q), 1) for p in passages], dtype=np.float32)
+
+
+class BedrockReranker:
+    """Amazon Bedrock Rerank (e.g. cohere.rerank-v3-5:0 or amazon.rerank-v1:0) through bedrock-agent-runtime.
+    Scores are relevance probabilities in [0, 1], not cross-encoder logits, so a relevance threshold tuned for the
+    MiniLM cross-encoder (RAG_MIN_RERANK_SCORE=-4) does not carry over: set one for this scale."""
+
+    def __init__(self, model_id: str = "cohere.rerank-v3-5:0", region: str | None = None, client=None):
+        if client is None:
+            import boto3
+
+            client = boto3.client("bedrock-agent-runtime", region_name=region)
+        self.client = client
+        region = region or client.meta.region_name
+        self.model_arn = f"arn:aws:bedrock:{region}::foundation-model/{model_id}"
+        self.name = f"bedrock/{model_id}"
+
+    def score(self, query: str, passages: list[str]) -> np.ndarray:
+        out = np.zeros(len(passages), dtype=np.float32)
+        for start in range(0, len(passages), 100):  # well under the API's per-request document limit
+            part = passages[start:start + 100]
+            res = self.client.rerank(
+                queries=[{"type": "TEXT", "textQuery": {"text": query}}],
+                sources=[{"type": "INLINE", "inlineDocumentSource": {"type": "TEXT", "textDocument": {"text": p}}}
+                         for p in part],
+                rerankingConfiguration={"type": "BEDROCK_RERANKING_MODEL", "bedrockRerankingConfiguration": {
+                    "numberOfResults": len(part), "modelConfiguration": {"modelArn": self.model_arn}}})
+            for r in res["results"]:
+                out[start + r["index"]] = r["relevanceScore"]
+        return out
+
+
+def make_reranker(spec: str | None, **kw) -> Reranker | None:
+    """'bedrock:<model id>' | a Hugging Face id or local path | 'none'."""
+    if not spec or spec == "none":
+        return None
+    if spec.startswith("bedrock:"):
+        return BedrockReranker(spec.split(":", 1)[1], **kw)
+    return CrossEncoderReranker(spec)

@@ -2,6 +2,8 @@
 
 - DatabricksEmbedder: Databricks Foundation Model APIs (default `databricks-gte-large-en`, 1024-d). Requests are
   packed up to a token budget and paced to the workspace's rate limit, with retry on 429/5xx.
+- BedrockEmbedder: Amazon Titan Text Embeddings V2 on Bedrock (1024-d), signed with the AWS credential chain, so a
+  deployment on AWS needs no third-party token.
 - OllamaEmbedder: a local model (default `nomic-embed-text`, 768-d), no network or cost.
 - HashEmbedder: deterministic test double.
 """
@@ -190,6 +192,35 @@ class DatabricksEmbedder(_CachedEmbedder):
         raise RuntimeError("unreachable")
 
 
+class BedrockEmbedder(_CachedEmbedder):
+    def __init__(self, model: str = "amazon.titan-embed-text-v2:0", dim: int = 1024, region: str | None = None,
+                 client=None, max_chars_per_text: int = 20000, **kw):
+        super().__init__(**kw)
+        if client is None:
+            import boto3
+
+            client = boto3.client("bedrock-runtime", region_name=region)
+        self.client, self.model, self.dim, self.max_chars = client, model, dim, max_chars_per_text
+        self.name = f"bedrock/{model}"
+
+    def _batches(self, texts: list[str]) -> list[list[str]]:
+        return [texts[i:i + 16] for i in range(0, len(texts), 16)]
+
+    def _embed_batch(self, texts: list[str]) -> np.ndarray:
+        import json
+
+        out = []
+        for t in texts:  # Titan V2 takes one text per request
+            r = self.client.invoke_model(modelId=self.model, contentType="application/json", accept="application/json",
+                                         body=json.dumps({"inputText": t[:self.max_chars], "dimensions": self.dim,
+                                                          "normalize": True}))
+            d = json.loads(r["body"].read())
+            self.calls += 1
+            self.tokens += d.get("inputTextTokenCount", 0)
+            out.append(d["embedding"])
+        return np.array(out)
+
+
 class OllamaEmbedder(_CachedEmbedder):
     def __init__(self, model: str = "nomic-embed-text", url: str = "http://127.0.0.1:11434", dim: int = 768, **kw):
         super().__init__(**kw)
@@ -228,10 +259,12 @@ class HashEmbedder(_CachedEmbedder):
 
 
 def make_embedder(spec: str, cache: EmbeddingCache | None = None, **kw) -> Embedder:
-    """'databricks:<endpoint>' | 'ollama:<model>' | 'hash'."""
+    """'databricks:<endpoint>' | 'bedrock:<model id>' | 'ollama:<model>' | 'hash'."""
     kind, _, arg = spec.partition(":")
     if kind == "databricks":
         return DatabricksEmbedder(arg or "databricks-gte-large-en", cache=cache, **kw)
+    if kind == "bedrock":
+        return BedrockEmbedder(arg or "amazon.titan-embed-text-v2:0", cache=cache, **kw)
     if kind == "ollama":
         return OllamaEmbedder(arg or "nomic-embed-text", cache=cache, **kw)
     if kind == "hash":

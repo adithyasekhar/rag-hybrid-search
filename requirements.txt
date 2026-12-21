@@ -9,3 +9,5 @@ qdrant-client>=1.12
 databricks-sdk>=0.30
 torch>=2.3
 transformers>=4.44
+boto3>=1.35
+anthropic[bedrock]>=2.20

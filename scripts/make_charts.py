@@ -42,7 +42,9 @@ def scifact():
     rows = sorted(d["results"], key=lambda r: r["ndcg@10"])[::-1]
     fig, ax = plt.subplots(figsize=(7.6, 0.42 * len(rows) + 1.4))
     best = max(r["ndcg@10"] for r in rows)
-    short = lambda n: n.replace("databricks-gte-large-en", "GTE").replace("Hybrid: BM25 + GTE (RRF)", "Hybrid (RRF)")
+    def short(n):
+        return n.replace("databricks-gte-large-en", "GTE").replace("Hybrid: BM25 + GTE (RRF)", "Hybrid (RRF)")
+
     hbars(ax, [short(r["system"]) for r in rows], [r["ndcg@10"] for r in rows],
           [BLUE if r["ndcg@10"] == best else "#84b9f3" for r in rows], xmax=0.85)
     ax.set_xlabel("nDCG@10 (higher is better)")

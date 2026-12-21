@@ -7,7 +7,7 @@ from rag.api import create_app
 def test_api_search_and_ask():
     gw = FakeGateway(answer="Submit receipts within five days [1].", verdicts='[{"claim": 1, "supported": true}]')
     idx = make_index()
-    with TestClient(create_app(index=idx, llm=gw.client())) as c:
+    with TestClient(create_app(index=idx, llm=gw.client(), auth="off")) as c:
         assert c.get("/healthz").json()["chunks"] == 5
         r = c.post("/search", json={"query": "taxi receipts", "k": 2, "mode": "hybrid"}).json()
         assert r["hits"][0]["section"] == "Receipts" and set(r["hits"][0]["retriever_ranks"]) == {"bm25", "dense"}

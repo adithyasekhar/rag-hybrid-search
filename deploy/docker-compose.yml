@@ -8,6 +8,8 @@ services:
     ports: ["8000:8000"]
     environment:
       QDRANT_URL: http://qdrant:6333
+      RAG_AUTH: keys
+      RAG_API_KEYS: ${RAG_API_KEYS:?set RAG_API_KEYS to one or more comma-separated API keys}
       GATEWAY_URL: ${GATEWAY_URL:-http://host.docker.internal:8080}
       GATEWAY_API_KEY: ${GATEWAY_API_KEY:-sk-demo-research}
       RAG_EMBEDDER: databricks:databricks-gte-large-en

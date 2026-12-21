@@ -1,0 +1,40 @@
+name: deploy
+
+# Manual: builds the image, pushes it to ECR and points the Lambda function at it. Credentials come from GitHub's
+# OIDC token, exchanged for a short-lived role session (deploy/terraform/github_oidc.tf); no AWS keys are stored.
+# Needs repository variables AWS_DEPLOY_ROLE_ARN, AWS_REGION and ECR_REPOSITORY_URL (terraform outputs).
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  id-token: write
+
+concurrency:
+  group: deploy
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: aws-actions/configure-aws-credentials@v4
+        with:
+          role-to-assume: ${{ vars.AWS_DEPLOY_ROLE_ARN }}
+          aws-region: ${{ vars.AWS_REGION }}
+      - uses: aws-actions/amazon-ecr-login@v2
+      - name: Build and push
+        env:
+          IMAGE: ${{ vars.ECR_REPOSITORY_URL }}:${{ github.sha }}
+        run: |
+          docker build --provenance=false -t "$IMAGE" .
+          docker push "$IMAGE"
+      - name: Update the function
+        env:
+          IMAGE: ${{ vars.ECR_REPOSITORY_URL }}:${{ github.sha }}
+        run: |
+          aws lambda update-function-code --function-name handbook-rag-api --image-uri "$IMAGE" > /dev/null
+          aws lambda wait function-updated-v2 --function-name handbook-rag-api
+          echo "Deployed $IMAGE"

@@ -139,7 +139,9 @@ def main():
                      "hybrid_rerank": f"Hybrid ({short}) + rerank"}[mode]
             row, pq = evaluate(label, r, queries, qrels, ids, mode, qvecs=qvecs, candidates=cand)
             row["embedder"] = emb.name
-            rows.append(row); per_query[label] = pq; save()
+            rows.append(row)
+            per_query[label] = pq
+            save()
         store.close()
 
     save()
