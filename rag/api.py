@@ -29,7 +29,7 @@ from fastapi import Depends, FastAPI, HTTPException, Request
 from pydantic import BaseModel, Field
 
 from .answer import Answerer
-from .retriever import MODES
+from .retriever import MODES, SearchUnavailable
 
 log = logging.getLogger("rag.api")
 AUTH_MODES = ("keys", "api_gateway", "off")
@@ -107,6 +107,7 @@ def create_app(index=None, llm=None, api_keys: list[str] | None = None, auth: st
         elif auth == "off":
             log.warning("RAG_AUTH=off: /search and /ask are open to anyone who can reach this port")
         idx, client = (index, llm) if index is not None else _default_components()
+        idx.retriever.fall_back = True
         app.state.index = idx
         app.state.answerer = Answerer(
             idx, client, answer_route=os.environ.get("RAG_ANSWER_ROUTE", "smart"),
@@ -144,8 +145,11 @@ def create_app(index=None, llm=None, api_keys: list[str] | None = None, auth: st
         if req.mode not in MODES:
             raise HTTPException(400, f"mode must be one of {list(MODES)}")
         idx = app.state.index
-        res = idx.retriever.search(req.query, k=req.k, mode=req.mode)
-        return {"query": req.query, "mode": req.mode, "timings_ms": res.timings_ms, "hits": [
+        try:
+            res = idx.retriever.search(req.query, k=req.k, mode=req.mode)
+        except SearchUnavailable as e:
+            raise HTTPException(503, f"{e}; a hybrid or bm25 mode still works", headers={"Retry-After": "15"}) from e
+        return {"query": req.query, "mode": req.mode, "timings_ms": res.timings_ms, "degraded": res.degraded, "hits": [
             {"rank": r, "chunk_id": idx.chunks[h.idx].id, "title": idx.chunks[h.idx].title,
              "section": idx.chunks[h.idx].section, "url": idx.chunks[h.idx].url, "score": round(h.score, 4),
              "retriever_ranks": h.ranks, "context": idx.chunks[h.idx].context, "text": idx.chunks[h.idx].text}

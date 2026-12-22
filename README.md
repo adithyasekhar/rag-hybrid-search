@@ -6,7 +6,7 @@
 ![Databricks](https://img.shields.io/badge/Databricks-GTE%20embeddings%20%2B%20LLMs-FF3621?logo=databricks&logoColor=white)
 ![AWS](https://img.shields.io/badge/AWS-Bedrock%20%7C%20Lambda%20%7C%20API%20Gateway%20%7C%20S3-FF9900?logo=amazonwebservices&logoColor=white)
 ![Terraform](https://img.shields.io/badge/Terraform-IaC-7B42BC?logo=terraform&logoColor=white)
-![Tests](https://img.shields.io/badge/tests-42%20passing-brightgreen)
+![Tests](https://img.shields.io/badge/tests-50%20passing-brightgreen)
 
 Ask questions about a 235-page staff handbook and get answers where **every sentence has been checked against the
 passage it cites**. Search combines keyword search (BM25) and meaning-based search (embeddings in Qdrant), merges
@@ -226,11 +226,27 @@ Every `/ask` response includes the final answer, the draft, each sentence's stat
 links to the exact handbook page, which model served each step, the cost, and a timing breakdown. See the example in
 [`results/api_example.json`](results/api_example.json).
 
+## Failure scenarios
+
+[`tests/test_live.py`](tests/test_live.py) runs the real server with an index on disk, and breaks the services it
+depends on while people search. The models are stand-ins. The first run found five problems, now fixed:
+
+| What happens | Before | Now |
+|---|---|---|
+| The embedding service is down or frozen | Every new search hung (over 15 s in the test) | Keyword search and reranking answer within seconds; the response says `"degraded": ["dense"]` |
+| 40 people ask at once | Query embeddings queued at one a second; requests timed out | All 40 answered, each from the right page |
+| The embedding service rejects one query | 500 error | That search uses keywords only; others are unaffected |
+| The answer checker is down | "I couldn't find this in the handbook", though it was there | "The answer service is unavailable right now" |
+| Dense-only search during an outage | Hung | 503 with `Retry-After` |
+| The server is killed and restarted during an outage | Not tested | Questions asked before get the same results, from the cache |
+
+The fallback is only for the API. Benchmarks stop on an error, so they can't publish numbers from half a search engine.
+
 ## Run it
 
 ```bash
 pip install -r requirements-dev.txt
-pytest                                                     # 42 tests, no network or cloud credentials needed
+pytest                                                     # 50 tests, no network or cloud credentials needed
 
 python scripts/download_data.py --data data                # handbook (pinned commit) + SciFact
 databricks auth login --profile aiml                       # or set DATABRICKS_HOST / DATABRICKS_TOKEN
@@ -332,5 +348,5 @@ scripts/          download data, build index, charts, Qdrant loader, deploy.ps1 
 deploy/terraform  S3, ECR, Lambda, API Gateway, IAM, GitHub OIDC, alarms, budget
 .github/workflows ci (lint, tests, terraform validate, docker build) and deploy (manual, OIDC)
 results/          evaluation outputs and charts
-tests/            42 tests
+tests/            50 tests
 ```

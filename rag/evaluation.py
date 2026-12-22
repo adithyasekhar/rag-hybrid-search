@@ -7,8 +7,11 @@ def retrieval_metrics(index, questions: list[dict], mode: str, depth: int = 20) 
     failure@20 = share of questions whose source chunk is not in the top 20."""
     ids = [c.id for c in index.chunks]
     ranks, page_hits = [], []
-    for q in questions:
-        hits = index.retriever.search(q["question"], k=depth, mode=mode).hits
+    # All at once through the paced, patient path: embedding one query at a time is for users, and gives up quickly.
+    vecs = [None] * len(questions) if mode.startswith("bm25") else \
+        index.retriever.embedder.embed_queries([q["question"] for q in questions])
+    for q, vec in zip(questions, vecs):
+        hits = index.retriever.search(q["question"], k=depth, mode=mode, query_vector=vec).hits
         got = [ids[h.idx] for h in hits]
         ranks.append(got.index(q["source_chunk"]) + 1 if q["source_chunk"] in got else None)
         page_hits.append(any(index.chunks[h.idx].doc == q["source_doc"] for h in hits[:5]))

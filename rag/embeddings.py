@@ -11,6 +11,7 @@ from __future__ import annotations
 
 import hashlib
 import logging
+import os
 import sqlite3
 import threading
 import time
@@ -22,6 +23,10 @@ import numpy as np
 
 
 log = logging.getLogger("rag.embeddings")
+
+
+class EmbeddingUnavailable(RuntimeError):
+    """The embedding service can't be used right now (as opposed to rejecting one particular text)."""
 
 
 class Embedder(Protocol):
@@ -70,7 +75,11 @@ class EmbeddingCache:
 
 
 class _CachedEmbedder:
-    """Base: subclasses implement _embed_batch(list[str]) -> array and _batches(list[str])."""
+    """Base: subclasses implement _embed_batch(list[str]) -> array and _batches(list[str]).
+
+    Building an index and answering a user need opposite things from a struggling service: a build should wait and
+    retry for as long as it takes, a user should get keyword results now. So queries go through _embed_live, which
+    must fail within seconds, and after a failure nobody else waits for the service until `cooldown_s` has passed."""
     name = "base"
     dim = 0
     doc_prefix = ""
@@ -81,6 +90,11 @@ class _CachedEmbedder:
         self.progress = progress
         self.calls = 0
         self.tokens = 0
+        self.cooldown_s = float(os.environ.get("RAG_EMBED_COOLDOWN_S", 15))
+        self._down_until = 0.0
+
+    def _embed_live(self, text: str) -> np.ndarray:
+        return self._embed_batch([text])[0]
 
     def _embed_batch(self, texts: list[str]) -> np.ndarray:
         raise NotImplementedError
@@ -108,7 +122,20 @@ class _CachedEmbedder:
         return self._embed([self.doc_prefix + t for t in texts])
 
     def embed_query(self, text: str) -> np.ndarray:
-        return self._embed([self.query_prefix + text])[0]
+        text = self.query_prefix + text
+        cached = self.cache.get_many(self.name, [text]) if self.cache else {}
+        if cached:
+            return next(iter(cached.values()))
+        if time.monotonic() < self._down_until:
+            raise EmbeddingUnavailable(f"{self.name} failed moments ago; not asking again yet")
+        try:
+            vec = normalize(self._embed_live(text))
+        except (EmbeddingUnavailable, httpx.TransportError) as e:
+            self._down_until = time.monotonic() + self.cooldown_s
+            raise EmbeddingUnavailable(f"{self.name}: {e}") from e
+        if self.cache:
+            self.cache.put_many(self.name, [(text, vec)])
+        return vec
 
     def embed_queries(self, texts: list[str]) -> np.ndarray:
         return self._embed([self.query_prefix + t for t in texts])
@@ -191,6 +218,24 @@ class DatabricksEmbedder(_CachedEmbedder):
             raise RuntimeError(f"Databricks embeddings HTTP {r.status_code}: {r.text[:300]}")
         raise RuntimeError("unreachable")
 
+    def _embed_live(self, text: str) -> np.ndarray:
+        """One user is waiting: no pacing, short timeout, one quick retry."""
+        for attempt in (0, 1):
+            r = self._http.post(self.url, headers=self.cfg.authenticate(), json={"input": [text[:self.max_chars]]},
+                                timeout=5)
+            if r.status_code == 200:
+                d = r.json()
+                self.calls += 1
+                self.tokens += d.get("usage", {}).get("prompt_tokens", 0)
+                return np.array(d["data"][0]["embedding"])
+            if r.status_code not in (429, 500, 502, 503, 504):
+                raise RuntimeError(f"Databricks embeddings HTTP {r.status_code}: {r.text[:300]}")
+            if attempt == 0:
+                time.sleep(0.5)
+        if r.status_code == 429:  # busy, not down: this search goes without, the next one may get through
+            raise RuntimeError("Databricks embeddings: rate limited")
+        raise EmbeddingUnavailable(f"HTTP {r.status_code}")
+
 
 class BedrockEmbedder(_CachedEmbedder):
     def __init__(self, model: str = "amazon.titan-embed-text-v2:0", dim: int = 1024, region: str | None = None,
@@ -199,7 +244,10 @@ class BedrockEmbedder(_CachedEmbedder):
         if client is None:
             import boto3
 
-            client = boto3.client("bedrock-runtime", region_name=region)
+            from botocore.config import Config
+
+            client = boto3.client("bedrock-runtime", region_name=region, config=Config(
+                connect_timeout=3, read_timeout=10))
         self.client, self.model, self.dim, self.max_chars = client, model, dim, max_chars_per_text
         self.name = f"bedrock/{model}"
 
@@ -220,6 +268,18 @@ class BedrockEmbedder(_CachedEmbedder):
             out.append(d["embedding"])
         return np.array(out)
 
+    def _embed_live(self, text: str) -> np.ndarray:
+        from botocore.exceptions import BotoCoreError, ClientError
+
+        try:
+            return self._embed_batch([text])[0]
+        except BotoCoreError as e:
+            raise EmbeddingUnavailable(str(e)) from e
+        except ClientError as e:
+            if e.response.get("ResponseMetadata", {}).get("HTTPStatusCode", 0) >= 500:
+                raise EmbeddingUnavailable(str(e)) from e
+            raise
+
 
 class OllamaEmbedder(_CachedEmbedder):
     def __init__(self, model: str = "nomic-embed-text", url: str = "http://127.0.0.1:11434", dim: int = 768, **kw):
@@ -233,8 +293,12 @@ class OllamaEmbedder(_CachedEmbedder):
     def _batches(self, texts: list[str]) -> list[list[str]]:
         return [texts[i:i + 32] for i in range(0, len(texts), 32)]
 
-    def _embed_batch(self, texts: list[str]) -> np.ndarray:
-        r = self._http.post(f"{self.url}/api/embed", json={"model": self.model, "input": texts, "truncate": True})
+    def _embed_live(self, text: str) -> np.ndarray:
+        return self._embed_batch([text], timeout=30)[0]  # the first query may have to load the model
+
+    def _embed_batch(self, texts: list[str], timeout: float = 600) -> np.ndarray:
+        r = self._http.post(f"{self.url}/api/embed", json={"model": self.model, "input": texts, "truncate": True},
+                            timeout=timeout)
         r.raise_for_status()
         self.calls += 1
         return np.array(r.json()["embeddings"])

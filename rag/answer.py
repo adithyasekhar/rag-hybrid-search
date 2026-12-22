@@ -68,6 +68,7 @@ class Answer:
     status: str                       # answered | declined
     answer: str                       # final, verified answer (or the decline message)
     decline_reason: str = ""          # low_relevance | model_declined | nothing_verified | error
+    degraded: list[str] = field(default_factory=list)  # search stages that were down: "dense", "rerank"
     draft: str = ""                   # model output before verification
     sentences: list[Sentence] = field(default_factory=list)
     sources: list[Source] = field(default_factory=list)
@@ -149,7 +150,8 @@ class Answerer:
             sources.append(Source(n=n, chunk_id=c.id, title=c.title, section=c.section, url=c.url,
                                   rerank_score=None if h.rerank_score is None else round(h.rerank_score, 3),
                                   text=c.text))
-        ans = Answer(question=question, status="answered", answer="", sources=sources, timings_ms=t)
+        ans = Answer(question=question, status="answered", answer="", sources=sources, timings_ms=t,
+                     degraded=res.degraded)
 
         best = max((s.rerank_score for s in sources if s.rerank_score is not None), default=None)
         if not sources or (best is not None and best < self.min_rerank_score):
@@ -193,7 +195,10 @@ class Answerer:
                 ans.served_by["verify"] = v.served_by
                 ans.cost_usd += v.cost_usd
             except LLMError as e:
-                verdicts = [(False, f"verifier error: {e}", [])] * len(to_check)
+                # Not the same as "unsupported": the answer may well be in the handbook, nobody could check it.
+                for i in to_check:
+                    ans.sentences[i].reason = f"verifier error: {e}"
+                return self._decline(ans, "error")
             for i, (ok, reason, found) in zip(to_check, verdicts):
                 s = ans.sentences[i]
                 s.reason = reason
@@ -223,7 +228,11 @@ class Answerer:
     @staticmethod
     def _decline(ans: Answer, reason: str) -> Answer:
         ans.status, ans.decline_reason = "declined", reason
-        ans.answer = "I couldn't find this in the handbook." if reason != "error" else \
-            "The answer service is unavailable right now."
+        if reason == "error":
+            ans.answer = "The answer service is unavailable right now."
+        elif ans.degraded:
+            ans.answer = "I couldn't find this, but part of the search is down right now. Please try again later."
+        else:
+            ans.answer = "I couldn't find this in the handbook."
         ans.cost_usd = round(ans.cost_usd, 6)
         return ans

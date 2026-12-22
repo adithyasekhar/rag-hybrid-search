@@ -147,3 +147,26 @@ def test_build_and_load_index_roundtrip(tmp_path):
         idx.close()
     with pytest.raises(ValueError):
         load_index(tmp_path / "idx", HashEmbedder(dim=64), None)
+
+
+def test_evaluation_stops_on_an_outage_but_the_api_falls_back(index):
+    """A benchmark run on half a search engine would publish wrong numbers, so falling back has to be asked for."""
+    class Down:
+        name = "down"
+
+        def embed_query(self, text):
+            raise RuntimeError("embedding service down")
+
+        def score(self, query, passages):
+            raise RuntimeError("reranker down")
+
+    r = index.retriever
+    r.embedder = Down()
+    with pytest.raises(RuntimeError, match="embedding service down"):
+        r.search("lost laptop", mode="hybrid")
+    r.fall_back = True
+    res = r.search("lost laptop", k=2, mode="hybrid_rerank")
+    assert res.degraded == ["dense"] and res.hits[0].rerank_score is not None
+    r.reranker = Down()
+    res = r.search("lost laptop", k=2, mode="hybrid_rerank")
+    assert res.degraded == ["dense", "rerank"] and index.chunks[res.hits[0].idx].section == "Laptops"
